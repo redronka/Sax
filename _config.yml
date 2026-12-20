@@ -1,0 +1,5 @@
+exclude:
+  - AGENTS.md
+  - README.md
+  - poziom-1.md
+  - tests
