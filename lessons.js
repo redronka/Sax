@@ -1,6 +1,7 @@
 // ABC, jednostka podstawowa = ćwierćnuta. B w ABC odpowiada polskiemu H.
-const notes = "CDEFGABc", names = ["C¹","D¹","E¹","F¹","G¹","A¹","H¹","C²"]
+const notes = "CDEFGABcdefgabk", names = ["C¹","D¹","E¹","F¹","G¹","A¹","H¹","C²","D²","E²","F²","G²","A²","H²","C³"]
 const fingers = ["1111111","1111110","1111100","1111000","1110000","1100000","1000000","0100000"]
+fingers.push(...fingers.slice(1)) // D²–C³, dodatkowo klapa oktawowa
 const held = s => [...s].map(n=>"H"+n+"4").join("|")
 const swell = (s,d) => [...s].map(n=>"!<(!"+n+"4-|!<)!!>(!"+n+d+"!>)!"+(d===2?"z2":"z")).join("|")
 const book = [
@@ -43,17 +44,17 @@ const levels=[
  longTone(),technique(1,180,8),technique(7,180,6),
  task(2,"Pierwsze kroki",180,"Zagraj po jednej nucie na takt. Posłuchaj pianina i wróć na G w ostatnim takcie.","G4|A4|B4|G4"),
  task(3,"Jeden dźwięk, wiele możliwości",120,"Masz tylko G. Wybierz, kiedy zacząć i kiedy zrobić pauzę. Nuty pokazują przykład odpowiedzi.","G2z2|z2G2|G3z|z4")
- ], theory:["Cała nuta w metrum 4/4 trwa cztery uderzenia. Policz powoli do czterech.","Łuk z kropką nad nutą to fermata. Możesz przedłużyć dźwięk. Znak V wskazuje miejsce na oddech.","Na C² naciśnij środkowy palec lewej ręki. Do F¹, E¹ i D¹ trzy główne klapy lewej ręki pozostają zamknięte."]},
+ ]},
  {title:"Kontrola palców",tempo:60,items:[
  {...longTone(),seconds:180},dynamics(),attack(),
  ...[145,65,75,75,75,75,145,75,75,60,60,95].map((s,i)=>technique(i+1,s)),
  task(2,"Spokojny poranek",240,"Zagraj dwie czterotaktowe frazy. Słuchaj basu i zachowaj spokojny puls.","G2A2|B2AG|A2B2|G4|E2F2|EDC2|D2E2|F4"),
  task(3,"Muzyczna rozmowa",180,"Słuchaj przez dwa takty. W kolejnych dwóch odpowiedz po swojemu na G, A i H.","G2AB|A2G2|z4|z4")
- ],theory:["Znak > nad nutą oznacza mocniejszy początek. Po akcencie utrzymaj równy strumień powietrza.","Rozszerzające się widełki oznaczają stopniowo głośniej, zwężające się – ciszej. Łuk między jednakowymi nutami sumuje ich czas.","W metrum 3/4 licz do trzech. Półnuta z kropką zajmuje cały taki takt."]},
+ ]},
  {title:"Obie ręce",tempo:65,items:[
  {...longTone(),seconds:180},dynamics(),attack(),task(0,"Legato",60,"Połącz dźwięki na jednym wydechu. Nie przerywaj powietrza przy zmianie palców.","(GAB2|A2G2)|z4|(EGAB|A2G2)|z4"),
  ...[13,14,15].map(i=>technique(i,200)),
  task(2,"Wieczorny spacer",240,"Graj swobodnie nad pianinem, basem i perkusją. Przy zmianie rąk utrzymaj równy ton.","E2GA|B2G2|FED2|E3z|GABc|B2A2|GED2|C4"),
  task(3,"Dwa dźwięki wystarczą",240,"W każdym takcie wybierz jeden lub oba pokazane dźwięki. Zmieniaj rytm i zostaw miejsce na ciszę.","G2A2|E2F2|D2E2|C2D2")
- ],theory:["W ćwiczeniu 13 licz do czterech, a w 14 do trzech. Utrzymaj tę samą długość ćwierćnuty.","Pauza jest częścią taktu. Odlicz ją przed wejściem następnej nuty.","Moderato w ćwiczeniu 15 oznacza tempo umiarkowane. Przy zmianie ręki zachowaj płynny puls."]}
+ ]}
 ]

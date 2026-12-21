@@ -5,7 +5,7 @@ function estimate(data,rate){
  let energy=0
  for(let i=0;i<n;i++)energy+=data[i]*data[i]
  if(energy/n<0.000025)return null
- const first=Math.floor(rate/550),last=Math.min(n-1,Math.ceil(rate/110))
+ const first=Math.floor(rate/750),last=Math.min(n-1,Math.ceil(rate/110))
  const score=new Float32Array(last+1)
  let best=0
  for(let lag=first;lag<=last;lag++){

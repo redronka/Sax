@@ -12,7 +12,16 @@ aside{background:#102e36;color:white;width:265px;position:fixed;inset:0 auto 0 0
 .brand svg{margin-right:9px}
 .brand span,.brand svg{color:var(--gold)}
 .kicker{font-size:11px;letter-spacing:1.75px;text-transform:uppercase;font-weight:700;color:var(--green)}
-aside .kicker{margin:54px 15px 15px;color:#a6bbc0}
+aside .kicker{margin:28px 8px 12px;color:#a6bbc0;display:flex;justify-content:space-between}
+#overall,nav summary b{color:var(--gold);letter-spacing:0}
+nav{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#466067 transparent;flex:1}
+nav details{border-top:1px solid #375057}
+nav summary{cursor:pointer;display:flex;align-items:center;gap:7px;padding:12px 6px;font-weight:600;font-size:14px;line-height:1.35}
+nav summary::-webkit-details-marker{display:none}
+nav summary::before{content:"›";color:var(--gold);font-size:18px}
+nav details[open] summary::before{transform:rotate(90deg)}
+nav summary b{margin-left:auto;font-size:12px}
+nav small{display:block;color:#b9c9cb;margin:6px 6px 13px 20px}
 nav button{display:block;text-align:left;background:none;border:1px solid transparent;color:#ecf4f3;width:100%;height:auto;padding:15px;margin-bottom:8px;border-radius:13px;font-size:16px}
 nav button:hover,nav .active{background:#24444b;border-color:#446168}
 nav .active{box-shadow:inset 3px 0 var(--gold)}
@@ -20,7 +29,7 @@ nav button span{font-size:12px;color:#b9c9cb;display:flex;justify-content:space-
 nav .active span{color:var(--gold)}
 nav em{display:block;height:4px;background:#466067;border-radius:5px;margin-top:13px;overflow:hidden}
 nav u{display:block;height:100%;background:var(--gold)}
-.art{margin:auto -18px 0;overflow:hidden;min-height:0}
+.art{display:none}
 .art svg{width:100%;max-height:250px}
 footer{padding:18px 10px 0;border-top:1px solid #375057;color:#c5d5d6;font-size:14px;display:flex;gap:12px;align-items:center}
 main{max-width:1220px;margin:auto;padding:38px 4vw 50px}
@@ -37,7 +46,7 @@ p{color:var(--muted);margin:7px 0 18px}
 #steps .on b{color:#16413e;background:var(--gold)}
 #steps small{display:block;font-weight:400}
 #steps .on small{color:#d5ede9}
-section,dialog{border:1px solid var(--line);border-radius:19px;background:white;padding:22px 28px;box-shadow:0 4px 14px #1f382905}
+section{border:1px solid var(--line);border-radius:19px;background:white;padding:22px 28px;box-shadow:0 4px 14px #1f382905}
 #practice{overflow:hidden;padding-bottom:0}
 #practice .between button,#reset,#slower,#faster{height:33px;padding:0 10px}
 #practice .tools button{font-size:20px;border:0;height:26px}
@@ -89,6 +98,7 @@ body:has(.expanded){overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .staff,.band,.abcjs-note{transition:none}
 }
+.thumb{position:absolute;background:currentColor;width:8px;height:8px;left:calc(50% - 16px);bottom:68px;transform:rotate(45deg)}
 .dot{display:block;border-radius:50%;border:1.3px solid;margin:2px auto;width:10px;height:10px}
 .dot:nth-of-type(4){margin-top:6px}
 .dot.fill{background:currentColor}
@@ -108,10 +118,6 @@ progress::-webkit-progress-value{background:var(--green)}
 input[type=range]{margin:0}
 #slider{width:100%;margin:12px 0}
 #percent{color:var(--green);font-size:19px}
-dialog{max-width:min(500px,94vw);color:inherit}
-dialog::backdrop{background:#102e3680}
-dialog form{float:right}
-dialog h2{margin:12px 0 20px}
 #pitch{margin-bottom:16px}
 #pitch .row{flex-wrap:wrap}
 #closePitch{margin-left:auto}
@@ -137,7 +143,8 @@ main{padding-top:18px}h1{font-size:32px}
 }
 @media(max-width:920px){
 body{padding:0}aside{width:auto;position:static;padding:13px 3%}
-aside .kicker,.art,footer{display:none}nav{display:flex;gap:6px;margin-top:10px}nav button{padding:8px 10px;margin:0;font-size:14px;white-space:normal}
+aside .kicker{margin:10px 8px 6px}.art,footer{display:none}nav{flex:auto;max-height:210px}nav button{padding:6px 10px;margin:0;font-size:14px;white-space:normal}
+nav summary{padding:6px}nav .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}nav summary,nav small{grid-column:1/-1}
 nav em{margin-top:6px}.brand svg{height:28px}main{padding:20px 3%}
 }
 @media(max-width:700px){

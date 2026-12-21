@@ -7,12 +7,16 @@ Codzienna praktyka na saksofonie altowym Es. Otwórz `index.html` w przeglądarc
 - [Pierwsze dźwięki](poziom-1.md) · 15 minut · fragmenty ćwiczeń 1 i 7.
 - Kontrola palców · 30 minut · ćwiczenia 1–12.
 - Obie ręce · 25 minut · ćwiczenia 13–15.
+- [Poziomy 4–6](poziomy-4-6.md) · po 30 minut · ćwiczenia 16–23.
+- [Poziom 7 i rozdział 2](poziomy-7-14.md) · po 30 minut · ćwiczenia 24–32.
+
+Menu obejmuje [13 rozdziałów i 133 poziomy](PROGRAM_NAUKI.md). Dostępne są poziomy 1–14. Ocena całego programu uwzględnia wszystkie 133 poziomy. Rozdziały 9 i 13 mają [zatwierdzone uzupełnienia](UZUPELNIENIA.md).
 
 Wybierz poziom i naciśnij **Start**. Timer obejmuje odliczenie. Nuty danego ćwiczenia powtarzają się do końca czasu. Przy bardzo wolnym tempie czas wydłuża się, aby zmieścić co najmniej jeden przebieg. **Dalej** przechodzi do następnego ćwiczenia. Automatyczne przejścia można włączyć pod odtwarzaczem. Pozostaw kartę aktywną podczas sesji.
 
 Na rozgrzewce i przy technice domyślnie panuje cisza. Wybierz **Posłuchaj**, aby usłyszeć nuty. W melodiach i improwizacjach **Zagraj razem** ścisza głos prowadzący, **Zagraj sam** zostawia akompaniament i ewentualne muzyczne pytanie. Przykładową frazę improwizacji możesz zmieniać. Wybór słuchawek odbywa się w systemie.
 
-Pod nutami sześć kółek oznacza po trzy główne klapy lewej i prawej ręki. Mały prostokąt oznacza klapę niskiego C pod małym palcem prawej ręki.
+Pod nutami sześć kółek oznacza po trzy główne klapy lewej i prawej ręki. Mały prostokąt oznacza klapę niskiego C pod małym palcem prawej ręki. Romb po lewej oznacza wciśniętą klapę oktawową pod lewym kciukiem od D² do C³.
 
 Przełącznik **Metronom** pod odtwarzaczem działa w każdym trybie, również podczas gry. Wybierz **Bez dźwięku** i włącz metronom, aby słyszeć tylko puls. Metronom korzysta z tempa BPM i obejmuje odliczanie. Przeglądarka zapamiętuje ustawienie.
 
@@ -30,6 +34,6 @@ Ocena poziomu, podpowiedzi i automatyczne przejścia są przechowywane w localSt
 
 ## Materiały i testy
 
-Ćwiczenia techniczne według Tadeusza Hejdy, „Szkoła na saksofon”, strony drukowane 1–5. Przed publicznym udostępnieniem sprawdź prawa do rozpowszechniania zapisu ćwiczeń. Melodie i podkłady opracowano dla tej aplikacji. Licencje abcjs w katalogu `vendor`.
+Ćwiczenia techniczne według Tadeusza Hejdy, „Szkoła na saksofon”, strony drukowane 1–13. Przed publicznym udostępnieniem sprawdź prawa do rozpowszechniania zapisu ćwiczeń. Melodie i podkłady opracowano dla tej aplikacji. Licencje abcjs w katalogu `vendor`.
 
 Uruchom `node tests/check.cjs` z głównego katalogu repozytorium, aby sprawdzić strukturę lekcji i pomiar wysokości sygnałów testowych.

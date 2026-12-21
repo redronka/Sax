@@ -1,40 +1,67 @@
 const $=id=>document.getElementById(id)
-const icons={play:"M6 4L20 12 6 20Z",pause:"M8 5V19M16 5V19",wave:"M2 12H5L8 4 12 20 16 7 19 12H22",book:"M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20",left:"M15 5L8 12 15 19",right:"M9 5L16 12 9 19",reset:"M3 4V10H9M3 10A9 9 0 1 1 5 18",sound:"M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 5Q25 12 19 19"}
+const icons={play:"M6 4L20 12 6 20Z",pause:"M8 5V19M16 5V19",wave:"M2 12H5L8 4 12 20 16 7 19 12H22",left:"M15 5L8 12 15 19",right:"M9 5L16 12 9 19",reset:"M3 4V10H9M3 10A9 9 0 1 1 5 18",sound:"M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 5Q25 12 19 19"}
 function icon(n){return '<svg width="18" height="18" viewBox="0 0 24 24" fill="'+(n==="play"?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[n]+'"/></svg>'}
 document.querySelectorAll("i").forEach(i=>i.innerHTML=icon(i.dataset.icon))
 $("drawing").innerHTML=Array.from({length:5},(_,i)=>'<path d="M-20 '+(90+i*13)+' C110 '+(240+i*11)+' 167 '+(26+i*7)+' 302 '+(60+i*15)+'" fill="none" stroke="#487075"/>').join("")+
 '<g stroke="#efbc72" fill="#efbc72" transform="rotate(-20 140 120)"><ellipse cx="93" cy="146" rx="12" ry="8"/><ellipse cx="165" cy="120" rx="12" ry="8"/><path d="M104 146V79L176 55V120" stroke-width="4" fill="none"/><path d="M104 79L176 55V68L104 92Z"/></g><path fill="#efbc72" d="M215 121l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM58 48l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>'
 const sections=["Rozgrzewka","Technika","Melodia","Improwizacja"]
 let level,lesson,idx,item,track,page,end,bpm,playing=false,elapsed=0,origin,offset=0,nextBeat,beatIndex,groups=[]
-const prefs={rating:[0,0,0]}
+const prefs={}
 try{Object.assign(prefs,JSON.parse(localStorage.getItem("sax.practice.v1")))}catch{}
+prefs.rating=levels.map((_,i)=>prefs.rating?.[i]??0)
 function save(){
  try{localStorage.setItem("sax.practice.v1",JSON.stringify(prefs))}
  catch{$("save").textContent="Przeglądarka zablokowała zapis. Wynik jest tymczasowy."}
 }
+const chapters=[
+ [7,"Pierwsze frazy i klapa oktawowa"],[14,"Interwały i legato"],
+ [22,"C-dur i G-dur"],[31,"D-dur, A-dur i utwory"],
+ [46,"Skraje skali i bemole"],[53,"Artykulacja i fraza"],
+ [66,"Gamy durowe i chromatyka"],[83,"Tonacje molowe"],
+ [94,"Ozdobniki i tryle"],[104,"Akordy i harmonia"],
+ [115,"Skoki, wariacje i glissando"],[128,"Muzyka taneczna i sola"],
+ [133,"Sekcja i style jazzowe"]
+]
+const number=n=>String(n).padStart(2,"0")
+function progress(from,to){
+ const sum=prefs.rating.slice(from,to).reduce((a,b)=>a+(b||0),0)
+ return Math.round(sum/(to-from)*10)/10
+}
 function nav(){
- $("levels").innerHTML=levels.map((l,i)=>'<button class="'+(level===i?"active":"")+'"><span>Poziom 0'+(i+1)+'<b>'+prefs.rating[i]+'%</b></span>'+l.title+'<em><u style="width:'+prefs.rating[i]+'%"></u></em></button>').join("")
- Array.from($("levels").children).forEach((el,i)=>el.onclick=()=>loadLevel(i))
+ const menu=$("levels")
+ const opened=Array.from(menu.children,d=>d.open)
+ $("overall").textContent=progress(0,chapters.at(-1)[0]).toLocaleString("pl-PL")+"%"
+ menu.innerHTML=chapters.map(([end,title],c)=>{
+  const first=c?chapters[c-1][0]:0
+  const open=opened[c]??(level>=first && level<end)
+  const score=progress(first,end).toLocaleString("pl-PL")
+  const buttons=levels.slice(first,end).map((lesson,j)=>{
+   const i=first+j, rating=prefs.rating[i]??0
+   return `<button data-index="${i}" ${level===i?'class="active" aria-current="step"':""}><span>Poziom ${number(i+1)}<b>${rating}%</b></span>${lesson.title}<em><u style="width:${rating}%"></u></em></button>`
+  }).join("")
+  const start=Math.max(first,levels.length)+1
+  const planned=start<=end?`<small>W planie · poziomy ${start}–${end}</small>`:""
+  return `<details ${open?"open":""}><summary><span>${number(c+1)}. ${title}</span><b>${score}%</b></summary><div class="choices">${buttons}${planned}</div></details>`
+ }).join("")
+}
+$("levels").onclick=e=>{
+ const button=e.target.closest("button[data-index]")
+ if(button)loadLevel(Number(button.dataset.index))
 }
 function loadLevel(i){
  level=i;lesson=levels[i];bpm=lesson.tempo
  $("tempo").value=bpm
  $("heading").textContent=lesson.title
- $("subtitle").textContent="Ćwiczenia na dziś  /  Poziom 0"+(i+1)+"  ·  "+lesson.items.reduce((s,x)=>s+x.seconds,0)/60+" min"
- $("slider").value=prefs.rating[i]
+ $("subtitle").textContent="Ćwiczenia na dziś  /  Poziom "+number(i+1)+"  ·  "+lesson.items.reduce((s,x)=>s+x.seconds,0)/60+" min"
+ $("slider").value=prefs.rating[i]??0
  $("rating").textContent="Opanowanie poziomu "+(i+1)
- $("percent").textContent=prefs.rating[i]+"%"
+ $("percent").textContent=(prefs.rating[i]??0)+"%"
  nav();loadItem(0)
 }
 $("slider").oninput=()=>{
  prefs.rating[level]=+$("slider").value
  $("percent").textContent=prefs.rating[level]+"%"
  nav();save()
-}
-$("info").onclick=()=>{
- $("theoryLevel").textContent="Poziom "+(level+1)
- $("theoryBody").innerHTML=lesson.theory.map(s=>"<p>"+s+"</p>").join("")
- $("theory").showModal()
 }
 function loadItem(i){
  stop()
@@ -44,7 +71,7 @@ function loadItem(i){
  return '<button class="'+(item.section===j?"on":"")+'"><b>'+(j+1)+'</b><span>'+s+'<small>'+seconds/60+' min</small></span></button>'
  }).join("")
  Array.from($("steps").children).forEach((el,j)=>el.onclick=()=>loadItem(lesson.items.findIndex(x=>x.section===j)))
- $("part").textContent="Ćwiczenie "+(i+1)+" z "+lesson.items.length+(item.i?" · T. Hejda":"")
+ $("part").textContent="Ćwiczenie "+(i+1)+" z "+lesson.items.length+(item.section===1?" · T. Hejda":"")
  $("title").textContent=item.title
  $("hint").textContent=item.hint
  $("previous").disabled=!idx
@@ -100,15 +127,21 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape" && !document.fullscreenElement && studio.classList.contains("expanded"))collapse()
 })
 function pages(){
- const max=item.bars.length===5 && !studio.classList.contains("expanded")?5:4
+ const max=item.group??(item.bars.length===5 && !studio.classList.contains("expanded")?5:4)
  const count=Math.max(2,Math.min(max,Math.floor(paper.clientWidth/150)))
  const starts=[]
+ let depth=0
+ const connected=item.bars.map(s=>{
+  for(const c of s)depth+=c==="("?1:c===")"?-1:0
+  return depth>0||s.endsWith("-")
+ })
  for(let i=0;i<item.bars.length;){
   starts.push(i)
   let next=Math.min(i+count,item.bars.length)
   // Nie zostawiaj samotnego taktu pauzy po dwóch długich dźwiękach.
   if(i===0 && next===4 && item.bars.length===5 && item.bars[4]==="z4")next=2
-  if(next>i+1 && item.bars[next-1].endsWith("-"))next--
+  while(next>i && connected[next-1])next--
+  if(next===i)do{next++}while(connected[next-1])
   i=next
  }
  return starts
@@ -122,8 +155,8 @@ function staff(start,limit,slot){
  const [band,score,marks]=notation.children
  const music=item.bars.slice(start,limit).map((s,j)=>{
  const n=start+j+1
- const breath=n%breaths[item.i]===0 && n<book[item.i]?.split("|").length && (item.i!==15||n===4) && (item.i!==10||n!==12)
- return s+(breath?' "^V"':"")+"|"
+ const breath=item.hold||item.i===18?true:item.i===16?[4,12,20].includes(n):item.i===24?[2,4,10,12].includes(n):n%breaths[item.i]===0 && n<book[item.i]?.split("|").length && (item.i!==15||n===4) && (item.i!==10||n!==12)
+ return s.replaceAll("k","c'")+(breath?' "^V"':"")+"|"
  }).join("")
  const events=track.events.filter(e=>e.bar>=start&&e.bar<limit&&e.index>=0)
  const labels=$("labels").checked, keys=$("keys").checked
@@ -132,17 +165,23 @@ function staff(start,limit,slot){
  const scale=slot?1.45*factor:1.6
  const staffwidth=Math.max(row.clientWidth/scale,130+events.length*32,300)
  ABCJS.renderAbc(score,"X:1\nM:"+item.meter+"/4\nL:1/4\n%%stretchlast true\nK:C\n"+music+(limit===item.bars.length?"|":""),{
- staffwidth,add_classes:true,paddingtop:0,paddingbottom:0,paddingright:10,paddingleft:10,responsive:"resize"})
- const svg=score.querySelector("svg"),left=svg.getBoundingClientRect().left
+ staffwidth,add_classes:true,paddingtop:music.includes("(")?10:2,paddingbottom:4,paddingright:10,paddingleft:10,responsive:"resize"})
+ const svg=score.querySelector("svg")
+ // Długie łuki mogą wystawać poza wysokość obliczoną przez abcjs.
+ const bounds=svg.getBBox(),view=svg.viewBox.baseVal
+ const top=Math.min(0,bounds.y-3)
+ const bottom=Math.max(view.height,bounds.y+bounds.height+3)
+ svg.setAttribute("viewBox",[0,top,view.width,bottom-top].join(" "))
+ const left=svg.getBoundingClientRect().left
  marks.style.height=markHeight*factor+"px"
- marks.style.setProperty("--factor",factor)
+ marks.style.setProperty("--factor",Math.min(factor,row.clientWidth/staffwidth*.82))
  const boundaries=[0,...Array.from(svg.querySelectorAll(".abcjs-bar"),bar=>bar.getBoundingClientRect().left-left)]
  const elements=Array.from(svg.querySelectorAll(".abcjs-note"))
  marks.innerHTML=elements.map((g,j)=>{
  const r=(g.querySelector(".abcjs-notehead")||g).getBoundingClientRect()
  const x=r.left+r.width/2-left
  const n=notes.indexOf(events[j].n)
- return '<div style="left:'+x+'px">'+(labels?names[n]:"")+(keys?[...fingers[n]].map(v=>'<span class="dot '+(+v?"fill":"")+'"></span>').join(""):"")+"</div>"
+ return '<div style="left:'+x+'px">'+(labels?names[n]:"")+(keys?(n>=8?'<b class="thumb"></b>':"")+[...fingers[n]].map(v=>'<span class="dot '+(+v?"fill":"")+'"></span>').join(""):"")+"</div>"
  }).join("")
  elements.forEach((g,j)=>groups.push({g,mark:marks.children[j],event:events[j]}))
  if(slot){
@@ -178,7 +217,8 @@ function highlight(){
   const wrap=current===0 && activeRow>1
   activeRow=current
   page=start;end=limit
-  $("range").textContent="Takty "+(page+1)+"–"+end+" z "+item.bars.length
+  const base=item.firstBar||0
+  $("range").textContent="Takty "+(base+page+1)+"–"+(base+end)+" z "+(item.firstBar!=null?book[item.i].split("|").length:item.bars.length)
   $("back").disabled=page===0;$("forward").disabled=end===item.bars.length
   rows.forEach(r=>r.row.classList.toggle("active",r.row===row))
   visibleRows=visible
@@ -233,7 +273,7 @@ function start(){
  unlock();clearSound();playing=true
  startTime=context.currentTime+.06
  origin=startTime-offset*60/bpm
- nextBeat=Math.ceil(offset)
+ nextBeat=Math.ceil(offset*2)/2
  $("play").innerHTML=icon("pause")+"Pauza"
  tick()
 }
@@ -241,7 +281,7 @@ function stop(){
  if(!playing)return
  const now=context.currentTime
  elapsed+=Math.max(0,now-startTime)
- offset=Math.max(-item.meter,(now-origin)*bpm/60)
+ offset=Math.max(offset,(now-origin)*bpm/60)
  playing=false;clearSound()
  $("play").innerHTML=icon("play")+"Start"
 }
@@ -254,8 +294,8 @@ function display(t=elapsed){
  $("clock").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")
  $("elapsed").value=Math.min(1,t/duration())
  const b=beatIndex%track.length
- $("cue").textContent=!left?"Czas minął":beatIndex<0?(playing?"Przygotuj się · "+(-beatIndex):""):
- item.section===3&&level===1?(b<8?"Słuchaj":"Twoja odpowiedź"):
+ $("cue").textContent=!left?"Czas minął":beatIndex<0?(playing?"Przygotuj się · "+Math.ceil(-beatIndex):""):
+ item.section===3&&(item.voice||level===1)?(questionAt(atBeat(b).bar)?"Słuchaj":"Twoja odpowiedź"):
  item.section===3?"Improwizuj":atBeat(b).n==="z"?"Odpocznij":"Graj · "+names[notes.indexOf(atBeat(b).n)]
 }
 function tick(){
@@ -266,10 +306,10 @@ function tick(){
   if($("auto").checked)advance(true)
   return
  }
- const k=Math.max(-item.meter,Math.floor((now-origin)*bpm/60))
+ const k=Math.floor(Math.max(offset*2,(now-origin)*bpm/30))/2
  nextBeat=Math.max(k,nextBeat)
  while(origin+nextBeat*60/bpm<now+.15){
-  schedule(nextBeat,Math.max(now,origin+nextBeat*60/bpm));nextBeat++
+  schedule(nextBeat,Math.max(now,origin+nextBeat*60/bpm));nextBeat+=.5
  }
  if(k!==beatIndex){
   beatIndex=k

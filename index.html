@@ -7,14 +7,14 @@
 <body>
 <aside>
  <div class="brand"><svg width="35" height="40" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"><path d="M3 6l9-2q8-2 6 8l-5 15q-2 8 6 9t10-7l2-8M24 19l10 3M26 21l-3 7q-2 5-5 2M8 14l3 1M6 20l3 1"/></svg>Sax<span>Practice</span></div>
- <div class="kicker">Twoje poziomy</div>
- <nav id="levels"></nav>
+ <div class="kicker">Program nauki <strong id="overall"></strong></div>
+ <nav id="levels" aria-label="Rozdziały i poziomy"></nav>
  <div class="art"><svg viewBox="0 0 280 230" id="drawing" aria-hidden="true"></svg></div>
  <footer><i data-icon="sound"></i> Saksofon altowy Es</footer>
 </aside>
 <main>
  <header><div><div class="kicker" id="subtitle"></div><h1 id="heading"></h1></div>
- <div class="row"><button id="info"><i data-icon="book"></i>Teoria</button><button id="tune"><i data-icon="wave"></i>Tuner</button></div></header>
+ <div class="row"><button id="tune"><i data-icon="wave"></i>Tuner</button></div></header>
  <div id="steps"></div>
  <section id="pitch" hidden>
  <div class="row"><b>Tuner</b><label>Cel <select id="target"></select></label><button id="mic">Włącz mikrofon</button><button id="closePitch" aria-label="Zamknij tuner">✕</button></div>
@@ -42,7 +42,7 @@
  <div class="row"><button id="back" aria-label="Poprzednia pięciolinia">‹</button><small id="range"></small><button id="forward" aria-label="Następna pięciolinia">›</button>
  <button id="expand" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg><span>Pełny ekran</span></button></div></div>
  <div id="paper" tabindex="0" role="region" aria-label="Nuty ćwiczenia"></div>
- <div class="between legend"><small id="keyHelp">● naciśnij　○ zwolnij　·　od góry lewa, potem prawa ręka</small><span id="cue"></span></div>
+ <div class="between legend"><small id="keyHelp">● naciśnij　○ zwolnij　·　lewa, potem prawa　·　◆ klapa oktawowa</small><span id="cue"></span></div>
  <div class="player">
  <div class="row"><button id="play"><i data-icon="play"></i>Start</button><button id="reset" title="Od początku" aria-label="Od początku"><i data-icon="reset"></i></button><strong id="clock"></strong></div>
  <div class="row"><button id="slower" aria-label="Wolniej">−</button><label><input type="number" id="tempo" min="35" max="140" aria-label="Tempo"> BPM</label><button id="faster" aria-label="Szybciej">+</button></div>
@@ -54,7 +54,6 @@
  </div>
  <section class="progress"><div class="between"><b id="rating"></b><strong id="percent"></strong></div><input id="slider" aria-label="Opanowanie poziomu" type="range" value="0"><small id="save">Ustaw swoją ocenę. Zapisuje się w tej przeglądarce.</small></section>
 </main>
-<dialog id="theory"><form method="dialog"><button aria-label="Zamknij">✕</button></form><div class="kicker" id="theoryLevel"></div><h2>Teoria w skrócie</h2><div id="theoryBody"></div><small>Na podstawie „Szkoły na saksofon” Tadeusza Hejdy</small></dialog>
 <script src="vendor/abcjs-basic-min.js"></script>
-<script src="lessons.js"></script><script src="audio.js"></script><script src="app.js"></script><script src="tuner.js"></script>
+<script src="lessons.js"></script><script src="course.js"></script><script src="audio.js"></script><script src="app.js"></script><script src="tuner.js"></script>
 </body></html>

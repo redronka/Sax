@@ -1,5 +1,5 @@
 // Wysokości koncertowe dla zapisu altu Es.
-const midi = [51,53,55,56,58,60,62,63]
+const midi = [51,53,55,56,58,60,62,63,65,67,68,70,72,74,75]
 const hz = n => 440 * 2 ** ((n-69)/12)
 const pitchOf = n => hz(midi[notes.indexOf(n)])
 let context,master,bus,clickBus
@@ -44,7 +44,64 @@ const chords=[
  [[58,62,65,69],[55,58,62,65],[60,63,67,70],[58,62,65,69],[56,60,63,67],[51,55,58,62],[53,56,60,63],[56,60,63,67]],
  [[51,55,58,62],[55,58,62,65],[53,56,60,63],[51,55,58,62],[58,62,65,69],[55,58,62,65],[53,57,60,63],[51,55,58,62]]
 ]
+const voicings={"6":[4,7,9],maj7:[4,7,11],"7":[4,7,10],m7:[3,7,10],m9:[3,10,14]}
+function guitar(t,n,d,v){
+ tone(t,hz(n),d,v,"triangle",true)
+ tone(t,hz(n+19),d*.32,v*.28,"sine",true)
+}
+let noise
+function brush(t,d,v,high=false){
+ if(!noise){
+  noise=context.createBuffer(1,context.sampleRate,context.sampleRate)
+  const data=noise.getChannelData(0)
+  for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
+ }
+ const src=context.createBufferSource(),filter=context.createBiquadFilter(),g=context.createGain()
+ src.buffer=noise
+ filter.type="highpass"
+ filter.frequency.value=high?6500:1800
+ g.gain.setValueAtTime(v,t)
+ g.gain.exponentialRampToValueAtTime(.0001,t+d)
+ src.connect(filter).connect(g).connect(bus)
+ src.start(t);src.stop(t+d)
+}
+function questionAt(bar){return item.section===3 && (item.voice||level===1) && bar%4<2}
+function arrangement(t,d,bar,beat){
+ const {style,voice,harmony,meter}=item
+ const symbol=harmony[bar],root=midi[notes.indexOf(symbol[0])]
+ const chord=voicings[symbol.slice(1)].map(i=>root+i)
+ const last=beat===meter-1,blues=style==="blues",waltz=style==="waltz"
+ const gain=style==="rise"?[.45,.65,.82,1,.84,.7,.55,.42][bar]:1
+ const bass=style==="pedal"?midi[4]:root
+ if(blues||!beat||beat===2&&meter===4&&!(style==="rise"&&bar>=4)){
+  const step=blues?[0,4,7,9][beat]:beat&&style!=="pedal"?7:0
+  tone(t,hz(bass-12+step),d*(blues?1.25:meter===3?2.7:2),.18*gain,"triangle",true)
+ }
+ if(style==="duo")return
+ if(waltz){
+  if(beat&&!voice)chord.forEach(n=>piano(t,n,d,.067))
+  if(bar>=4&&!voice&&last)guitar(t+d*.5,chord[1],d,.075)
+  brush(t,.28,beat?.042:.07)
+  return
+ }
+ if(blues){
+  if(beat%2)chord.forEach(n=>guitar(t,n,.68*d,.07))
+  if(last)piano(t+d*.66,chord[bar%3],d,.09)
+ }else{
+  if(!beat)chord.forEach((n,j)=>{
+   tone(t+j*.012,hz(n),meter*d,.041*gain)
+   piano(t+j*.012,n,2*d,.045*gain)
+  })
+  if(!voice && (style==="guitar"||style==="rise"&&bar<4||bar===3&&last))
+   guitar(t+d*.5,chord[beat%3],d,.085*gain)
+ }
+ if(beat%2)brush(t,.23,.09*gain)
+ else tone(t,68,.32,.14*gain,"sine",true)
+ if(bar>=4||blues)brush(t+d*(blues?.66:.5),.09,.043*gain,true)
+ if(last && bar===harmony.length-1)brush(t+d*.75,.14,.08)
+}
 function backing(t,d,bar,beat){
+ if(item.harmony)return arrangement(t,d,bar,beat)
  let seq=chords[level]
  if(item.section===3)seq=[ [chords[0][0]], [chords[1][0],chords[1][1]], [seq[4],seq[2],seq[2],seq[0]] ][level]
  const chord=seq[bar%seq.length]
@@ -58,19 +115,37 @@ function backing(t,d,bar,beat){
 }
 function timeline(){
  const events=[]
- let beat=0,index=0
+ let beat=0,index=0,slur=false,levelGain=1,ramp=null
  item.bars.forEach((bar,b)=>{
-  const raw=bar.replace(/![^!]*!/g,"")
+  const raw=bar.replace(/"[^"]*"/g,"").replace(/!accent!/g,">")
   let pos=0
-  for(const [,n,num,tie] of raw.matchAll(/([A-Gcz])(\d?)(-?)/g)){
-   const duration=Number(num)||1
-   const ev={n,index:n==="z"?-1:index++,bar:b,start:beat,duration,pos,tie}
+  for(const [,mark,open,accent,n,num,half,tie,close] of raw.matchAll(/!([^!]+)!|(\(?)(>?)([A-Ga-gkz])(\d?)(\/2)?(-?)(\)?)/g)){
+   if(mark){
+    if(mark==="p")levelGain=.42
+    if(mark==="mf")levelGain=.78
+    if(mark==="f")levelGain=1
+    if(mark==="<("||mark===">(")ramp={first:events.length,start:beat,up:mark==="<("}
+    if(ramp&&(mark==="<)"||mark===">)")){
+     const {first,start,up}=ramp
+     for(const e of events.slice(first)){
+      const fraction=(e.start-start)/Math.max(1,beat-start)
+      e.gain=up?.42+.58*fraction:1-.58*fraction
+     }
+     levelGain=up?1:.42
+     ramp=null
+    }
+    continue
+   }
+   const duration=(Number(num)||1)/(half?2:1)
+   if(open)slur=true
+   const ev={n,index:n==="z"?-1:index++,bar:b,start:beat,duration,pos,tie,accent,gain:levelGain,legato:slur&&!close}
+   if(close)slur=false
    events.push(ev)
    beat+=duration
    pos+=duration
   }
   if(pos!==item.meter)throw Error("Niepełny takt "+(b+1)+" w "+item.title)
-  if([1,7].includes(item.i)){
+  if(item.hold||[1,7,18].includes(item.i)||item.i===22&&bar.includes("H")){
    events.at(-1).duration+=2
    beat+=2
    events.push({n:"z",index:-1,bar:b,start:beat,duration:4,pos:6})
@@ -88,16 +163,22 @@ function atBeat(b){return track.events.find(e=>e.start<=b && b<e.start+e.duratio
 function schedule(k,t){
  const mode=$("mode").selectedIndex
  const d=60/bpm
- if(k<0){tone(t,k===-item.meter?1100:800,.09,.24,"sine",true,false,clickBus);return}
+ if(k<0){if(Number.isInteger(k))tone(t,k===-item.meter?1100:800,.09,.24,"sine",true,false,clickBus);return}
  const b=k%track.length,e=atBeat(b),pos=e.pos+b-e.start
- tone(t,pos===0?1050:720,.08,.23,"sine",true,false,clickBus)
+ if(Number.isInteger(k))tone(t,pos===0?1050:720,.08,.23,"sine",true,false,clickBus)
  if(mode===3)return
- if(item.section>=2)backing(t,d,e.bar,pos)
- const question=item.section===3&&level===1&&e.bar<2
+ if(item.section>=2&&Number.isInteger(k))backing(t,d,e.bar,pos)
+ const question=questionAt(e.bar)
  if(e.start===b && e.n!=="z" && !e.joined && (mode<2||question&&mode===2)){
-  const gain=(mode===0||question ? .27 : .105)*(item.i===2?1.18:1)
-  const length=d*e.sound*.96
-  const swell=item.bars[e.bar].includes("!<(!")
+  const swell=!!e.tie&&item.bars[e.bar].includes("!<(!")
+  const gain=(mode===0||question ? .27 : .105)*(e.accent?1.18:swell?1:e.gain)
+  const length=d*e.sound*(e.legato?1.02:e.accent?.81:.96)
+  if(question&&item.voice){
+   const n=midi[notes.indexOf(e.n)]
+   if(item.voice==="bass")tone(t,hz(n-12),length,gain,"triangle",true)
+   else (item.voice==="guitar"?guitar:piano)(t,n,length,gain)
+   return
+  }
   tone(t,pitchOf(e.n),length,gain,"triangle",false,swell)
   tone(t,pitchOf(e.n)*2,length,gain*.18,"sine",false,swell)
  }
