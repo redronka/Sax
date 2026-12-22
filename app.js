@@ -13,15 +13,6 @@ function save(){
  try{localStorage.setItem("sax.practice.v1",JSON.stringify(prefs))}
  catch{$("save").textContent="Przeglądarka zablokowała zapis. Wynik jest tymczasowy."}
 }
-const chapters=[
- [7,"Pierwsze frazy i klapa oktawowa"],[14,"Interwały i legato"],
- [22,"C-dur i G-dur"],[31,"D-dur, A-dur i utwory"],
- [46,"Skraje skali i bemole"],[53,"Artykulacja i fraza"],
- [66,"Gamy durowe i chromatyka"],[83,"Tonacje molowe"],
- [94,"Ozdobniki i tryle"],[104,"Akordy i harmonia"],
- [115,"Skoki, wariacje i glissando"],[128,"Muzyka taneczna i sola"],
- [133,"Sekcja i style jazzowe"]
-]
 const number=n=>String(n).padStart(2,"0")
 let panel=null,manualURL=null
 function progress(from,to){
@@ -68,6 +59,7 @@ function openPanel(c){
   if(card)loadItem(Number(card.dataset.song))
  }
  nav()
+ $("songs").scrollTop=0
  loadItem(0)
 }
 function loadLevel(i){
@@ -116,6 +108,12 @@ function loadItem(i,alternative=null){
   bpm=lesson.tempo=item.tempo
   $("tempo").value=bpm
   Array.from($("songs").children).forEach((el,j)=>el.setAttribute("aria-pressed",i===j))
+  if(panel==="finalSong")$("subtitle").textContent="Finał kursu · "+item.focus
+  if(Number.isInteger(panel)){
+   const list=$("songs"),card=list.children[i]
+   if(card.offsetTop<list.scrollTop)list.scrollTop=card.offsetTop
+   if(card.offsetTop+card.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=card.offsetTop+card.offsetHeight-list.clientHeight
+  }
   $("part").textContent=item.artist
   if(item.url){
    const link=document.createElement("a")
@@ -124,19 +122,24 @@ function loadItem(i,alternative=null){
    $("part").append(" · ",link)
   }
   $("previous").disabled=i===0
-  $("next").textContent=panel==="maryi"?"Wróć do finału":i===lesson.items.length-1?"Wróć do lekcji":"Następny utwór"
+  $("next").textContent=panel==="maryi"||panel==="finalSong"?"Wróć do finału":i===lesson.items.length-1?"Wróć do lekcji":"Następny utwór"
  }else{
  $("encore").hidden=true
- const option=item.section===2&&(repertoire.flat().find(s=>s.from===level+1&&s.lessonVersion) || (level+1===rhythmPractice.from&&rhythmPractice))
- if(option){
-  $("variant").hidden=false
-  $("variant").innerHTML=`<button>${alternative?"Wróć do melodii lekcji":"Zagraj zamiast melodii · "+option.title}</button>`
-  $("variant").firstChild.onclick=()=>{
-   const returnTempo=bpm
-   bpm=alternative?item.returnTempo:option.tempo
-   $("tempo").value=bpm
-   loadItem(i,alternative?null:{...option,...option.lessonVersion,returnTempo,seconds:item.seconds})
-  }
+ if(item.section===2){
+  const options=alternative?[null]:songVersions.filter(s=>s.from===level+1)
+  if(!alternative&&level+1===rhythmPractice.from)options.push(rhythmPractice)
+  $("variant").hidden=!options.length
+  $("variant").replaceChildren(...options.map(option=>{
+   const button=document.createElement("button")
+   button.textContent=option?"Zagraj zamiast melodii · "+option.title:"Wróć do melodii lekcji"
+   button.onclick=()=>{
+    const returnTempo=bpm
+    bpm=option?option.tempo:item.returnTempo
+    $("tempo").value=bpm
+    loadItem(i,option?{...option,...option.lessonVersion,returnTempo,seconds:item.seconds}:null)
+   }
+   return button
+  }))
  }
  $("steps").innerHTML=sections.map((s,j)=>{
  const seconds=lesson.items.filter(x=>x.section===j).reduce((a,x)=>a+x.seconds,0)
@@ -186,7 +189,7 @@ async function advance(automatic){
   if(automatic)start()
  }else{
   if(studio.classList.contains("expanded"))await collapse()
-  if(panel==="maryi")return $("finalLink").click()
+  if(panel==="maryi"||panel==="finalSong")return $("finalLink").click()
   if(panel!==null)return loadLevel(chapters[panel][0]-1)
   const c=chapters.findIndex(([end])=>end===level+1)
   if(level+1===chapters.at(-1)[0]){

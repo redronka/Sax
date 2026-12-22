@@ -21,10 +21,14 @@ function clearSound(){
  clickBus.gain.value=Number($("metronome").checked)
  clickBus.connect(bus)
 }
-function tone(t,f,d,v,type="sine",decay=false,swell=false,output=bus){
+function tone(t,f,d,v,type="sine",decay=false,swell=false,output=bus,glideTo){
  const o=context.createOscillator(), g=context.createGain()
  o.type=type
  o.frequency.value=f
+ if(glideTo){
+  o.frequency.setValueAtTime(f,t+d*.18)
+  o.frequency.exponentialRampToValueAtTime(glideTo,t+d*.98)
+ }
  g.gain.setValueAtTime(0,t)
  g.gain.linearRampToValueAtTime(swell?v*.25:v,t+Math.min(.018,d*.2))
  if(swell)g.gain.linearRampToValueAtTime(v,t+d*.5)
@@ -133,14 +137,14 @@ function arrangement(t,d,bar,beat){
  }
  if(blues){
   if(beat%2)chord.forEach(n=>guitar(t,n,.68*d,.07))
-  if(last)piano(t+d*.66,chord[bar%3],d,.09)
+  if(last)piano(t+d*.66,chord[bar%chord.length],d,.09)
  }else{
   if(!beat)chord.forEach((n,j)=>{
    tone(t+j*.012,hz(n),meter*d,.041*gain)
    piano(t+j*.012,n,2*d,.045*gain)
   })
   if(!voice && (style==="guitar"||style==="rise"&&bar<4||bar===3&&last))
-   guitar(t+d*.5,chord[beat%3],d,.085*gain)
+   guitar(t+d*.5,chord[beat%chord.length],d,.085*gain)
  }
  if(beat%2)brush(t,.23,.09*gain)
  else tone(t,68,.32,.14*gain,"sine",true)
@@ -165,11 +169,12 @@ function timeline(){
  const events=[]
  let beat=0,index=0,slur=false,levelGain=1,ramp=null
  item.bars.forEach((bar,b)=>{
-  const raw=bar.replace(/"[^"]*"/g,"").replace(/!accent!/g,">")
-  let pos=0,triple=0,graces=[]
+  const raw=bar.replaceAll('"^gliss."',"!slide!").replace(/"[^"]*"/g,"").replace(/!accent!/g,">")
+  let pos=0,triple=0,graces=[],slide=false
   const changes={}
   for(const [,mark,ornament,tuplet,open,accent,art,token,num,div,tie,close] of raw.matchAll(/!([^!]+)!|\{([^}]+)\}|(\(3)?(\(?)(>?)([.M]?)([\^_=]{0,2}[A-Ga-gkz][,']?)(\d?)(?:\/([24]))?(-?)(\)?)/g)){
    if(mark){
+    if(mark==="slide")slide=true
     if(mark==="p")levelGain=.42
     if(mark==="mf")levelGain=.78
     if(mark==="f")levelGain=1
@@ -197,6 +202,7 @@ function timeline(){
    if(open)slur=true
    const ev={n,grip,art,index:n==="z"?-1:index++,bar:b,start:beat,duration,pos,tie,accent,gain:levelGain,legato:slur&&!close}
    if(close)slur=false
+   if(slide){ev.slide=true;slide=false}
    if(graces.length){ev.graces=graces;graces=[]}
    events.push(ev)
    beat=Math.round((beat+duration)*12)/12
@@ -212,6 +218,7 @@ function timeline(){
  })
  for(let j=0;j<events.length;j++){
   const e=events[j]
+  if(e.slide)e.glideTo=events[j+1].n
   e.sound=e.duration
   if(e.tie){e.sound+=events[j+1].duration;events[j+1].joined=true}
  }
@@ -274,7 +281,8 @@ function schedule(k,t){
    else (item.voice==="guitar"?guitar:piano)(t,n,length,gain)
    return
   }
-  tone(t,pitchOf(e.n),length,gain,"triangle",false,swell)
-  tone(t,pitchOf(e.n)*2,length,gain*.18,"sine",false,swell)
+  const glide=e.slide?pitchOf(e.glideTo):undefined
+  tone(t,pitchOf(e.n),length,gain,"triangle",false,swell,bus,glide)
+  tone(t,pitchOf(e.n)*2,length,gain*.18,"sine",false,swell,bus,glide&&glide*2)
  }
 }

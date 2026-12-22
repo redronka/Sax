@@ -4,7 +4,7 @@ const vm = require("node:vm")
 const assert = require("node:assert/strict")
 const source = name => fs.readFileSync(name+".js","utf8")
 const scope = vm.createContext({assert,abc:require("../vendor/abcjs-basic-min.js")})
-vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio","advanced","harmony"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
+vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio","advanced","harmony","leaps","collection"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
 vm.runInContext(`
 let item
 for(const token of ["^G","^g"]){
@@ -49,19 +49,34 @@ for(let i=1;i<=224;i++){
 }
 assert.ok(catalog.some(s=>s.id==="panther"&&!s.vocal&&s.video==="VyZiIuMufTA"))
 assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length)
-for(const s of catalog)assert.ok(s.id && s.artist && s.title && s.video && s.goal)
+for(const s of catalog)assert.ok(s.id && s.artist && s.title && (s.video||versionsBySong.has(s.id)) && s.goal)
 assert.ok(catalog.find(s=>s.id==="maryi").vocalVideo)
 for(const s of catalog.filter(s=>s.vocal))assert.ok(s.vocalVideo)
 for(const s of repertoire.flat())assert.ok(catalog.some(c=>c.title===s.title && c.artist===s.artist))
-assert.deepEqual(repertoire.map(list=>list.length),[2,5,3,3,4,3,3,3,3,3])
+assert.deepEqual(repertoire.map(list=>list.length),[2,6,7,10,12,13,14,16,17,18,19])
+for(const [i,list] of repertoire.entries()){
+ const ids=new Set(list.map(s=>s.songId))
+ assert.equal(ids.size,list.length)
+ for(const previous of repertoire[i-1]||[])assert.ok(ids.has(previous.songId),previous.title)
+ for(const song of list){
+  assert.ok(song.from<=chapters[i][0])
+  assert.equal(song,versionsBySong.get(song.songId).filter(v=>v.from<=chapters[i][0]).at(-1))
+ }
+}
+for(const [id,versions] of versionsBySong){
+ const first=versions[0].from
+ assert.ok(!repertoireThrough(first-1).some(s=>s.songId===id))
+ assert.ok(repertoireThrough(first).some(s=>s.songId===id))
+ assert.ok(repertoire.at(-1).includes(versions.at(-1)))
+}
 for(const [i,list] of repertoire.slice(0,2).entries()){
- const part=list[0],last=i===0?3:6
+ const part=list.find(s=>s.songId==="maryi"),last=i===0?3:6
  assert.equal(part.totalBars,last)
  assert.deepEqual(part.bars,beginner.bars.slice(0,last).map((b,j)=>j===last-1?b.replace(/-$/,""):b))
  assert.deepEqual(part.vocalTrack,maryiPart(1,last,"C").vocalTrack)
- assert.deepEqual(list.filter(s=>s.vocal).map(s=>s.artist),["TGD","Richard Marx"])
+ assert.deepEqual(list.filter(s=>s.vocal).map(s=>s.artist).sort(),["Richard Marx","TGD"])
 }
-for(const s of [...repertoire.flat(),rhythmPractice]){
+for(const s of [...songVersions,rhythmPractice]){
  for(item of s.lessonVersion?[s,{...s,...s.lessonVersion}]:[s]){
   if(!item.vocalTrack){
    assert.equal(item.bars.length,item.harmony.length)
@@ -70,8 +85,15 @@ for(const s of [...repertoire.flat(),rhythmPractice]){
   assert.equal(timeline().length,item.bars.length*item.meter)
  }
 }
-assert.equal(levels.length,104)
+assert.equal(levels.length,115)
 const technicalParts=n=>levels[n-1].items.filter(x=>x.section===1)
+assert.deepEqual(technicalParts(115).map(s=>s.key),["A","C","G","E","D","Em"])
+for(const [direction,part] of technicalParts(114).slice(1,3).entries()){
+ item=part
+ const slides=timeline().events.filter(e=>e.slide)
+ assert.equal(slides.length,10)
+ for(const [i,slide] of slides.entries())assert.equal(slide.glideTo-slide.n,(direction?-1:1)*(i+2))
+}
 assert.equal(technicalParts(63).length,12)
 assert.equal(technicalParts(90)[0].bars.length,9)
 assert.deepEqual(technicalParts(90).slice(1).map(x=>[x.author,x.tempo,x.meter,x.bars.length,x.countBars]),[[true,60,4,8,1],[true,84,2,8,2]])
@@ -115,9 +137,9 @@ for(const [i,l] of levels.slice(14).entries()){
  const times=[0,1,2,3].map(section=>l.items.filter(x=>x.section===section).reduce((s,x)=>s+x.seconds,0))
  assert.ok(times[1]>=780)
  assert.deepEqual([times[0],times[2],times[3]],[360,300,360])
- assert.ok(l.items.filter(x=>x.section===1).every(x=>i>=80?x.sourcePage>=94&&x.sourcePage<=103:i<39?x.sourcePage>=14&&x.sourcePage<=51:x.author?[90,91,92].includes(i+15):x.sourcePage>=52&&x.sourcePage<=92))
+ assert.ok(l.items.filter(x=>x.section===1).every(x=>i>=90?x.sourcePage>=104&&x.sourcePage<=114:i>=80?x.sourcePage>=94&&x.sourcePage<=103:i<39?x.sourcePage>=14&&x.sourcePage<=51:x.author?[90,91,92].includes(i+15):x.sourcePage>=52&&x.sourcePage<=92))
 }
-for(item of [...levels.slice(14).flatMap(l=>l.items),...repertoire.flat()].filter(x=>x.unit)){
+for(item of [...levels.slice(14).flatMap(l=>l.items),...songVersions].filter(x=>x.unit)){
  const tune=abc.parseOnly("X:1\\nM:"+(item.signature||item.meter+"/"+item.unit)+"\\nL:1/"+item.unit+"\\nK:"+item.key+"\\n"+item.bars.join("|").replaceAll("M","!wedge!")+"||")[0]
  const id=item.title+" "+item.bars[0]
  assert.ok(!tune.warnings,id+" "+tune.warnings)
@@ -184,7 +206,7 @@ for(item of levels.slice(94).flatMap(l=>l.items).filter(x=>x.focusNote!==undefin
  }
 }
 piano=originalPiano
-for(item of [...levels.slice(14).flatMap(l=>l.items),...repertoire.slice(2).flat()]){
+for(item of [...levels.slice(14).flatMap(l=>l.items),...songVersions.filter(s=>s.unit||s.vocalTrack)]){
  track=timeline()
  played=0
  for(let k=0;k<track.length*24;k++)schedule(k/12,k/12)

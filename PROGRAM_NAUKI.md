@@ -22,13 +22,13 @@
 
 - **Poziomy 1–3** są zatwierdzone i działają. Zachowujemy [projekt poziomu 1](poziom-1.md) i uzgodniony wariant A. Pierwsze fragmenty ćwiczeń 1 i 7 wracają w całości na poziomie 2.
 - **Poziomy 4–14** domykają pierwsze dwa rozdziały. Szczegóły sesji zawierają [poziomy 4–6](poziomy-4-6.md) i [poziomy 7–14](poziomy-7-14.md).
-- **Poziomy 15–104** działają w aplikacji. W części 2 zakres pętli na ekranie jest podany przy numerze ćwiczenia. Do pełnych przebiegów, powtórek i wariantów artykulacji użyj wskazanej strony podręcznika. Czas na pracę z książką wlicza się do lekcji.
-- **Poziomy 105–133** to plan ramowy. Na prośbę użytkownika od razu przygotowujemy i wdrażamy wskazane lekcje bez osobnej akceptacji projektu. Dobieramy takty, tempo, czas, powtórki, melodię i aranżację zgodnie z zasadami projektu.
+- **Poziomy 15–115** działają w aplikacji. W części 2 zakres pętli na ekranie jest podany przy numerze ćwiczenia. Do pełnych przebiegów, powtórek i wariantów artykulacji użyj wskazanej strony podręcznika. Czas na pracę z książką wlicza się do lekcji.
+- **Poziomy 116–133** to plan ramowy. Na prośbę użytkownika od razu przygotowujemy i wdrażamy wskazane lekcje bez osobnej akceptacji projektu. Dobieramy takty, tempo, czas, powtórki, melodię i aranżację zgodnie z zasadami projektu.
 - Wszystkie opracowane poziomy są dostępne od początku. Każdy ma stałą kolejność, bez losowania. Własną ocenę 0–100% ustawiasz ręcznie. Do tej samej sesji możesz wracać przez wiele dni. Liczba poziomów nie wyznacza liczby dni nauki.
 
 ## Jak czytać plan
 
-**30 minut to czas orientacyjny.** Na poziomach 15–104 sesje trwają od 30 do 65 minut, zależnie od materiału w PDF. Punktem wyjścia od poziomu 7 jest 6 minut rozgrzewki, 13 minut z książką, 5 minut melodii i 6 minut improwizacji. Przy dłuższej etiudzie można przesunąć czas między częściami. Poziomy 1–3 zachowują 15, 30 i 25 minut, a poziomy 4–6 mają po 30 minut.
+**30 minut to czas orientacyjny.** Na poziomach 15–115 sesje trwają od 30 do 65 minut, zależnie od materiału w PDF. Punktem wyjścia od poziomu 7 jest 6 minut rozgrzewki, 13 minut z książką, 5 minut melodii i 6 minut improwizacji. Przy dłuższej etiudzie można przesunąć czas między częściami. Poziomy 1–3 zachowują 15, 30 i 25 minut, a poziomy 4–6 mają po 30 minut.
 
 1. **Oddech i brzmienie.** Powracają długie dźwięki, kontrola głośności, miękkie wejścia i przerwy. Wskazówki nad tabelami opisują kierunek rozgrzewki na danym etapie. Nową technikę poznajemy najpierw w jej miejscu w książce.
 2. **Praktyka z podręcznika.** Każdy zakres obejmuje oba końce. Domyślnie gramy wszystkie takty wskazanych numerów w kolejności druku. Przy podziale jednego numeru między poziomy granice wskazuje strona, wiersz lub nazwa wariacji. Wzory, gamy i chwyty przy ćwiczeniach pozostają w tej samej kolejności. Zachowujemy oryginalny rytm, oznaczenia i formę. Nuty składamy od nowa. Pomijamy wykład teoretyczny.

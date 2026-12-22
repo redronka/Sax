@@ -24,7 +24,7 @@ const repertoire=[
    "GGFE|D2z2","Cmaj7 G6")
  ],
  [
-  maryiExcerpt(7,6,60),
+  maryiExcerpt(8,6,60),
   chorus(10,"Right Here Waiting","Richard Marx","Refren · dwa zdania",60,
    "Zagraj obie części refrenu w uproszczonym rytmie. Zostaw oddech przed powtórzeniem D.",
    "G2G/2F/2 E|D3z|D2D/2E/2 F|E3z","Cmaj7 G6 Dm7 Am7"),

@@ -36,7 +36,7 @@
 [hidden],.freePlay #steps,.freePlay .progress,.freePlay #elapsed,.freePlay label:has(#auto){display:none!important}
 nav .musicLink{grid-column:1/-1;color:var(--gold);font-size:14px;white-space:normal}
 .musicLink b{float:right}
-#songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:20px 0}
+#songs{position:relative;max-height:clamp(190px,32vh,360px);overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:20px 0}
 #songs button{display:grid;height:auto;justify-content:start;gap:3px;text-align:left;white-space:normal;padding:12px 16px;border-radius:14px}
 #songs button[aria-pressed=true]{background:#e8f7f2;border-color:var(--green);box-shadow:inset 4px 0 var(--green)}
 #songs strong{font-size:17px}

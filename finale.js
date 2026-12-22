@@ -80,7 +80,7 @@ function drawLibrary(){
   button.dataset.songId=s.id
   const label=document.createElement("strong"),sub=document.createElement("small")
   label.textContent=s.title
-  sub.textContent=s.artist+(hasPdf(s)?" · PDF":isAlto(s)?" · alt Es":"")
+  sub.textContent=s.artist+(versionsBySong.has(s.id)?" · Zagraj":"")+(hasPdf(s)?" · PDF":isAlto(s)?" · alt Es":"")
   button.append(label,sub)
   button.onclick=()=>{showSong(s);if(innerWidth<701)$("songDetail").scrollIntoView()}
   list.append(button)
@@ -122,14 +122,20 @@ function showSong(s){
   const heading=document.createElement("h3")
   heading.textContent="Przygotowanie od poziomu "+s.from
   $("related").append(heading)
-  repertoire.forEach((songs,c)=>{
-   const i=songs.findIndex(entry=>entry.title===s.title&&entry.artist===s.artist)
-   if(i<0)return
+  const versions=versionsBySong.get(s.id)||[]
+  if(s.id==="maryi"){
+   const full=document.createElement("button")
+   full.textContent="Zagraj całość · "+maryiBars.length+" takty ›"
+   full.onclick=()=>openMaryi(1,maryiBars.length)
+   $("related").append(full)
+  }
+  for(const entry of versions.slice().reverse()){
    const button=document.createElement("button")
-   button.textContent="Po "+chapters[c][0]+" · "+songs[i].focus+" ›"
-   button.onclick=()=>{openPanel(c);loadItem(i)}
+   const best=s.id!=="maryi"&&entry===versions.at(-1)
+   button.textContent=(best?"Zagraj · ":"Poziom "+entry.from+" · ")+entry.focus+(entry.vocalTrack?" · "+entry.bars.length+" t.":"")+" ›"
+   button.onclick=()=>openArrangement(entry)
    $("related").append(button)
-  })
+  }
   if(!$("related").querySelector("button"))$("related").append("Fragment do ćwiczeń jest w planie kursu.")
  }
  clearScore()
@@ -231,6 +237,17 @@ $("previewKey").onchange=previewMaryi
 $("voiceKey").onchange=()=>{
  $("previewKey").value=$("voiceKey").value
  openMaryi(item.firstBar+1,item.firstBar+item.bars.length,true)
+}
+function openArrangement(entry){
+ closeFinale()
+ level=-1
+ panel="finalSong"
+ lesson={items:[entry]}
+ document.body.classList.add("freePlay")
+ $("songs").hidden=$("encore").hidden=true
+ $("heading").textContent=entry.title
+ nav()
+ loadItem(0)
 }
 function openMaryi(first,last,keep=false){
  const part=maryiPart(first,last,$("previewKey").value)

@@ -4,9 +4,29 @@
 
 Henry Mancini – [Różowa Pantera (The Pink Panther Theme)](https://www.youtube.com/watch?v=VyZiIuMufTA). Na poziomie 39 po ćwiczeniach Es i w panelu po 46 dostępne są dwie frazy na alt Es w a-moll, 76 BPM. Wysokości przeniesiono z [lekcji Get Your Sax Together](https://www.getyoursaxtogether.com/blog/panther). Rytm uproszczono, a bas, fortepian i szczotki opracowano do ćwiczenia w pętli. Tonacja podkładu to c-moll. Wersji nie porównano z dźwiękiem z podanego filmu.
 
-## Dostępne panele 03–10
+## Repertuar narastający
 
-W każdej z tych sekcji są trzy lub cztery pętle bez oceny i limitu czasu. Utwory wymagające nowych nagrań zostają w planie do późniejszego opracowania. Liczby w nawiasach wskazują poziom, na którym można również wybrać ten fragment zamiast melodii lekcji.
+Każdy panel obejmuje utwory ze wszystkich wcześniejszych rozdziałów. Gdy pojawia się kolejne opracowanie, zajmuje kartę tego samego utworu. W Finale można uruchomić najnowszą wersję i wrócić do wcześniejszych. Oznaczenie „Zagraj” wyróżnia utwory z interaktywnym zapisem. Materiały oczekujące na nagranie pozostają w katalogu.
+
+| Rozdział | Nowe utwory | Łącznie |
+|---|---|---:|
+| 01 | Kolęda Maryi, Right Here Waiting | 2 |
+| 02 | Oda do radości, Star Trek, El Dorado, Star Wars | 6 |
+| 03 | When the Saints Go Marching In | 7 |
+| 04 | ’O sole mio, La Paloma, Walc Brahmsa | 10 |
+| 05 | Karlik, Różowa Pantera | 12 |
+| 06 | Jingle Bells | 13 |
+| 07 | Aria Adeli | 14 |
+| 08 | Autumn Leaves, Summertime | 16 |
+| 09 | Czardasz | 17 |
+| 10 | Amazing Grace | 18 |
+| 11 | Karnawał wenecki | 19 |
+
+Opracowania instrumentalne z materiału kursu korzystają z ćwiczeń 41, 68, 70, 73, 98, 146, 167, 168, 206 i 236. Oda do radości, Jingle Bells i Amazing Grace mają uproszczony rytm. Akompaniamenty przygotowano do ćwiczenia w pętli na alcie Es.
+
+## Zmiany wersji w rozdziałach 03–10
+
+Utwory wymagające nowych nagrań zostają w planie do późniejszego opracowania. Liczby w nawiasach wskazują poziom, na którym można również wybrać ten fragment zamiast melodii lekcji.
 
 | Po poziomie | Wokal TGD „Kolęda Maryi” | Pozostałe propozycje |
 |---|---|---|
@@ -81,7 +101,7 @@ Zachowujemy trzy osobne utwory. „Bo kocham” pozostaje na poziomie 15.
 
 ## Przerywniki po rozdziałach
 
-Docelowo w każdym panelu od trzech do sześciu propozycji. W dalszych rozdziałach wracają te same melodie w nowych aranżacjach. Poniżej podano numery ostatnich poziomów rozdziałów.
+Poniżej zachowano propozycje do dalszego opracowania. W dalszych rozdziałach wracają te same melodie w nowych aranżacjach. Poniżej podano numery ostatnich poziomów rozdziałów.
 
 | Po poziomie | Co wybrać | Cel |
 |---:|---|---|

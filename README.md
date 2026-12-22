@@ -10,7 +10,9 @@ Codzienna praktyka na saksofonie altowym Es. Otwórz `index.html` w przeglądarc
 - [Poziomy 4–6](poziomy-4-6.md) · po 30 minut · ćwiczenia 16–23.
 - [Poziom 7 i rozdział 2](poziomy-7-14.md) · po 30 minut · ćwiczenia 24–32.
 
-Menu obejmuje [13 rozdziałów i 133 poziomy](PROGRAM_NAUKI.md). Dostępne są poziomy 1–104. Ocena całego programu uwzględnia wszystkie 133 poziomy. Rozdziały 9 i 13 mają [zatwierdzone uzupełnienia](UZUPELNIENIA.md).
+Menu obejmuje [13 rozdziałów i 133 poziomy](PROGRAM_NAUKI.md). Dostępne są poziomy 1–115. Ocena całego programu uwzględnia wszystkie 133 poziomy. Rozdziały 9 i 13 mają [zatwierdzone uzupełnienia](UZUPELNIENIA.md).
+
+**Rozdział 11** obejmuje poziomy 105–115. Przećwicz kolejno duże skoki, etiudy, temat i cztery wariacje „Karnawału weneckiego”, glissanda i sześć przykładów transpozycji na alt Es. W dłuższych utworach pętle obejmują wybrane takty. Pełny przebieg, oznaczenia tempa i zakończenia znajdziesz na s. 104–114. W trybie **Posłuchaj** syntezator płynnie zmienia wysokość od nuty oznaczonej „gliss.” do następnej.
 
 **Rozdział 10** obejmuje poziomy 95–104 i ćwiczenia 211–230. Każda sesja trwa 33–37 minut. Nad nutami widzisz akordy w stroju altu Es. W ćwiczeniach technicznych pomarańczowe kółko wskazuje składnik, który masz dograć do basu i fortepianu. Użyj trybu **Posłuchaj**, a następnie **Zagraj sam**. W tym drugim trybie zostaje podkład. Przebiegi podzielono na krótkie pętle, a zakończenia i dodatkowe wzory artykulacji znajdziesz na stronach 94–103 podręcznika.
 
@@ -32,7 +34,9 @@ Przełącznik **Metronom** pod odtwarzaczem działa w każdym trybie, również 
 
 ## Widok nut
 
-Po każdym z rozdziałów 1–10 w menu znajdziesz **Zagraj coś dla siebie**. Wybierz kartę i wciśnij Start. Fragment gra w pętli do zatrzymania, bez limitu czasu i oceny. Na poziomach 3, 4, 6, 10, 16, 17, 20, 23, 26, 31, 36, 39, 40, 45, 47, 49, 53, 54, 56, 61, 67, 71, 82, 84, 87, 91, 95, 97 i 102 w części Melodia można też wybrać wariant w ramach czasu lekcji. „Wokal” oznacza fragment śpiewanej melodii, a „Instrument” osobny motyw instrumentalny. Na poziomie 6 pozostało autorskie ćwiczenie rytmiczne. [Plan repertuaru](REPERTUAR.md) opisuje 24 utwory.
+Po każdym z rozdziałów 1–11 wybierz **Zagraj coś dla siebie**. Nowe utwory trafiają na początek listy. Każdy poznany utwór zostaje w kolejnych panelach w najnowszym opracowaniu dla danego poziomu. W części **Melodia** możesz też zagrać utwór od razu na poziomie, który go wprowadza. Panele pozwalają grać bez limitu czasu i oceny.
+
+W **Finale kursu** oznaczenie **Zagraj** wskazuje 19 pozycji z interaktywnymi nutami i podkładem. Pod najnowszym opracowaniem dostępne są wcześniejsze wersje. Pozostałe 18 pozycji to materiały do odsłuchu lub dalszego opracowania. [Plan repertuaru](REPERTUAR.md) zawiera listę utworów.
 
 W zwykłym widoku widzisz jedną pięciolinię. Kliknij **Pełny ekran**, aby zobaczyć także kolejne wiersze z palcowaniem. Wróć przyciskiem **Zwiń ekran** lub klawiszem Esc. Aktywny takt ma zielone tło, a strzałki obok numerów taktów przenoszą odtwarzanie na początek sąsiedniego wiersza. Płynne przewijanie respektuje systemowe ustawienie ograniczenia ruchu.
 
