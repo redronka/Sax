@@ -206,11 +206,17 @@ $("reset").onclick=reset
 const studio=$("studio"),paper=$("paper")
 const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)")
 let rows=[],activeRow=-1,visibleRows=0
-$("lines").value=[2,3,4].includes(prefs.lines)?prefs.lines:2
-$("lines").onchange=()=>{
- prefs.lines=Number($("lines").value)
+if(![2,3,4].includes(prefs.lines))prefs.lines=2
+const lineButtons=$("lines").querySelectorAll("button")
+function markLines(){
+ for(const button of lineButtons)button.setAttribute("aria-pressed",Number(button.textContent)===prefs.lines)
+}
+markLines()
+for(const button of lineButtons)button.onclick=()=>{
+ prefs.lines=Number(button.textContent)
+ markLines()
  save()
- render()
+ if(studio.classList.contains("expanded"))render()
 }
 function fullView(on){
  studio.classList.toggle("expanded",on)
@@ -224,13 +230,27 @@ async function collapse(){
 }
 $("expand").onclick=async()=>{
  if(studio.classList.contains("expanded"))return collapse()
+ // Na iPadzie systemowy wybór z listy potrafi zamknąć natywny pełny ekran.
+ if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return fullView(true)
  try{await studio.requestFullscreen()}
  catch{fullView(true)}
 }
 document.addEventListener("fullscreenchange",()=>fullView(document.fullscreenElement===studio))
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape" && !document.fullscreenElement && studio.classList.contains("expanded"))collapse()
+ if(e.key==="Escape" && !gripDetail.hasAttribute("open") && !document.fullscreenElement && studio.classList.contains("expanded"))collapse()
 })
+const gripDetail=$("gripDetail")
+paper.addEventListener("click",event=>{
+ const button=event.target.closest(".grip")
+ if(!button)return
+ $("gripName").textContent=button.dataset.name
+ $("gripHint").textContent=button.dataset.hint
+ $("gripImage").replaceChildren(button.querySelector("svg").cloneNode(true))
+ if(gripDetail.showModal)gripDetail.showModal()
+ else gripDetail.setAttribute("open","")
+})
+$("gripClose").onclick=()=>gripDetail.close?gripDetail.close():gripDetail.removeAttribute("open")
+gripDetail.onclick=e=>{if(e.target===gripDetail)$("gripClose").click()}
 function pages(){
  const max=item.group??(item.bars.length===5 && !studio.classList.contains("expanded")?5:4)
  const count=Math.max(2,Math.min(max,Math.floor(paper.clientWidth/150)))
@@ -281,20 +301,25 @@ function staff(start,limit,slot){
  svg.setAttribute("viewBox",[0,top,view.width,bottom-top].join(" "))
  const left=svg.getBoundingClientRect().left
  marks.style.height=markHeight*factor+"px"
- marks.style.setProperty("--factor",Math.min(factor,row.clientWidth/staffwidth*.82))
- const boundaries=[0,...Array.from(svg.querySelectorAll(".abcjs-bar"),bar=>bar.getBoundingClientRect().left-left)]
  const elements=Array.from(svg.querySelectorAll(".abcjs-note"))
+ const centers=elements.map(g=>{
+  const r=(g.querySelector(".abcjs-notehead")||g).getBoundingClientRect()
+  return r.left+r.width/2-left
+ })
+ const spacing=Math.min(...centers.slice(1).map((x,i)=>x-centers[i]))
+ marks.style.setProperty("--factor",Math.min(factor,row.clientWidth/staffwidth*.82,spacing/44))
+ const boundaries=[0,...Array.from(svg.querySelectorAll(".abcjs-bar"),bar=>bar.getBoundingClientRect().left-left)]
  marks.innerHTML=elements.map((g,j)=>{
- const r=(g.querySelector(".abcjs-notehead")||g).getBoundingClientRect()
- const x=r.left+r.width/2-left
+ const x=centers[j]
  const note=events[j].n,n=notes.indexOf(note)
  const special=events[j].grip||(typeof note==="number"?vocalPitch[note]:null)
  const grip=special?special[2]:fingers[n]
  const thumb=special?note>=65:n>=8
  const aux=special?.[3]
- const diagram=(thumb?'<b class="thumb"></b>':"")+(aux?'<b class="auxKey">'+aux+'</b>':"")+
-  [...grip].map(v=>'<span class="dot '+(+v?"fill":"")+'"></span>').join("")
- return '<div style="left:'+x+'px">'+(labels?(special?.[1]||noteLabel(note)):"")+(keys?diagram:"")+"</div>"
+ const name=special?.[1]||noteLabel(note)
+ const diagram=keys?fingeringDiagram(grip,thumb,aux):null
+ const button=keys?'<button class="grip" aria-label="Powiększ chwyt '+name+'" data-name="'+name+'" data-hint="'+diagram.hint+'">'+diagram.svg+'</button>':""
+ return '<div style="left:'+x+'px">'+(labels?name:"")+button+"</div>"
  }).join("")
  elements.forEach((g,j)=>groups.push({g,mark:marks.children[j],event:events[j]}))
  if(slot){
@@ -309,7 +334,7 @@ function render(){
  paper.replaceChildren()
  groups=[]
  const starts=pages()
- const slot=studio.classList.contains("expanded")?paper.clientHeight/Number($("lines").value):0
+ const slot=studio.classList.contains("expanded")?paper.clientHeight/prefs.lines:0
  rows=starts.map((start,i)=>staff(start,starts[i+1]??item.bars.length,slot))
  if(!slot){
   const height=Math.ceil(Math.max(...rows.map(r=>r.row.getBoundingClientRect().height)))
@@ -326,7 +351,7 @@ function highlight(){
  const bar=e?.bar??0
  const current=rows.findIndex(r=>bar<r.limit)
  const {row,start,limit,band,boundaries}=rows[current]
- const visible=studio.classList.contains("expanded")?Number($("lines").value):1
+ const visible=studio.classList.contains("expanded")?prefs.lines:1
  if(current!==activeRow || visible!==visibleRows){
   if(activeRow>=0)for(const {g,mark} of rows[activeRow].notes){
    g.classList.remove("in-bar","current")

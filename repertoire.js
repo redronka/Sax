@@ -77,3 +77,15 @@ repertoire.push(
   filmLoop(49,3,"F",74,"Temat · akcenty","!accent!F2c2|(.B.A.G)f|!accent!c3z|(.B.A.G)f","Fmaj7 Gm7 C7 F6","W uproszczonym temacie podkreśl początek nieparzystych taktów. Pozostałe wejścia zmiękcz.")
  ]
 )
+
+// Dwie frazy instrumentalne w a-moll na alt Es (brzmienie c-moll).
+// Rytm ćwiczebny. Pierwsze wejście przypada na ostatnią ósemkę taktu.
+const pantherLead="z3z/2^G/2|A3/2B/2c3/2^G/2|A3/2B/2c/2f/2e"
+const pantherChanges="E7 Am7 Am7 Am7 Dm7 Am7 E7 Am7 Am7 Am7 E7 Am7"
+repertoire[4].push({
+ ...excerpt(39,"Różowa Pantera","Henry Mancini","Motyw · a-moll · 4/4",76,
+  "Rytm uproszczony. Policz „raz, dwa, trzy, cztery i”. Na „i” wejdź krótkim Gis. W takcie 4 połącz E–Es–D–C. Po pauzie powtórz początek i zmień zakończenie. Wybierz „Zagraj sam”, żeby zostawić tylko sekcję.",
+  pantherLead+"|z/2A/2c(e/2_e/2d/2c/2)|A3/2G/2A2|z4|"+
+  pantherLead+"|z/2c/2e(a2|^g3)z|z4",pantherChanges,"panther","https://www.youtube.com/watch?v=VyZiIuMufTA"),
+ unit:4,key:"Am",group:3,lessonVersion:{}
+})

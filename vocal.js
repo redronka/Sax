@@ -51,7 +51,7 @@ function maryiPart(first=1,last=maryiBars.length,keySignature="A"){
  })
  return {title:"Kolęda Maryi",artist:"TGD · wokal na alt Es",section:2,tempo:76,meter:3,group:4,keySignature,
   hint:easy?"E¹–F² · Zagraj melodię nad sekcją rytmiczną. W kolejnej pętli zmień zakończenie frazy. Wybierz „Posłuchaj”, żeby usłyszeć melodię.":
-   "Cis²–D³ · G♯ oznacza lewy mały palec, D klapę dłoniową. Wybierz „Posłuchaj”, żeby usłyszeć melodię.",
+   "Cis²–D³ · Dotknij schematu, żeby sprawdzić klapy dla Gis i wysokiego D. Wybierz „Posłuchaj”, żeby usłyszeć melodię.",
   firstBar:first-1,totalBars:maryiBars.length,bars,vocalTrack:{events,length:bars.length*3,chords,shift}}
 }
 function vocalBacking(t,d,bar,pos){

@@ -36,13 +36,20 @@ function clearScore(){
  if(pdfUrl)URL.revokeObjectURL(pdfUrl)
  pdfUrl=null
 }
+// Podgląd ma osobny <base> dla zasobów. Zmieniamy wyłącznie fragment bieżącego pliku.
+function setFinaleHash(hash){
+ const url=new URL(location.href)
+ url.hash=hash
+ try{history.replaceState(history.state,"",url.href)}
+ catch{location.hash=hash}
+}
 function closeFinale(){
  if($("finale").hidden)return
  clearScore()
  $("finale").hidden=true
  $("finalLink").setAttribute("aria-pressed","false")
  document.querySelector("main").hidden=false
- if(location.hash==="#final")history.replaceState(null,"",location.pathname+location.search)
+ if(location.hash==="#final")setFinaleHash("")
  requestAnimationFrame(()=>{
   if(!$("finale").hidden)return
   if(!paper.clientWidth||!paper.querySelector("svg"))render()
@@ -177,7 +184,7 @@ function saveSong(s,remove=false){
 $("findSong").oninput=drawLibrary
 $("filterSong").onchange=drawLibrary
 $("finalLink").onclick=()=>{
- if(location.hash!=="#final")history.replaceState(null,"","#final")
+ if(location.hash!=="#final")setFinaleHash("final")
  openFinale()
 }
 $("backLesson").onclick=closeFinale

@@ -18,13 +18,13 @@ Wybierz poziom i naciśnij **Start**. Timer obejmuje odliczenie. Nuty danego ćw
 
 Na rozgrzewce i przy technice domyślnie panuje cisza. Wybierz **Posłuchaj**, aby usłyszeć nuty. W melodiach i improwizacjach **Zagraj razem** ścisza głos prowadzący, **Zagraj sam** zostawia akompaniament i ewentualne muzyczne pytanie. Przykładową frazę improwizacji możesz zmieniać. Wybór słuchawek odbywa się w systemie.
 
-Pod nutami sześć kółek oznacza po trzy główne klapy lewej i prawej ręki. Mały prostokąt oznacza klapę niskiego C pod małym palcem prawej ręki. Romb po lewej oznacza wciśniętą klapę oktawową pod lewym kciukiem od D² do C³.
+Pod nutami sześć kółek oznacza po trzy główne klapy lewej i prawej ręki. Dotknij chwytu, by powiększyć układ klap. Pomarańczowe pola pokazują naciśnięte klapy dodatkowe. Dla Gis naciśnij górną klapę w grupie czterech pod lewym małym palcem. Układ grup można porównać z [tabelą Tonestro](https://www.tonestro.com/fingering-chart/soprano-saxophone/). Romb po lewej oznacza wciśniętą klapę oktawową pod lewym kciukiem od D² do C³.
 
 Przełącznik **Metronom** pod odtwarzaczem działa w każdym trybie, również podczas gry. Wybierz **Bez dźwięku** i włącz metronom, aby słyszeć tylko puls. Metronom korzysta z tempa BPM i obejmuje odliczanie. Przeglądarka zapamiętuje ustawienie.
 
 ## Widok nut
 
-Po każdym z rozdziałów 1–6 w menu znajdziesz **Zagraj coś dla siebie**. Wybierz kartę i wciśnij Start. Fragment gra w pętli do zatrzymania, bez limitu czasu i oceny. Na poziomach 3, 4, 6, 10, 16, 17, 20, 23, 26, 31, 36, 40, 45, 47, 49 i 53 w części Melodia można też wybrać wariant w ramach czasu lekcji. „Wokal” oznacza fragment śpiewanej melodii, a „Instrument” osobny motyw instrumentalny. Na poziomie 6 pozostało autorskie ćwiczenie rytmiczne. [Plan repertuaru](REPERTUAR.md) opisuje 24 utwory.
+Po każdym z rozdziałów 1–6 w menu znajdziesz **Zagraj coś dla siebie**. Wybierz kartę i wciśnij Start. Fragment gra w pętli do zatrzymania, bez limitu czasu i oceny. Na poziomach 3, 4, 6, 10, 16, 17, 20, 23, 26, 31, 36, 39, 40, 45, 47, 49 i 53 w części Melodia można też wybrać wariant w ramach czasu lekcji. „Wokal” oznacza fragment śpiewanej melodii, a „Instrument” osobny motyw instrumentalny. Na poziomie 6 pozostało autorskie ćwiczenie rytmiczne. [Plan repertuaru](REPERTUAR.md) opisuje 24 utwory.
 
 W zwykłym widoku widzisz jedną pięciolinię. Kliknij **Pełny ekran**, aby zobaczyć także kolejne wiersze z palcowaniem. Wróć przyciskiem **Zwiń ekran** lub klawiszem Esc. Aktywny takt ma zielone tło, a strzałki obok numerów taktów przenoszą odtwarzanie na początek sąsiedniego wiersza. Płynne przewijanie respektuje systemowe ustawienie ograniczenia ruchu.
 
@@ -42,9 +42,9 @@ Wspólną listę edytuj w `catalog.js`. Każdy utwór ma stałe, unikalne `id`. 
 
 ## Tuner i dane
 
-Na pełnym ekranie lista **Pięciolinie** pozwala wybrać 2, 3 lub 4 wiersze. Wybór zapisuje się w przeglądarce. Krótsze ćwiczenia pokazują tylko dostępne wiersze. Kliknij **Tuner** na pasku nad nutami, aby włączyć lub wyłączyć mikrofon. Wskaźnik korzysta z celu ustawionego w zwykłym widoku. Środek oznacza prawidłowy strój, lewa strona dźwięk za niski, a prawa za wysoki. Poza zakresem ±50 centów znacznik pozostaje na krawędzi skali, a liczba pokazuje pełne odchylenie.
+Przyciski **Pięciolinie** w obu widokach pozwalają wybrać 2, 3 lub 4 wiersze dla pełnego ekranu. W zwykłym widoku nadal widać jeden wiersz. Na iPadzie widok rozszerzony zajmuje dostępne okno przeglądarki. Wybór zapisuje się w przeglądarce. Krótsze ćwiczenia pokazują tylko dostępne wiersze. Kliknij **Tuner** na pasku nad nutami, aby włączyć lub wyłączyć mikrofon. Wskaźnik korzysta z celu ustawionego w zwykłym widoku. Środek oznacza prawidłowy strój, lewa strona dźwięk za niski, a prawa za wysoki. Poza zakresem ±50 centów znacznik pozostaje na krawędzi skali, a liczba pokazuje pełne odchylenie.
 
-Wybierz **Tuner**, wskaż stałą nutę albo **Z nut** i włącz mikrofon. Strój odniesienia to A4 = 440 Hz. Wykres przedstawia odchylenie od celu w centach. Rozpiętość to różnica między najwyższym i najniższym odczytem w krótkim oknie. Tuner jest przeznaczony do pojedynczych dźwięków. Mikrofon wyłącza się po zamknięciu tunera. Dźwięk jest analizowany w przeglądarce bez zapisu i wysyłki.
+Wybierz **Tuner** i włącz mikrofon. Domyślne **Auto** śledzi nutę podczas odtwarzania. Na postoju, podczas odliczania i pauz tuner sam rozpoznaje grany dźwięk i pokazuje jego nazwę dla altu Es. Wybierz **Rozpoznawaj zawsze**, aby ćwiczyć swobodnie również przy podkładzie, albo wybierz stałą nutę. Strój odniesienia to A4 = 440 Hz. Wykres przedstawia odchylenie od celu w centach. Rozpiętość to różnica między najwyższym i najniższym odczytem w krótkim oknie. Tuner jest przeznaczony do pojedynczych dźwięków. Mikrofon wyłącza się po zamknięciu tunera. Dźwięk jest analizowany w przeglądarce bez zapisu i wysyłki.
 
 Ocena poziomu, podpowiedzi i automatyczne przejścia są przechowywane w localStorage pod kluczem `sax.practice.v1`. Zmiana przeglądarki lub adresu strony może oznaczać osobny zapis.
 

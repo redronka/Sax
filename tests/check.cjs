@@ -4,9 +4,16 @@ const vm = require("node:vm")
 const assert = require("node:assert/strict")
 const source = name => fs.readFileSync(name+".js","utf8")
 const scope = vm.createContext({assert,abc:require("../vendor/abcjs-basic-min.js")})
-vm.runInContext(["lessons","course","practice","maryi","vocal","repertoire","catalog","audio"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
+vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
 vm.runInContext(`
 let item
+for(const token of ["^G","^g"]){
+ const [,name,grip,aux]=altoGrip(token,"C",{})
+ const diagram=fingeringDiagram(grip,token==="^g",aux)
+ assert.equal(grip,"1110000")
+ assert.ok(diagram.svg.includes('x="30" y="29" width="14" height="6" rx="1.8" stroke="#b64c0c" fill="#b64c0c"'),name)
+ assert.ok(diagram.hint.includes("Lewym małym palcem"))
+}
 item=maryiPart()
 const vocal=timeline()
 const beginner=maryiPart(1,224,"C")
@@ -46,7 +53,7 @@ for(const s of catalog)assert.ok(s.id && s.artist && s.title && s.video && s.goa
 assert.ok(catalog.find(s=>s.id==="maryi").vocalVideo)
 for(const s of catalog.filter(s=>s.vocal))assert.ok(s.vocalVideo)
 for(const s of repertoire.flat())assert.ok(catalog.some(c=>c.title===s.title && c.artist===s.artist))
-assert.deepEqual(repertoire.map(list=>list.length),[2,5,3,3,3,3])
+assert.deepEqual(repertoire.map(list=>list.length),[2,5,3,3,4,3])
 for(const [i,list] of repertoire.slice(0,2).entries()){
  const part=list[0],last=i===0?3:6
  assert.equal(part.totalBars,last)
@@ -134,7 +141,23 @@ assert.deepEqual(timeline().events.slice(0,3).map(e=>e.duration),[2,1.5,.5])
 assert.deepEqual(levels[0].items[1].bars,book[1].split("|").slice(0,8))
 assert.deepEqual(levels[0].items[2].bars,book[7].split("|").slice(0,6))
 assert.ok(Math.abs(pitchOf("G")-233.082)<.001)
+assert.equal(tuningGoal("",null,null),null)
+assert.equal(tuningGoal("",440,null).label,"Fis²")
+assert.equal(tuningGoal("",hz(51),{n:"z"}).label,"C¹")
+assert.equal(tuningGoal("",440,{n:"G"}).label,"G¹")
+assert.equal(tuningGoal("free",440,{n:"G"}).label,"Fis²")
+assert.equal(tuningGoal("E",440,null).label,"E¹")
+item=repertoire[4].find(s=>s.title==="Różowa Pantera")
+track=timeline()
+assert.equal(item.from,39)
+assert.equal(track.length,48)
+assert.equal(track.events.find(e=>e.n!=="z").start,3.5)
+assert.equal(track.events.filter(e=>e.n!=="z").length,33)
 for(const rate of [44100,48000]){
+ for(let pitch=49;pitch<=80;pitch++){
+  const wave=Float32Array.from({length:4096},(_,i)=>.3*Math.sin(2*Math.PI*hz(pitch)*i/rate))
+  assert.equal(detectedPitch(estimate(wave,rate)).n,pitch)
+ }
  assert.equal(estimate(new Float32Array(4096),rate),null)
  for(const n of notes)for(const shift of [0,-15,25]){
   const f=pitchOf(n)*2**(shift/1200)

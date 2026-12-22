@@ -24,7 +24,6 @@
 #voiceTools input{width:68px;padding:6px;border:1px solid var(--line);border-radius:8px}
 #voiceTools label{margin:0}
 #voiceTools button,#voiceTools select{height:34px;padding:0 10px}
-.auxKey{position:absolute;font:bold 10px/13px sans-serif;left:calc(50% - 24px);bottom:33px;color:var(--green)}
 #parts button[aria-pressed=true]{background:var(--green);color:white}
 #scoreFrame{width:100%;height:72vh;border:1px solid var(--line)}
 @media(max-width:700px){
@@ -127,7 +126,12 @@ body:has(.expanded){overflow:hidden}
 .notation{position:relative;width:100%}
 .fullOnly{display:none}
 .expanded .fullOnly{display:flex;align-items:center;gap:8px}
-.expanded #lines,#practice .tools #miniMic{height:32px;border:1px solid #dce1df;font-size:13px;padding:0 9px}
+#lines{display:flex;align-items:center;gap:4px;font-size:13px}
+#lines>span{margin-right:4px}
+.expanded .normalOnly{display:none}
+#practice .tools #lines button{height:34px;min-width:36px;padding:0 8px;font-size:14px;border:1px solid var(--line)}
+#practice .tools #lines button[aria-pressed=true]{background:var(--green);color:white}
+#practice .tools #miniMic{height:32px;border:1px solid #dce1df;font-size:13px;padding:0 9px}
 #miniText{width:99px;font-size:13px;font-variant-numeric:tabular-nums}
 #miniDial{width:clamp(90px,11vw,165px);font-size:10px}
 .expanded .legend{min-height:21px}
@@ -143,11 +147,6 @@ body:has(.expanded){overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .staff,.band,.abcjs-note{transition:none}
 }
-.thumb{position:absolute;background:currentColor;width:8px;height:8px;left:calc(50% - 16px);bottom:68px;transform:rotate(45deg)}
-.dot{display:block;border-radius:50%;border:1.3px solid;margin:2px auto;width:10px;height:10px}
-.dot:nth-of-type(4){margin-top:6px}
-.dot.fill{background:currentColor}
-.dot:last-child{width:9px;height:6px;border-radius:2px;position:absolute;left:calc(50% + 8px);bottom:3px}
 .legend{margin:10px 0 18px}
 .legend small{font-size:12px}
 .player{margin:0 -28px;background:#f1f5f2;padding:19px 28px;position:relative;flex-wrap:wrap}
@@ -200,3 +199,15 @@ section{padding:14px}h2{font-size:23px;margin-top:10px}p{font-size:14px}.player{
 #paper{margin-top:6px}#marks{min-height:0}#practice .tools button{padding:0 7px}
 #steps b{width:24px;height:24px}#play{min-width:83px;padding:0 9px}
 }
+
+.grip .gripContext{display:none}
+button.grip{display:block;width:46px;height:90px;padding:0;margin:0 auto;border:0;background:transparent;color:inherit;cursor:zoom-in}
+button.grip:hover{background:#e2f5ee}
+.grip svg,#gripImage svg{display:block;width:100%;height:100%}
+#gripDetail{width:min(340px,90vw);border:0;border-radius:20px;text-align:center;padding:20px;color:var(--ink);box-shadow:0 12px 50px #102e3566}
+#gripDetail:not([open]){display:none}
+#gripDetail[open]{position:fixed;inset:0;margin:auto;z-index:20;max-height:90vh;overflow:auto;background:white}
+#gripDetail::backdrop{background:#102e3580}
+#gripImage{height:min(40vh,320px);color:var(--green)}
+#gripName{margin:0 0 10px}
+#gripHint{line-height:1.45}

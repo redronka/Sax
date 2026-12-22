@@ -1,5 +1,5 @@
 // Zapis dla altu Es. Wysokości w ścieżce audio są już koncertowe.
-const keySigns={C:"",G:"F",D:"FC",A:"FCG",F:"B",Bb:"BE",Eb:"BEA",Ab:"BEAD"}
+const keySigns={Am:"",C:"",G:"F",D:"FC",A:"FCG",F:"B",Bb:"BE",Eb:"BEA",Ab:"BEAD"}
 function altoGrip(token,key,changes){
  const [,mark,name]=token.match(/^([_=^]?)(.*)$/)
  const letter=name[0].toUpperCase(),degree="CDEFGAB".indexOf(letter)

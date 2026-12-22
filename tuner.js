@@ -5,7 +5,7 @@ function estimate(data,rate){
  let energy=0
  for(let i=0;i<n;i++)energy+=data[i]*data[i]
  if(energy/n<0.000025)return null
- const first=Math.floor(rate/750),last=Math.min(n-1,Math.ceil(rate/110))
+ const first=Math.floor(rate/900),last=Math.min(n-1,Math.ceil(rate/110))
  const score=new Float32Array(last+1)
  let best=0
  for(let lag=first;lag<=last;lag++){
@@ -25,11 +25,27 @@ function estimate(data,rate){
  }
  return null
 }
+// MIDI jest koncertowe. Alt Es czyta o dziewięć półtonów wyżej.
+function detectedPitch(f){
+ if(!f)return null
+ const n=Math.round(69+12*Math.log2(f/440))
+ const written=n+9
+ const name=["C","Cis","D","Es","E","F","Fis","G","Gis","A","B","H"][written%12]
+ const octave=Math.floor(written/12)-4
+ return {n,label:name+(octave<0?"⁻¹":"⁰¹²³⁴"[octave])}
+}
+function tuningGoal(mode,f,event){
+ if(mode&&mode!=="free")return {n:mode,label:noteLabel(mode)}
+ if(mode!=="free"&&event&&event.n!=="z"){
+  return {n:event.n,label:event.grip?.[1]||noteLabel(event.n)}
+ }
+ return detectedPitch(f)
+}
 const graph=$("trace")
 let stream,analyzer,samples,historyPoints=[],timer,request=0
 const target=$("target")
-target.innerHTML='<option value="">Z nut</option>'+names.map((n,i)=>'<option value="'+notes[i]+'">'+n+'</option>').join("")
-let lastLabel,lastTarget
+target.innerHTML='<option value="">Auto · nuty podczas gry</option><option value="free">Rozpoznawaj zawsze</option>'+names.map((n,i)=>'<option value="'+notes[i]+'">'+n+'</option>').join("")
+let lastTarget
 function paint(){
  const now=performance.now()
  historyPoints=historyPoints.filter(p=>now-p.t<=8000)
@@ -59,17 +75,18 @@ function paint(){
 function measure(){
  analyzer.getFloatTimeDomainData(samples)
  const f=estimate(samples,context.sampleRate)
- const e=atBeat(Math.max(0,beatIndex)%track.length)
- const note=target.value||(e.n==="z"?lastTarget:e.n)||"G"
- if(note!==lastTarget)historyPoints=[]
- lastLabel=target.value?noteLabel(note):e.n==="z"?lastLabel||"G¹":e.grip?.[1]||noteLabel(note)
- lastTarget=note
- const goal=pitchOf(note), cents=f?1200*Math.log2(f/goal):null
+ const e=playing&&beatIndex>=0?atBeat(beatIndex%track.length):null
+ const result=tuningGoal(target.value,f,e)
+ if(result&&result.n!==lastTarget)historyPoints=[]
+ if(result)lastTarget=result.n
+ const goal=result?pitchOf(result.n):null
+ const cents=f&&goal?1200*Math.log2(f/goal):null
  historyPoints.push({t:performance.now(),cents})
  paint()
  const recent=historyPoints.slice(-25).map(p=>p.cents).filter(v=>v!==null)
  const span=Math.round(Math.max(...recent)-Math.min(...recent))
- const label=lastLabel+" · "+goal.toFixed(1)+" Hz"
+ const lastLabel=result?.label||"Słucham"
+ const label=goal?lastLabel+" · "+goal.toFixed(1)+" Hz":"Rozpoznawanie"
  const value=f?(Math.round(cents)>0?"+":"")+Math.round(cents)+" ct":"…"
  $("miniText").textContent=lastLabel+"  "+value
  $("miniText").style.color=$("miniDial").style.getPropertyValue("--needle")

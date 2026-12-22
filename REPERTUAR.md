@@ -1,18 +1,18 @@
 # Zagraj coś dla siebie
 
-## Na następną sesję pracy
+## Różowa Pantera
 
-Henry Mancini – [Różowa Pantera (The Pink Panther Theme)](https://www.youtube.com/watch?v=VyZiIuMufTA). Motyw instrumentalny jest już w katalogu. W następnej sesji opracuj go na alt Es, przygotuj podkład i dobierz miejsce w kursie.
+Henry Mancini – [Różowa Pantera (The Pink Panther Theme)](https://www.youtube.com/watch?v=VyZiIuMufTA). Na poziomie 39 po ćwiczeniach Es i w panelu po 46 dostępne są dwie frazy na alt Es w a-moll, 76 BPM. Wysokości przeniesiono z [lekcji Get Your Sax Together](https://www.getyoursaxtogether.com/blog/panther). Rytm uproszczono, a bas, fortepian i szczotki opracowano do ćwiczenia w pętli. Tonacja podkładu to c-moll. Wersji nie porównano z dźwiękiem z podanego filmu.
 
 ## Dostępne panele 03–06
 
-W każdej sekcji są trzy pętle bez oceny i limitu czasu. Utwory wymagające nowych nagrań zostają w planie do późniejszego opracowania. Liczby w nawiasach wskazują poziom, na którym można również wybrać ten fragment zamiast melodii lekcji.
+W każdej z tych sekcji są trzy lub cztery pętle bez oceny i limitu czasu. Utwory wymagające nowych nagrań zostają w planie do późniejszego opracowania. Liczby w nawiasach wskazują poziom, na którym można również wybrać ten fragment zamiast melodii lekcji.
 
 | Po poziomie | Wokal TGD „Kolęda Maryi” | Pozostałe propozycje |
 |---|---|---|
 | 22 | t. 1–12, C-dur (17) | Star Wars w G-dur (20), Right Here Waiting (16) |
 | 31 | t. 1–16, A-dur (26) | El Dorado w D-dur (23), Star Trek w A-dur (31) |
-| 46 | t. 1–25, A-dur (36) | Star Wars w B-dur (40), El Dorado w As-dur (45) |
+| 46 | t. 1–25, A-dur (36) | Różowa Pantera w a-moll (39), Star Wars w B-dur (40), El Dorado w As-dur (45) |
 | 53 | t. 1–39, A-dur (53) | El Dorado ze staccato (47), Star Wars z akcentami (49) |
 
 ## Melodia wokalu na alcie Es

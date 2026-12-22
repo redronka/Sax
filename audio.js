@@ -67,10 +67,26 @@ function brush(t,d,v,high=false){
  src.start(t);src.stop(t+d)
 }
 function questionAt(bar){return item.section===3 && (item.voice||level===1) && bar%4<2}
+function pantherBacking(t,d,bar,beat,root,chord){
+ // Bas i szczotki. Na końcu każdego zdania bas podchodzi do dominanty.
+ const step=bar%6
+ const walk=[[0,7,10,4],[0,7,10,11],[0,7,3,7],[0,7,3,0],[0,7,3,7],[0,3,5,6]]
+ const bass=root-12+walk[step][beat]
+ tone(t,hz(bass),d*.9,.2,"triangle",true)
+ tone(t,hz(bass+12),d*.32,.045,"sine",true)
+ brush(t,.16,beat%2?.085:.036)
+ if(beat%2)brush(t+d*2/3,.07,.045,true)
+ if(beat===1||beat===3&&step!==0){
+  const at=t+(beat===1?2*d/3:0)
+  chord.forEach((n,j)=>piano(at+.009*j,n,d*.58,.052))
+ }
+ if(step===5&&beat===3)brush(t+d/3,.22,.07)
+}
 function arrangement(t,d,bar,beat){
  const {style,voice,harmony,meter}=item
  const symbol=harmony[bar],root=midi[notes.indexOf(symbol[0])]-(symbol[1]==="b"?1:0)
  const chord=voicings[symbol.replace(/^[A-G]b?/,"")].map(i=>root+i)
+ if(style==="panther")return pantherBacking(t,d,bar,beat,root,chord)
  const last=beat===meter-1,blues=style==="blues",waltz=style==="waltz"
  const gain=style==="rise"?[.45,.65,.82,1,.84,.7,.55,.42][bar]:1
  const bass=style==="pedal"?midi[4]:root

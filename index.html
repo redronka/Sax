@@ -35,6 +35,10 @@
  <small>Ostatnie 8 sekund · linia środkowa oznacza czysty dźwięk · zielony pas ±10 centów</small>
  </section>
  <div id="studio">
+ <dialog id="gripDetail" aria-labelledby="gripName">
+  <h2 id="gripName"></h2><div id="gripImage"></div>
+  <p id="gripHint"></p><button id="gripClose">Zamknij</button>
+ </dialog>
  <section id="practice">
  <div class="between"><div class="kicker" id="part"></div><div class="row"><button id="previous" aria-label="Poprzednie ćwiczenie"><i data-icon="left"></i></button><button id="next">Dalej<i data-icon="right"></i></button></div></div>
  <h2 id="title"></h2>
@@ -49,12 +53,14 @@
   </select>
  </div>
  <div class="between tools"><div class="row"><label><input id="labels" type="checkbox" checked>Nazwy nut</label><label><input id="keys" type="checkbox" checked>Palcowanie</label></div>
- <label class="fullOnly">Pięciolinie <select id="lines"><option>2</option><option>3</option><option>4</option></select></label>
+ <div id="lines" role="group" aria-label="Pięciolinie na pełnym ekranie"><span>Pięciolinie<span class="normalOnly"> na pełnym ekranie</span></span>
+  <button type="button">2</button><button type="button">3</button><button type="button">4</button>
+ </div>
  <div class="fullOnly" id="mini"><button id="miniMic" aria-pressed="false"><i data-icon="wave"></i>Tuner</button><div class="gauge" id="miniDial"><span>−</span><span>0</span><span>+</span></div><b id="miniText">Wyłączony</b></div>
  <div class="row"><button id="back" aria-label="Poprzednia pięciolinia">‹</button><small id="range"></small><button id="forward" aria-label="Następna pięciolinia">›</button>
  <button id="expand" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg><span>Pełny ekran</span></button></div></div>
  <div id="paper" tabindex="0" role="region" aria-label="Nuty ćwiczenia"></div>
- <div class="between legend"><small id="keyHelp">● naciśnij　○ zwolnij　·　lewa, potem prawa　·　◆ klapa oktawowa</small><span id="cue"></span></div>
+ <div class="between legend"><small id="keyHelp">● naciśnij　○ zwolnij　·　lewa, potem prawa　·　◆ klapa oktawowa　·　Dotknij chwytu, aby powiększyć</small><span id="cue"></span></div>
  <div class="player">
  <div class="row"><button id="play"><i data-icon="play"></i>Start</button><button id="reset" title="Od początku" aria-label="Od początku"><i data-icon="reset"></i></button><strong id="clock"></strong></div>
  <div class="row"><button id="slower" aria-label="Wolniej">−</button><label><input type="number" id="tempo" min="35" max="140" aria-label="Tempo"> BPM</label><button id="faster" aria-label="Szybciej">+</button></div>
@@ -112,6 +118,6 @@
  </div>
 </div>
 <script src="vendor/abcjs-basic-min.js"></script>
-<script src="lessons.js"></script><script src="course.js"></script><script src="maryi.js"></script><script src="vocal.js"></script><script src="practice.js"></script><script src="repertoire.js"></script><script src="audio.js"></script><script src="app.js"></script><script src="tuner.js"></script>
+<script src="lessons.js"></script><script src="course.js"></script><script src="maryi.js"></script><script src="vocal.js"></script><script src="practice.js"></script><script src="repertoire.js"></script><script src="audio.js"></script><script src="fingerings.js"></script><script src="app.js"></script><script src="tuner.js"></script>
 <script src="catalog.js"></script><script src="finale.js"></script>
 </body></html>
