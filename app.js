@@ -257,7 +257,7 @@ $("gripClose").onclick=()=>gripDetail.close?gripDetail.close():gripDetail.remove
 gripDetail.onclick=e=>{if(e.target===gripDetail)$("gripClose").click()}
 function pages(){
  const max=item.group??(item.bars.length===5 && !studio.classList.contains("expanded")?5:4)
- const count=Math.max(2,Math.min(max,Math.floor(paper.clientWidth/150)))
+ const count=Math.min(max,Math.max(2,Math.floor(paper.clientWidth/150)))
  const starts=[]
  let depth=0
  const connected=item.bars.map(s=>{
@@ -306,7 +306,8 @@ function staff(start,limit,slot){
  if(item.vocalTrack)return s+"|"
  const n=start+j+1
  const breath=item.hold||item.i===18?true:item.i===16?[4,12,20].includes(n):item.i===24?[2,4,10,12].includes(n):n%breaths[item.i]===0 && n<book[item.i]?.split("|").length && (item.i!==15||n===4) && (item.i!==10||n!==12)
- return s.replaceAll("M","!wedge!").replaceAll("k","c'")+(breath?' "^V"':"")+"|"
+ const symbol=item.symbols?'"'+item.symbols[start+j]+'"':""
+ return symbol+s.replaceAll("M","!wedge!").replaceAll("k","c'")+(breath?' "^V"':"")+"|"
  }).join("")
  const events=track.events.filter(e=>e.bar>=start&&e.bar<limit&&e.index>=0)
  const labels=$("labels").checked, keys=$("keys").checked
@@ -326,6 +327,21 @@ function staff(start,limit,slot){
  const left=svg.getBoundingClientRect().left
  marks.style.height=markHeight*factor+"px"
  const elements=Array.from(svg.querySelectorAll(".abcjs-note"))
+ if(item.focusNote!==undefined){
+  let previousBar=-1,position=0
+  elements.forEach((g,j)=>{
+   if(events[j].bar!==previousBar){previousBar=events[j].bar;position=0}
+   if(position++!==item.focusNote)return
+   const box=g.querySelector(".abcjs-notehead").getBBox()
+   const ring=document.createElementNS(svg.namespaceURI,"circle")
+   ring.setAttribute("cx",box.x+box.width/2)
+   ring.setAttribute("cy",box.y+box.height/2)
+   ring.setAttribute("r",9)
+   ring.setAttribute("fill","none")
+   ring.setAttribute("stroke","#b64c0c")
+   g.append(ring)
+  })
+ }
  const centers=elements.map(g=>{
   const r=(g.querySelector(".abcjs-notehead")||g).getBoundingClientRect()
   return r.left+r.width/2-left

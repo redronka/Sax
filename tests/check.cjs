@@ -4,7 +4,7 @@ const vm = require("node:vm")
 const assert = require("node:assert/strict")
 const source = name => fs.readFileSync(name+".js","utf8")
 const scope = vm.createContext({assert,abc:require("../vendor/abcjs-basic-min.js")})
-vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio","advanced"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
+vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio","advanced","harmony"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
 vm.runInContext(`
 let item
 for(const token of ["^G","^g"]){
@@ -53,7 +53,7 @@ for(const s of catalog)assert.ok(s.id && s.artist && s.title && s.video && s.goa
 assert.ok(catalog.find(s=>s.id==="maryi").vocalVideo)
 for(const s of catalog.filter(s=>s.vocal))assert.ok(s.vocalVideo)
 for(const s of repertoire.flat())assert.ok(catalog.some(c=>c.title===s.title && c.artist===s.artist))
-assert.deepEqual(repertoire.map(list=>list.length),[2,5,3,3,4,3,3,3,3])
+assert.deepEqual(repertoire.map(list=>list.length),[2,5,3,3,4,3,3,3,3,3])
 for(const [i,list] of repertoire.slice(0,2).entries()){
  const part=list[0],last=i===0?3:6
  assert.equal(part.totalBars,last)
@@ -70,7 +70,7 @@ for(const s of [...repertoire.flat(),rhythmPractice]){
   assert.equal(timeline().length,item.bars.length*item.meter)
  }
 }
-assert.equal(levels.length,94)
+assert.equal(levels.length,104)
 const technicalParts=n=>levels[n-1].items.filter(x=>x.section===1)
 assert.equal(technicalParts(63).length,12)
 assert.equal(technicalParts(90)[0].bars.length,9)
@@ -78,6 +78,25 @@ assert.deepEqual(technicalParts(90).slice(1).map(x=>[x.author,x.tempo,x.meter,x.
 assert.equal(technicalParts(91).flatMap(x=>x.bars).length,24)
 assert.equal(technicalParts(92).flatMap(x=>x.bars).length,12)
 assert.equal(technicalParts(94).length,24)
+const exercises=new Set()
+for(let levelNumber=95;levelNumber<=104;levelNumber++){
+ for(item of technicalParts(levelNumber)){
+  exercises.add(item.exercise)
+  assert.equal(item.symbols.length,item.bars.length)
+  const sequence=timeline()
+  for(const [bar,symbol] of item.harmony.entries()){
+   const root=midi[notes.indexOf(symbol[0])]-(symbol[1]==="b"?1:0)
+   const chord=[0,...voicings[symbol.replace(/^[A-G]b?/,"")]]
+   const pitches=sequence.events.filter(e=>e.bar===bar).map(e=>e.n)
+   const id=item.title+" "+symbol+" "+item.bars[bar]
+   const measure=item.firstMeasure+bar
+   assert.equal(pitches[0],48+measure+(item.exercise===228&&measure>=9?measure-8:0),id)
+   for(const pitch of pitches)assert.ok(chord.some(i=>(pitch-root-i)%12===0),id)
+   if(item.focusNote!==undefined)assert.equal(pitches[item.focusNote]-pitches[0],chord[item.focusNote],id)
+  }
+ }
+}
+assert.deepEqual([...exercises],Array.from({length:20},(_,i)=>211+i))
 assert.equal(altoGrip("^^f","G#m",{})[0],altoGrip("g","C",{})[0])
 assert.ok(fingeringDiagram("0000000",true,altoGrip("f'","F#m",{})[3]).hint.includes("wysokiego Fis"))
 for(const n of [67,72,73,74,75,76,77,78,79,80]){
@@ -96,7 +115,7 @@ for(const [i,l] of levels.slice(14).entries()){
  const times=[0,1,2,3].map(section=>l.items.filter(x=>x.section===section).reduce((s,x)=>s+x.seconds,0))
  assert.ok(times[1]>=780)
  assert.deepEqual([times[0],times[2],times[3]],[360,300,360])
- assert.ok(l.items.filter(x=>x.section===1).every(x=>i<39?x.sourcePage>=14&&x.sourcePage<=51:x.author?[90,91,92].includes(i+15):x.sourcePage>=52&&x.sourcePage<=92))
+ assert.ok(l.items.filter(x=>x.section===1).every(x=>i>=80?x.sourcePage>=94&&x.sourcePage<=103:i<39?x.sourcePage>=14&&x.sourcePage<=51:x.author?[90,91,92].includes(i+15):x.sourcePage>=52&&x.sourcePage<=92))
 }
 for(item of [...levels.slice(14).flatMap(l=>l.items),...repertoire.flat()].filter(x=>x.unit)){
  const tune=abc.parseOnly("X:1\\nM:"+(item.signature||item.meter+"/"+item.unit)+"\\nL:1/"+item.unit+"\\nK:"+item.key+"\\n"+item.bars.join("|").replaceAll("M","!wedge!")+"||")[0]
@@ -153,6 +172,18 @@ tone=(time,f,d,v)=>{
  if(f>100&&f!==1050&&f!==720)played++
 }
 brush=()=>{}
+const originalPiano=piano
+for(item of levels.slice(94).flatMap(l=>l.items).filter(x=>x.focusNote!==undefined)){
+ const events=timeline().events
+ for(let bar=0;bar<item.bars.length;bar++){
+  const target=events.filter(e=>e.bar===bar)[item.focusNote].n
+  const keys=[]
+  piano=(t,n)=>keys.push(n)
+  arrangement(0,1,bar,0)
+  assert.ok(keys.length>0&&keys.every(n=>(n-target)%12!==0),item.title)
+ }
+}
+piano=originalPiano
 for(item of [...levels.slice(14).flatMap(l=>l.items),...repertoire.slice(2).flat()]){
  track=timeline()
  played=0

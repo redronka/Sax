@@ -4,7 +4,7 @@
 
 Henry Mancini – [Różowa Pantera (The Pink Panther Theme)](https://www.youtube.com/watch?v=VyZiIuMufTA). Na poziomie 39 po ćwiczeniach Es i w panelu po 46 dostępne są dwie frazy na alt Es w a-moll, 76 BPM. Wysokości przeniesiono z [lekcji Get Your Sax Together](https://www.getyoursaxtogether.com/blog/panther). Rytm uproszczono, a bas, fortepian i szczotki opracowano do ćwiczenia w pętli. Tonacja podkładu to c-moll. Wersji nie porównano z dźwiękiem z podanego filmu.
 
-## Dostępne panele 03–09
+## Dostępne panele 03–10
 
 W każdej z tych sekcji są trzy lub cztery pętle bez oceny i limitu czasu. Utwory wymagające nowych nagrań zostają w planie do późniejszego opracowania. Liczby w nawiasach wskazują poziom, na którym można również wybrać ten fragment zamiast melodii lekcji.
 
@@ -17,6 +17,7 @@ W każdej z tych sekcji są trzy lub cztery pętle bez oceny i limitu czasu. Utw
 | 66 | t. 1–40, A-dur (61) | Star Wars w E-dur (54), Star Trek w H-dur (56) |
 | 83 | t. 1–56, A-dur (71) | Różowa Pantera przy 82 BPM (67), El Dorado w Es-dur (82) |
 | 94 | t. 1–72, A-dur (91) | Różowa Pantera przy 88 BPM (84), Star Trek w D-dur (87) |
+| 104 | t. 1–88, A-dur (102) | Right Here Waiting z symbolami akordów (95), Różowa Pantera nad E7 i Am7 (97) |
 
 ## Melodia wokalu na alcie Es
 

@@ -45,7 +45,7 @@ const chords=[
  [[58,62,65,69],[55,58,62,65],[60,63,67,70],[58,62,65,69],[56,60,63,67],[51,55,58,62],[53,56,60,63],[56,60,63,67]],
  [[51,55,58,62],[55,58,62,65],[53,56,60,63],[51,55,58,62],[58,62,65,69],[55,58,62,65],[53,57,60,63],[51,55,58,62]]
 ]
-const voicings={"6":[4,7,9],maj7:[4,7,11],"7":[4,7,10],m7:[3,7,10],m9:[3,10,14]}
+const voicings={"":[4,7],m:[3,7],m6:[3,7,9],9:[4,7,10,14],dim:[3,6,9],aug:[4,8],"6":[4,7,9],maj7:[4,7,11],"7":[4,7,10],m7:[3,7,10],m9:[3,7,10,14]}
 function guitar(t,n,d,v){
  tone(t,hz(n),d,v,"triangle",true)
  tone(t,hz(n+19),d*.32,v*.28,"sine",true)
@@ -89,12 +89,22 @@ function arrangement(t,d,bar,beat){
  const {style,voice,harmony,meter}=item
  const symbol=harmony[bar],root=midi[notes.indexOf(symbol[0])]-(symbol[1]==="b"?1:0)
  const chord=voicings[symbol.replace(/^[A-G]b?/,"")].map(i=>root+i)
+ if(style==="study"){
+  if(beat)return
+  tone(t,hz(root-12),d*meter*.92,.14,"triangle",true)
+  chord.forEach((n,j)=>{
+   if(j+1!==item.focusNote)piano(t,n,d*meter*.9,.055)
+  })
+  return
+ }
+ if(symbol.endsWith("m9"))chord.splice(1,1) // W aranżacji sekcji pomijamy kwintę.
  if(style==="panther")return pantherBacking(t,d,bar,beat,root,chord)
  const last=beat===meter-1,blues=style==="blues",waltz=style==="waltz"
  const gain=style==="rise"?[.45,.65,.82,1,.84,.7,.55,.42][bar]:1
  const bass=style==="pedal"?midi[4]:root
  if(blues||!beat||beat===2&&meter===4&&!(style==="rise"&&bar>=4)){
-  const step=blues?[0,4,7,9][beat]:beat&&style!=="pedal"?7:0
+  const fifth=symbol.endsWith("dim")?6:symbol.endsWith("aug")?8:7
+  const step=blues?[0,4,7,9][beat]:beat&&style!=="pedal"?fifth:0
   tone(t,hz(bass-12+step),d*(blues?1.25:meter===3?2.7:2),.18*gain,"triangle",true)
  }
  if(style==="samba"){
