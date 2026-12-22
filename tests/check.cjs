@@ -134,6 +134,28 @@ for(item of [...levels.slice(14).flatMap(l=>l.items),...repertoire.slice(2).flat
  for(let k=0;k<track.length*24;k++)schedule(k/12,k/12)
  assert.ok(played>0,item.title)
 }
+// Pierwsza rozgrzewka ma jeden odpoczynek rozdzielony między dwa wiersze.
+item=levels[0].items[0]
+track=timeline()
+assert.equal(restCountdown(track,-1),null)
+assert.equal(restCountdown(track,5.99),null)
+assert.deepEqual([6,7,8,9,10].map(b=>restCountdown(track,b)?.count),[4,3,2,1,undefined])
+assert.equal(restCountdown(track,8).fraction,.5)
+assert.equal(restCountdown(track,19).entry.n,"G")
+assert.equal(restCountdown(track,20),null)
+item=levels[0].items[1]
+track=timeline()
+assert.equal(restCountdown(track,6).count,4)
+assert.equal(restCountdown(track,9.5).fraction,.125)
+item=task(0,"Pętla",60,"","zG3|A2zz")
+track=timeline()
+assert.equal(restCountdown(track,0).count,1)
+assert.equal(restCountdown(track,6).count,3)
+assert.equal(restCountdown(track,8).fraction,1/3)
+assert.equal(restCountdown(track,6,1.5).count,2)
+assert.equal(restCountdown(track,8.5).entry.n,"G")
+item=task(0,"Pauza",60,"","z4")
+assert.equal(restCountdown(timeline(),0),null)
 item=levels[9].items[2]
 assert.deepEqual(timeline().events.slice(2,6).map(e=>e.start),[2,2.5,3,3.5])
 item=levels[13].items[2]

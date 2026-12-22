@@ -271,6 +271,26 @@ function pages(){
  }
  return starts
 }
+const restDials=new Map()
+let activeDial,currentRest
+function addRestDials(score,band,events,centers,slot){
+ const entries=events.flatMap((e,j)=>restDials.has(e)?[{event:e,x:centers[j]}]:[])
+ if(!entries.length)return
+ const strip=document.createElement("div")
+ strip.className="restStrip"
+ strip.setAttribute("aria-hidden","true")
+ const spacing=entries.slice(1).map(({x},i)=>x-entries[i].x)
+ const size=Math.min(slot?Math.max(30,slot*.2):36,38,...spacing.map(gap=>Math.max(1,gap-2)))
+ strip.style.setProperty("--dial-size",size+"px")
+ band.style.top=size+3+"px"
+ for(const {event,x} of entries){
+  const dial=$("restTemplate").content.firstElementChild.cloneNode(true)
+  dial.style.left=x+"px"
+  strip.append(dial)
+  restDials.set(event,dial)
+ }
+ score.before(strip)
+}
 function staff(start,limit,slot){
  const row=document.createElement("div")
  row.className="staff"
@@ -306,6 +326,7 @@ function staff(start,limit,slot){
   const r=(g.querySelector(".abcjs-notehead")||g).getBoundingClientRect()
   return r.left+r.width/2-left
  })
+ addRestDials(score,band,events,centers,slot)
  const spacing=Math.min(...centers.slice(1).map((x,i)=>x-centers[i]))
  marks.style.setProperty("--factor",Math.min(factor,row.clientWidth/staffwidth*.82,spacing/44))
  const boundaries=[0,...Array.from(svg.querySelectorAll(".abcjs-bar"),bar=>bar.getBoundingClientRect().left-left)]
@@ -332,9 +353,19 @@ function staff(start,limit,slot){
 function render(){
  if(!$("finale").hidden)return
  paper.replaceChildren()
+ activeDial=null
+ restDials.clear()
+ // Po końcowej pauzie wracamy do pierwszej nuty pętli.
+ if(item.section!==3){
+  let previous=track.events.at(-1)
+  for(const event of track.events){
+   if(previous.n==="z"&&event.n!=="z")restDials.set(event,null)
+   previous=event
+  }
+ }
  groups=[]
  const starts=pages()
- const slot=studio.classList.contains("expanded")?paper.clientHeight/prefs.lines:0
+ const slot=studio.classList.contains("expanded")?paper.clientHeight/Math.min(prefs.lines,starts.length):0
  rows=starts.map((start,i)=>staff(start,starts[i+1]??item.bars.length,slot))
  if(!slot){
   const height=Math.ceil(Math.max(...rows.map(r=>r.row.getBoundingClientRect().height)))
@@ -345,11 +376,13 @@ function render(){
  for(const r of rows)r.notes=groups.filter(g=>g.event.bar>=r.start&&g.event.bar<r.limit)
  activeRow=-1
  highlight()
+ updateRestGuide(currentRest)
 }
 function highlight(){
  const e=beatIndex<0?null:atBeat(beatIndex%track.length)
  const bar=e?.bar??0
- const current=rows.findIndex(r=>bar<r.limit)
+ const focus=currentRest?.entry.bar??bar
+ const current=rows.findIndex(r=>focus<r.limit)
  const {row,start,limit,band,boundaries}=rows[current]
  const visible=studio.classList.contains("expanded")?prefs.lines:1
  if(current!==activeRow || visible!==visibleRows){
@@ -371,13 +404,17 @@ function highlight(){
   if(animate && wrap)row.animate([{opacity:.55},{opacity:1}],{duration:220})
  }
  const j=bar-start
- band.style.left=boundaries[j]+"px"
- band.style.width=(boundaries[j+1]-boundaries[j])+"px"
+ band.hidden=bar<start||bar>=limit
+ if(!band.hidden){
+  band.style.left=boundaries[j]+"px"
+  band.style.width=(boundaries[j+1]-boundaries[j])+"px"
+ }
  rows[current].notes.forEach(({g,mark,event})=>{
   const on=event.index===e?.index
-  g.classList.toggle("in-bar",event.bar===bar)
+  const inBar=event.bar===bar||event===currentRest?.entry
+  g.classList.toggle("in-bar",inBar)
   g.classList.toggle("current",on)
-  mark.classList.toggle("in-bar",event.bar===bar)
+  mark.classList.toggle("in-bar",inBar)
   mark.classList.toggle("current",on)
  })
 }
@@ -427,12 +464,32 @@ function stop(){
  elapsed+=Math.max(0,now-startTime)
  offset=Math.max(offset,(now-origin)*bpm/60)
  playing=false;clearSound()
+ currentRest=null
+ updateRestGuide(null)
+ display()
  $("play").innerHTML=icon("play")+"Start"
 }
 $("play").onclick=()=>playing?stop():start()
 function duration(){
  if(panel!==null)return Infinity
  return Math.max(item.seconds,Math.ceil((track.length+item.meter)*60/bpm))
+}
+function updateRestGuide(rest){
+ const dial=restDials.get(rest?.entry)
+ if(activeDial!==dial){
+  if(activeDial){
+   activeDial.classList.remove("counting","lastPulse")
+   activeDial.querySelector("b").textContent=""
+  }
+  activeDial=dial
+  dial?.classList.add("counting")
+ }
+ if(!dial)return
+ dial.classList.toggle("lastPulse",rest.count===1)
+ const count=dial.querySelector("b")
+ if(count.textContent!==String(rest.count))count.textContent=rest.count
+ const fraction=reducedMotion.matches?1:rest.fraction
+ dial.querySelector(".restArc").setAttribute("stroke-dashoffset",-2*Math.PI*24*(1-fraction))
 }
 function display(t=elapsed){
  const left=Math.max(0,Math.ceil(duration()-t))
@@ -451,15 +508,20 @@ function tick(){
   if($("auto").checked)advance(true)
   return
  }
- const k=Math.floor(Math.max(offset,(now-origin)*bpm/60)*12)/12
+ const position=Math.max(offset,(now-origin)*bpm/60)
+ const k=Math.floor(position*12)/12
  nextBeat=Math.max(k,nextBeat)
  while(origin+nextBeat*60/bpm<now+.15){
   schedule(nextBeat,Math.max(now,origin+nextBeat*60/bpm));nextBeat=(Math.round(nextBeat*12)+1)/12
  }
- if(k!==beatIndex){
+ const rest=item.section===3||position<0||atBeat(position%track.length)?.n!=="z"?null:restCountdown(track,position,item.vocalTrack?1.5:1)
+ const previousEntry=currentRest?.entry
+ currentRest=rest&&rest.remaining*60/bpm<duration()-t?rest:null
+ if(k!==beatIndex||previousEntry!==currentRest?.entry){
   beatIndex=k
   highlight()
  }
+ updateRestGuide(currentRest)
  display(t)
 }
 loadLevel(0)

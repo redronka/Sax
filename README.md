@@ -20,6 +20,8 @@ Na rozgrzewce i przy technice domyślnie panuje cisza. Wybierz **Posłuchaj**, a
 
 Pod nutami sześć kółek oznacza po trzy główne klapy lewej i prawej ręki. Dotknij chwytu, by powiększyć układ klap. Pomarańczowe pola pokazują naciśnięte klapy dodatkowe. Dla Gis naciśnij górną klapę w grupie czterech pod lewym małym palcem. Układ grup można porównać z [tabelą Tonestro](https://www.tonestro.com/fingering-chart/soprano-saxophone/). Romb po lewej oznacza wciśniętą klapę oktawową pod lewym kciukiem od D² do C³.
 
+Szare pierścienie pojawiają się nad nutami rozpoczynającymi grę po pauzie. Podczas odpoczynku tylko pierścień nad najbliższym wejściem odlicza uderzenia. Jeśli nuta jest w kolejnym wierszu, aplikacja pokazuje go już na początku pauzy. Łuk znika zgodnie z ruchem wskazówek zegara, a na ostatnie uderzenie zmienia kolor na bursztynowy. Licznik działa także z wyłączonym metronomem.
+
 Przełącznik **Metronom** pod odtwarzaczem działa w każdym trybie, również podczas gry. Wybierz **Bez dźwięku** i włącz metronom, aby słyszeć tylko puls. Metronom korzysta z tempa BPM i obejmuje odliczanie. Przeglądarka zapamiętuje ustawienie.
 
 ## Widok nut

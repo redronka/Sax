@@ -59,6 +59,15 @@
  <div class="fullOnly" id="mini"><button id="miniMic" aria-pressed="false"><i data-icon="wave"></i>Tuner</button><div class="gauge" id="miniDial"><span>−</span><span>0</span><span>+</span></div><b id="miniText">Wyłączony</b></div>
  <div class="row"><button id="back" aria-label="Poprzednia pięciolinia">‹</button><small id="range"></small><button id="forward" aria-label="Następna pięciolinia">›</button>
  <button id="expand" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg><span>Pełny ekran</span></button></div></div>
+ <template id="restTemplate">
+  <div class="restDial">
+   <svg viewBox="0 0 56 56" fill="none" stroke-width="5">
+    <circle cx="28" cy="28" r="24" stroke="#dce4e4"/>
+    <circle class="restArc" cx="28" cy="28" r="24" stroke="currentColor" transform="rotate(-90 28 28)" stroke-dasharray="150.79645 150.79645"/>
+   </svg>
+   <b></b>
+  </div>
+ </template>
  <div id="paper" tabindex="0" role="region" aria-label="Nuty ćwiczenia"></div>
  <div class="between legend"><small id="keyHelp">● naciśnij　○ zwolnij　·　lewa, potem prawa　·　◆ klapa oktawowa　·　Dotknij chwytu, aby powiększyć</small><span id="cue"></span></div>
  <div class="player">

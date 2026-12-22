@@ -183,6 +183,27 @@ function timeline(){
  return {events,length:beat}
 }
 function atBeat(b){return track.events.find(e=>e.start<=b && b<e.start+e.duration)}
+// Łącz pauzy przez kreski taktowe, zmianę pięciolinii i powrót na początek pętli.
+function restCountdown(sequence,position,pulse=1){
+ if(position<0)return null
+ const {events,length}=sequence
+ const beat=position%length
+ const i=events.findIndex(e=>e.start<=beat&&beat<e.start+e.duration)
+ if(i<0||events[i].n!=="z")return null
+ let next=(i+1)%events.length
+ while(events[next].n==="z"){
+  if(next===i)return null
+  next=(next+1)%events.length
+ }
+ const until=events[next].start+(next<=i?length:0)
+ let start=events[i].start
+ for(let j=(i+events.length-1)%events.length;events[j].n==="z";j=(j+events.length-1)%events.length){
+  start-=events[j].duration
+ }
+ if(position<length)start=Math.max(0,start)
+ const remaining=until-beat
+ return {remaining,count:Math.ceil(remaining/pulse),fraction:remaining/(until-start),entry:events[next]}
+}
 function schedule(k,t){
  const mode=$("mode").selectedIndex
  const d=60/bpm

@@ -103,6 +103,14 @@ input[type=checkbox]:checked{background:var(--green)}
 input[type=checkbox]:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:white}
 input:checked:before{margin-left:auto}
 #practice .tools #expand{font-size:13px;border:1px solid #dce1df;height:32px}
+.restStrip{position:relative;height:calc(var(--dial-size) + 3px);pointer-events:none}
+.restDial{position:absolute;transform:translateX(-50%);width:var(--dial-size);height:var(--dial-size);display:grid;place-items:center;border-radius:50%;font-size:calc(var(--dial-size) * .49);font-variant-numeric:tabular-nums;line-height:1}
+.restDial>*{grid-area:1/1}
+.restDial svg{width:100%;height:100%}
+.restDial:not(.counting){transform:translateX(-50%) scale(.78)}
+.restDial:not(.counting) .restArc{visibility:hidden}
+.restDial.counting{color:var(--green);background:#e8f7f2}
+.restDial.lastPulse{color:#985000;background:#fff1d7}
 #paper{position:relative;margin:10px auto 0;max-width:1060px;color:#13262e;overflow:hidden;height:var(--staff-height);overflow-anchor:none}
 .staff{position:relative;padding:6px 0;opacity:.64;transition:opacity .22s}
 .staff.active{opacity:1}
@@ -122,7 +130,7 @@ body:has(.expanded){overflow:hidden}
 .expanded #practice{border:0;border-radius:0;padding:12px 0 0;box-shadow:none;display:flex;flex-direction:column;flex:1;min-height:min-content}
 .expanded #practice>*{flex-shrink:0}
 .expanded #paper{width:100%;max-width:1500px;flex:1 0 0;height:auto;min-height:260px;overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin}
-.expanded .staff{padding:0;display:grid;align-items:center;grid-template-columns:100%;overflow:hidden}
+.expanded .staff{padding:0;display:grid;align-items:center;grid-template-columns:100%;grid-template-rows:100%;overflow:hidden}
 .notation{position:relative;width:100%}
 .fullOnly{display:none}
 .expanded .fullOnly{display:flex;align-items:center;gap:8px}
