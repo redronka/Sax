@@ -38,6 +38,10 @@ function fingeringDiagram(grip,thumb,aux){
   hints.push("Lewą dłonią naciśnij "+["D","Es","F"].filter(k=>pressed.includes(k)).join(", ")+".")
   if(pressed.includes("E"))hints.push("Prawą dłonią dodaj górną klapę boczną E.")
  }
+ if(pressed.includes("Fis")){
+  rect(4,64,7,5,true)
+  hints.push("Dodaj prawą ręką klapę wysokiego Fis, jeśli instrument ją ma.")
+ }
  if(aux==="D♯"||grip[6]==="1"){
   rect(4,71,10,7,aux==="D♯")
   hints.push("Prawym małym palcem naciśnij "+(aux==="D♯"?"górną klapę Es.":"dolną klapę C."))

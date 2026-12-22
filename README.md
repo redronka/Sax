@@ -10,7 +10,11 @@ Codzienna praktyka na saksofonie altowym Es. Otwórz `index.html` w przeglądarc
 - [Poziomy 4–6](poziomy-4-6.md) · po 30 minut · ćwiczenia 16–23.
 - [Poziom 7 i rozdział 2](poziomy-7-14.md) · po 30 minut · ćwiczenia 24–32.
 
-Menu obejmuje [13 rozdziałów i 133 poziomy](PROGRAM_NAUKI.md). Dostępne są poziomy 1–53. Ocena całego programu uwzględnia wszystkie 133 poziomy. Rozdziały 9 i 13 mają [zatwierdzone uzupełnienia](UZUPELNIENIA.md).
+Menu obejmuje [13 rozdziałów i 133 poziomy](PROGRAM_NAUKI.md). Dostępne są poziomy 1–94. Ocena całego programu uwzględnia wszystkie 133 poziomy. Rozdziały 9 i 13 mają [zatwierdzone uzupełnienia](UZUPELNIENIA.md).
+
+**Rozdziały 07–09** prowadzą od E-dur przez chromatyczne przebiegi i 12 tonacji molowych do ozdobników i trylów. Sesje trwają od 30 do 65 minut. Poziom 94 można podzielić na kilka spotkań, wracając do kolejnego chwytu przyciskiem **Dalej**. Tryle rozpisano w wolnym tempie. Diagramy przedstawiają podstawowe chwyty, a ruch dźwigni trylowych opisano w zadaniach. Przy przednutkach palcowanie i tuner prowadzą po nutach głównych. Ozdoby słychać w trybach **Posłuchaj** i **Zagraj razem**.
+
+W części technicznej dłuższe utwory ćwiczy się we fragmentach, z pełnym przebiegiem w PDF. Na poziomie 90 po dziewięciu taktach „Czardasza” zaczyna się osobna etiuda autorska. Uzupełnienia na poziomach 90–92 są oznaczone w nagłówku zadania. Na s. 89 książki w tym pliku PDF zaczyna się strona 97.
 
 **Rozdziały 03–06** obejmują ćwiczenia 33–136 i zajmują 30–40 minut na poziom. Na ekranie znajdziesz pętle z podanym zakresem taktów. Część dłuższych ćwiczeń ma przepisany tylko początek. Pełny przebieg zagraj z podręcznika. Przy otwieraniu aplikacji z dysku odnośnik przy zadaniu prowadzi do odpowiedniej strony pliku `../../szkoa-na-saksofon.pdf`. Na stronie internetowej użyj przycisku **Wybierz PDF**. Plik zostaje w przeglądarce do zamknięcia lub odświeżenia karty.
 
@@ -26,7 +30,7 @@ Przełącznik **Metronom** pod odtwarzaczem działa w każdym trybie, również 
 
 ## Widok nut
 
-Po każdym z rozdziałów 1–6 w menu znajdziesz **Zagraj coś dla siebie**. Wybierz kartę i wciśnij Start. Fragment gra w pętli do zatrzymania, bez limitu czasu i oceny. Na poziomach 3, 4, 6, 10, 16, 17, 20, 23, 26, 31, 36, 39, 40, 45, 47, 49 i 53 w części Melodia można też wybrać wariant w ramach czasu lekcji. „Wokal” oznacza fragment śpiewanej melodii, a „Instrument” osobny motyw instrumentalny. Na poziomie 6 pozostało autorskie ćwiczenie rytmiczne. [Plan repertuaru](REPERTUAR.md) opisuje 24 utwory.
+Po każdym z rozdziałów 1–9 w menu znajdziesz **Zagraj coś dla siebie**. Wybierz kartę i wciśnij Start. Fragment gra w pętli do zatrzymania, bez limitu czasu i oceny. Na poziomach 3, 4, 6, 10, 16, 17, 20, 23, 26, 31, 36, 39, 40, 45, 47, 49, 53, 54, 56, 61, 67, 71, 82, 84, 87 i 91 w części Melodia można też wybrać wariant w ramach czasu lekcji. „Wokal” oznacza fragment śpiewanej melodii, a „Instrument” osobny motyw instrumentalny. Na poziomie 6 pozostało autorskie ćwiczenie rytmiczne. [Plan repertuaru](REPERTUAR.md) opisuje 24 utwory.
 
 W zwykłym widoku widzisz jedną pięciolinię. Kliknij **Pełny ekran**, aby zobaczyć także kolejne wiersze z palcowaniem. Wróć przyciskiem **Zwiń ekran** lub klawiszem Esc. Aktywny takt ma zielone tło, a strzałki obok numerów taktów przenoszą odtwarzanie na początek sąsiedniego wiersza. Płynne przewijanie respektuje systemowe ustawienie ograniczenia ruchu.
 

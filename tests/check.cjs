@@ -4,7 +4,7 @@ const vm = require("node:vm")
 const assert = require("node:assert/strict")
 const source = name => fs.readFileSync(name+".js","utf8")
 const scope = vm.createContext({assert,abc:require("../vendor/abcjs-basic-min.js")})
-vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
+vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio","advanced"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
 vm.runInContext(`
 let item
 for(const token of ["^G","^g"]){
@@ -53,7 +53,7 @@ for(const s of catalog)assert.ok(s.id && s.artist && s.title && s.video && s.goa
 assert.ok(catalog.find(s=>s.id==="maryi").vocalVideo)
 for(const s of catalog.filter(s=>s.vocal))assert.ok(s.vocalVideo)
 for(const s of repertoire.flat())assert.ok(catalog.some(c=>c.title===s.title && c.artist===s.artist))
-assert.deepEqual(repertoire.map(list=>list.length),[2,5,3,3,4,3])
+assert.deepEqual(repertoire.map(list=>list.length),[2,5,3,3,4,3,3,3,3])
 for(const [i,list] of repertoire.slice(0,2).entries()){
  const part=list[0],last=i===0?3:6
  assert.equal(part.totalBars,last)
@@ -70,22 +70,47 @@ for(const s of [...repertoire.flat(),rhythmPractice]){
   assert.equal(timeline().length,item.bars.length*item.meter)
  }
 }
-assert.equal(levels.length,53)
+assert.equal(levels.length,94)
+const technicalParts=n=>levels[n-1].items.filter(x=>x.section===1)
+assert.equal(technicalParts(63).length,12)
+assert.equal(technicalParts(90)[0].bars.length,9)
+assert.deepEqual(technicalParts(90).slice(1).map(x=>[x.author,x.tempo,x.meter,x.bars.length,x.countBars]),[[true,60,4,8,1],[true,84,2,8,2]])
+assert.equal(technicalParts(91).flatMap(x=>x.bars).length,24)
+assert.equal(technicalParts(92).flatMap(x=>x.bars).length,12)
+assert.equal(technicalParts(94).length,24)
+assert.equal(altoGrip("^^f","G#m",{})[0],altoGrip("g","C",{})[0])
+assert.ok(fingeringDiagram("0000000",true,altoGrip("f'","F#m",{})[3]).hint.includes("wysokiego Fis"))
+for(const n of [67,72,73,74,75,76,77,78,79,80]){
+ const parts=technicalParts(n).filter(x=>x.title.includes("harmoniczna")||x.title.includes("melodyczna"))
+ for(const part of parts){
+  item=part
+  const pitches=timeline().events.filter(e=>e.n!=="z").map(e=>e.n)
+  assert.equal(pitches[0],pitches.at(-1),part.title)
+  const peak=Math.max(...pitches)
+  assert.equal(pitches[pitches.indexOf(peak)-1],peak-1,part.title)
+  assert.equal(pitches[pitches.lastIndexOf(peak)+1],peak-(part.title.includes("melodyczna")?2:1),part.title)
+ }
+}
 assert.deepEqual(levels.slice(14).flatMap(l=>l.items.filter(x=>x.i).map(x=>x.i)),Array.from({length:104},(_,i)=>i+33))
-for(const l of levels.slice(14)){
+for(const [i,l] of levels.slice(14).entries()){
  const times=[0,1,2,3].map(section=>l.items.filter(x=>x.section===section).reduce((s,x)=>s+x.seconds,0))
  assert.ok(times[1]>=780)
  assert.deepEqual([times[0],times[2],times[3]],[360,300,360])
- assert.ok(l.items.filter(x=>x.section===1).every(x=>x.sourcePage>=14&&x.sourcePage<=51))
+ assert.ok(l.items.filter(x=>x.section===1).every(x=>i<39?x.sourcePage>=14&&x.sourcePage<=51:x.author?[90,91,92].includes(i+15):x.sourcePage>=52&&x.sourcePage<=92))
 }
 for(item of [...levels.slice(14).flatMap(l=>l.items),...repertoire.flat()].filter(x=>x.unit)){
  const tune=abc.parseOnly("X:1\\nM:"+(item.signature||item.meter+"/"+item.unit)+"\\nL:1/"+item.unit+"\\nK:"+item.key+"\\n"+item.bars.join("|").replaceAll("M","!wedge!")+"||")[0]
  const id=item.title+" "+item.bars[0]
  assert.ok(!tune.warnings,id+" "+tune.warnings)
- const audioNotes=tune.setUpAudio().tracks[0].filter(x=>x.cmd==="note")
+ const audioNotes=[],graces=[]
+ for(const n of tune.setUpAudio().tracks[0].filter(x=>x.cmd==="note")){
+  if(n.style==="grace")graces.push(n)
+  else audioNotes.push({...n,start:graces[0]?.start??n.start,ornaments:graces.splice(0).map(g=>g.pitch-9)})
+ }
  const events=timeline().events.filter(e=>e.n!=="z"&&!e.joined)
  assert.equal(events.length,audioNotes.length,id)
  for(const [i,n] of audioNotes.entries()){
+  assert.equal(String(events[i].graces?.map(g=>g[0])||[]),String(n.ornaments),id)
   assert.equal(events[i].n,n.pitch-9,id+" nuta "+i)
   assert.ok(Math.abs(events[i].start-n.start*item.unit)<.001,id+" rytm "+i)
  }

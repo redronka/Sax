@@ -1,18 +1,20 @@
 // Zapis dla altu Es. Wysokości w ścieżce audio są już koncertowe.
-const keySigns={Am:"",C:"",G:"F",D:"FC",A:"FCG",F:"B",Bb:"BE",Eb:"BEA",Ab:"BEAD"}
+const keySigns={Am:"",C:"",G:"F",D:"FC",A:"FCG",F:"B",Bb:"BE",Eb:"BEA",Ab:"BEAD",
+ E:"FCGD",B:"FCGDA","F#":"FCGDAE","C#":"FCGDAEB",Db:"BEADG",Gb:"BEADGC",
+ Dm:"B",Em:"F",Gm:"BE",Bm:"FC",Cm:"BEA","F#m":"FCG",Fm:"BEAD","C#m":"FCGD","G#m":"FCGDA",Bbm:"BEADG",Ebm:"BEADGC"}
 function altoGrip(token,key,changes){
- const [,mark,name]=token.match(/^([_=^]?)(.*)$/)
+ const [,mark,name]=token.match(/^([_=^]{0,2})(.*)$/)
  const letter=name[0].toUpperCase(),degree="CDEFGAB".indexOf(letter)
  const octave=name.endsWith(",")?0:name.endsWith("'")?3:name===letter?1:2
- if(mark)changes[name]={_: -1,"=":0,"^":1}[mark]
- const delta=changes[name]??(keySigns[key].includes(letter)?(["G","D","A"].includes(key)?1:-1):0)
+ if(mark)changes[name]={_: -1,"=":0,"^":1,"^^":2,"__":-2}[mark]
+ const delta=changes[name]??(keySigns[key].includes(letter)?(keySigns[key].startsWith("F")?1:-1):0)
  const pitch=51+12*(octave-1)+[0,2,4,5,7,9,11][degree]+delta
- const label=(delta<0?["Ces","Des","Es","Fes","Ges","As","B"]:delta>0?["Cis","Dis","Eis","Fis","Gis","Ais","His"]:["C","D","E","F","G","A","H"])[degree]+"⁰¹²³"[octave]
+ const label=(Math.abs(delta)===2?(letter==="B"?"H":letter)+(delta>0?"𝄪":"𝄫"):(delta<0?["Ces","Des","Es","Fes","Ges","As","B"]:delta>0?["Cis","Dis","Eis","Fis","Gis","Ais","His"]:["C","D","E","F","G","A","H"])[degree])+"⁰¹²³"[octave]
  const special={
   49:["1111111","B"],50:["1111111","H"],52:["1111111","C♯"],54:["1111110","D♯"],
   57:["1110100"],59:["1110000","G♯"],61:["1000000","Bis"],64:["0000000"],
   66:["1111110","D♯"],69:["1110100"],71:["1110000","G♯"],73:["1000000","Bis"],
-  76:["0000000"],77:["0000000","D"],78:["0000000","D+Es"],79:["0000000","D+Es+E"],80:["0000000","D+Es+E+F"]
+  76:["0000000"],77:["0000000","D"],78:["0000000","D+Es"],79:["0000000","D+Es+E"],80:["0000000","D+Es+E+F"],81:["0000000","D+Es+E+F+Fis"]
  }[pitch]
  const [grip,aux]=special||[fingers[midi.indexOf(pitch)]]
  if(!grip)throw Error("Brak chwytu "+token)

@@ -97,6 +97,10 @@ function loadItem(i,alternative=null){
   bpm=item.returnTempo
   $("tempo").value=bpm
  }
+ if(panel===null&&!alternative&&(lesson.items[i].tempo||item?.tempo&&!item.returnTempo)){
+  bpm=lesson.items[i].tempo||lesson.tempo
+  $("tempo").value=bpm
+ }
  idx=i;item=alternative||lesson.items[i];track=timeline()
  $("variant").hidden=true
  $("voiceTools").hidden=!item.vocalTrack
@@ -139,14 +143,14 @@ function loadItem(i,alternative=null){
  return '<button class="'+(item.section===j?"on":"")+'"><b>'+(j+1)+'</b><span>'+s+'<small>'+seconds/60+' min</small></span></button>'
  }).join("")
  Array.from($("steps").children).forEach((el,j)=>el.onclick=()=>loadItem(lesson.items.findIndex(x=>x.section===j)))
- $("part").textContent="Ćwiczenie "+(i+1)+" z "+lesson.items.length+(item.section===1?" · T. Hejda":"")
+ $("part").textContent="Ćwiczenie "+(i+1)+" z "+lesson.items.length+(item.author?" · Ćwiczenie autorskie":item.section===1?" · T. Hejda":"")
  $("previous").disabled=!idx
  $("next").innerHTML=(idx===lesson.items.length-1?"Zakończ":"Dalej")+icon("right")
  }
  $("title").textContent=item.title
  $("hint").textContent=item.hint
  if(item.sourcePage){
-  const pdfPage=item.sourcePage+12
+  const pdfPage=item.sourcePage+(item.sourcePage>=89?8:12)
   const link=document.createElement("a")
   link.textContent="Podręcznik · strona PDF "+pdfPage+" ↗"
   link.target="_blank"
@@ -167,11 +171,11 @@ function loadItem(i,alternative=null){
   showSource()
   $("hint").append(" ",link," ",button,choose)
  }
- $("mode").selectedIndex=item.section>=2?1:3
+ $("mode").selectedIndex=item.section>=2||item.harmony?1:3
  reset()
 }
 function reset(){
- stop();elapsed=0;offset=-item.meter;beatIndex=offset
+ stop();elapsed=0;offset=-item.meter*(item.countBars||1);beatIndex=offset
  render();display()
 }
 $("previous").onclick=()=>loadItem(idx-1)
@@ -472,7 +476,7 @@ function stop(){
 $("play").onclick=()=>playing?stop():start()
 function duration(){
  if(panel!==null)return Infinity
- return Math.max(item.seconds,Math.ceil((track.length+item.meter)*60/bpm))
+ return Math.max(item.seconds,Math.ceil((track.length+item.meter*(item.countBars||1))*60/bpm))
 }
 function updateRestGuide(rest){
  const dial=restDials.get(rest?.entry)

@@ -66,7 +66,10 @@ function brush(t,d,v,high=false){
  src.connect(filter).connect(g).connect(bus)
  src.start(t);src.stop(t+d)
 }
-function questionAt(bar){return item.section===3 && (item.voice||level===1) && bar%4<2}
+function questionAt(bar){
+ const size=item.phraseBars||2
+ return item.section===3 && (item.voice||level===1) && bar%(size*2)<size
+}
 function pantherBacking(t,d,bar,beat,root,chord){
  // Bas i szczotki. Na końcu każdego zdania bas podchodzi do dominanty.
  const step=bar%6
@@ -93,6 +96,23 @@ function arrangement(t,d,bar,beat){
  if(blues||!beat||beat===2&&meter===4&&!(style==="rise"&&bar>=4)){
   const step=blues?[0,4,7,9][beat]:beat&&style!=="pedal"?7:0
   tone(t,hz(bass-12+step),d*(blues?1.25:meter===3?2.7:2),.18*gain,"triangle",true)
+ }
+ if(style==="samba"){
+  if(beat%2===0)tone(t+d*.75,hz(root-12),.22*d,.11,"triangle",true)
+  if(beat===0||beat===2)chord.forEach(n=>guitar(t+d*.5,n,d*.38,.065))
+  brush(t+d*.5,.07,.045,true)
+  if(beat%2)brush(t,.12,.08)
+  return
+ }
+ if(style==="tango"){
+  if(beat===0||beat===2)chord.forEach(n=>piano(t,n,d*.7,.067))
+  if(beat===1||last)chord.forEach(n=>piano(t+d*.5,n,d*.35,.05))
+  brush(t,.1,beat%2?.04:.08)
+  return
+ }
+ if(style==="chamber"){
+  if(!beat)chord.forEach(n=>piano(t,n,d*meter,.063))
+  return
  }
  if(style==="duo")return
  if(waltz){
@@ -136,9 +156,9 @@ function timeline(){
  let beat=0,index=0,slur=false,levelGain=1,ramp=null
  item.bars.forEach((bar,b)=>{
   const raw=bar.replace(/"[^"]*"/g,"").replace(/!accent!/g,">")
-  let pos=0,triple=0
+  let pos=0,triple=0,graces=[]
   const changes={}
-  for(const [,mark,tuplet,open,accent,art,token,num,div,tie,close] of raw.matchAll(/!([^!]+)!|(\(3)?(\(?)(>?)([.M]?)([\^_=]?[A-Ga-gkz][,']?)(\d?)(?:\/([24]))?(-?)(\)?)/g)){
+  for(const [,mark,ornament,tuplet,open,accent,art,token,num,div,tie,close] of raw.matchAll(/!([^!]+)!|\{([^}]+)\}|(\(3)?(\(?)(>?)([.M]?)([\^_=]{0,2}[A-Ga-gkz][,']?)(\d?)(?:\/([24]))?(-?)(\)?)/g)){
    if(mark){
     if(mark==="p")levelGain=.42
     if(mark==="mf")levelGain=.78
@@ -155,6 +175,10 @@ function timeline(){
     }
     continue
    }
+   if(ornament){
+    graces=ornament.match(/[\^_=]{0,2}[A-Ga-g][,']?/g).map(n=>altoGrip(n,item.key,changes))
+    continue
+   }
    if(tuplet)triple=3
    const duration=(Number(num)||1)/(Number(div)||1)*(triple?2/3:1)
    if(triple)triple--
@@ -163,6 +187,7 @@ function timeline(){
    if(open)slur=true
    const ev={n,grip,art,index:n==="z"?-1:index++,bar:b,start:beat,duration,pos,tie,accent,gain:levelGain,legato:slur&&!close}
    if(close)slur=false
+   if(graces.length){ev.graces=graces;graces=[]}
    events.push(ev)
    beat=Math.round((beat+duration)*12)/12
    pos=Math.round((pos+duration)*12)/12
@@ -208,18 +233,30 @@ function schedule(k,t){
  const mode=$("mode").selectedIndex
  const d=60/bpm
  const pulse=item.vocalTrack?1.5:1
- if(k<0){if(k%pulse===0)tone(t,k===-item.meter?1100:800,.09,.24,"sine",true,false,clickBus);return}
+ if(k<0){
+  if(k%pulse===0)tone(t,k%item.meter===0?1100:800,.09,.24,"sine",true,false,clickBus)
+  if(item.countBars>1&&mode!==3&&Number.isInteger(k))backing(t,d,0,(k+item.meter*item.countBars)%item.meter)
+  return
+ }
  const b=Math.round((k%track.length)*12)/12,e=atBeat(b),pos=Math.round((e.pos+b-e.start)*12)/12
  if(k%pulse===0)tone(t,pos===0?1050:720,.08,.23,"sine",true,false,clickBus)
  if(mode===3)return
  if(item.vocalTrack){
   if(pos%.5===0)vocalBacking(t,d,e.bar,pos)
- }else if(item.section>=2&&Number.isInteger(k))backing(t,d,e.bar,pos)
+ }else if((item.section>=2||item.harmony)&&Number.isInteger(k))backing(t,d,e.bar,pos)
  const question=questionAt(e.bar)
  if(e.start===b && e.n!=="z" && !e.joined && (mode<2||question&&mode===2)){
   const swell=!!e.tie&&item.bars[e.bar].includes("!<(!")
   const gain=(mode===0||question ? .27 : .105)*(e.accent?1.18:swell?1:e.gain)
-  const length=d*e.sound*(e.art==="."?(e.legato?.78:.48):e.art==="M"?.28:e.legato?1.02:e.accent?.81:.96)
+  let length=d*e.sound*(e.art==="."?(e.legato?.78:.48):e.art==="M"?.28:e.legato?1.02:e.accent?.81:.96)
+  if(e.graces){
+   const step=Math.min(.075,length/(2*e.graces.length))
+   for(const [pitch] of e.graces){
+    tone(t,hz(pitch),step,gain*.8,"triangle")
+    t+=step
+    length-=step
+   }
+  }
   if(question&&item.voice){
    const n=typeof e.n==="number"?e.n:midi[notes.indexOf(e.n)]
    if(item.voice==="drums")brush(t,length*.55,gain*.55)
