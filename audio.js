@@ -1,7 +1,8 @@
 // Wysokości koncertowe dla zapisu altu Es.
 const midi = [51,53,55,56,58,60,62,63,65,67,68,70,72,74,75]
 const hz = n => 440 * 2 ** ((n-69)/12)
-const pitchOf = n => hz(midi[notes.indexOf(n)])
+const pitchOf = n => hz(typeof n==="number"?n:midi[notes.indexOf(n)])
+const noteLabel = n => typeof n==="number"?concertLabel(n):names[notes.indexOf(n)]
 let context,master,bus,clickBus
 function unlock(){
  if(!context){
@@ -68,8 +69,8 @@ function brush(t,d,v,high=false){
 function questionAt(bar){return item.section===3 && (item.voice||level===1) && bar%4<2}
 function arrangement(t,d,bar,beat){
  const {style,voice,harmony,meter}=item
- const symbol=harmony[bar],root=midi[notes.indexOf(symbol[0])]
- const chord=voicings[symbol.slice(1)].map(i=>root+i)
+ const symbol=harmony[bar],root=midi[notes.indexOf(symbol[0])]-(symbol[1]==="b"?1:0)
+ const chord=voicings[symbol.replace(/^[A-G]b?/,"")].map(i=>root+i)
  const last=beat===meter-1,blues=style==="blues",waltz=style==="waltz"
  const gain=style==="rise"?[.45,.65,.82,1,.84,.7,.55,.42][bar]:1
  const bass=style==="pedal"?midi[4]:root
@@ -114,12 +115,14 @@ function backing(t,d,bar,beat){
  }
 }
 function timeline(){
+ if(item.vocalTrack)return item.vocalTrack
  const events=[]
  let beat=0,index=0,slur=false,levelGain=1,ramp=null
  item.bars.forEach((bar,b)=>{
   const raw=bar.replace(/"[^"]*"/g,"").replace(/!accent!/g,">")
-  let pos=0
-  for(const [,mark,open,accent,n,num,half,tie,close] of raw.matchAll(/!([^!]+)!|(\(?)(>?)([A-Ga-gkz])(\d?)(\/2)?(-?)(\)?)/g)){
+  let pos=0,triple=0
+  const changes={}
+  for(const [,mark,tuplet,open,accent,art,token,num,div,tie,close] of raw.matchAll(/!([^!]+)!|(\(3)?(\(?)(>?)([.M]?)([\^_=]?[A-Ga-gkz][,']?)(\d?)(?:\/([24]))?(-?)(\)?)/g)){
    if(mark){
     if(mark==="p")levelGain=.42
     if(mark==="mf")levelGain=.78
@@ -136,13 +139,17 @@ function timeline(){
     }
     continue
    }
-   const duration=(Number(num)||1)/(half?2:1)
+   if(tuplet)triple=3
+   const duration=(Number(num)||1)/(Number(div)||1)*(triple?2/3:1)
+   if(triple)triple--
+   const grip=item.unit&&token!=="z"?altoGrip(token,item.key,changes):null
+   const n=grip?grip[0]:token
    if(open)slur=true
-   const ev={n,index:n==="z"?-1:index++,bar:b,start:beat,duration,pos,tie,accent,gain:levelGain,legato:slur&&!close}
+   const ev={n,grip,art,index:n==="z"?-1:index++,bar:b,start:beat,duration,pos,tie,accent,gain:levelGain,legato:slur&&!close}
    if(close)slur=false
    events.push(ev)
-   beat+=duration
-   pos+=duration
+   beat=Math.round((beat+duration)*12)/12
+   pos=Math.round((pos+duration)*12)/12
   }
   if(pos!==item.meter)throw Error("Niepełny takt "+(b+1)+" w "+item.title)
   if(item.hold||[1,7,18].includes(item.i)||item.i===22&&bar.includes("H")){
@@ -163,19 +170,23 @@ function atBeat(b){return track.events.find(e=>e.start<=b && b<e.start+e.duratio
 function schedule(k,t){
  const mode=$("mode").selectedIndex
  const d=60/bpm
- if(k<0){if(Number.isInteger(k))tone(t,k===-item.meter?1100:800,.09,.24,"sine",true,false,clickBus);return}
- const b=k%track.length,e=atBeat(b),pos=e.pos+b-e.start
- if(Number.isInteger(k))tone(t,pos===0?1050:720,.08,.23,"sine",true,false,clickBus)
+ const pulse=item.vocalTrack?1.5:1
+ if(k<0){if(k%pulse===0)tone(t,k===-item.meter?1100:800,.09,.24,"sine",true,false,clickBus);return}
+ const b=Math.round((k%track.length)*12)/12,e=atBeat(b),pos=Math.round((e.pos+b-e.start)*12)/12
+ if(k%pulse===0)tone(t,pos===0?1050:720,.08,.23,"sine",true,false,clickBus)
  if(mode===3)return
- if(item.section>=2&&Number.isInteger(k))backing(t,d,e.bar,pos)
+ if(item.vocalTrack){
+  if(pos%.5===0)vocalBacking(t,d,e.bar,pos)
+ }else if(item.section>=2&&Number.isInteger(k))backing(t,d,e.bar,pos)
  const question=questionAt(e.bar)
  if(e.start===b && e.n!=="z" && !e.joined && (mode<2||question&&mode===2)){
   const swell=!!e.tie&&item.bars[e.bar].includes("!<(!")
   const gain=(mode===0||question ? .27 : .105)*(e.accent?1.18:swell?1:e.gain)
-  const length=d*e.sound*(e.legato?1.02:e.accent?.81:.96)
+  const length=d*e.sound*(e.art==="."?(e.legato?.78:.48):e.art==="M"?.28:e.legato?1.02:e.accent?.81:.96)
   if(question&&item.voice){
-   const n=midi[notes.indexOf(e.n)]
-   if(item.voice==="bass")tone(t,hz(n-12),length,gain,"triangle",true)
+   const n=typeof e.n==="number"?e.n:midi[notes.indexOf(e.n)]
+   if(item.voice==="drums")brush(t,length*.55,gain*.55)
+   else if(item.voice==="bass")tone(t,hz(n-12),length,gain,"triangle",true)
    else (item.voice==="guitar"?guitar:piano)(t,n,length,gain)
    return
   }

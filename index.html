@@ -9,6 +9,7 @@
  <div class="brand"><svg width="35" height="40" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"><path d="M3 6l9-2q8-2 6 8l-5 15q-2 8 6 9t10-7l2-8M24 19l10 3M26 21l-3 7q-2 5-5 2M8 14l3 1M6 20l3 1"/></svg>Sax<span>Practice</span></div>
  <div class="kicker">Program nauki <strong id="overall"></strong></div>
  <nav id="levels" aria-label="Rozdziały i poziomy"></nav>
+ <button id="finalLink" aria-pressed="false">♫ Finał kursu <span id="finalCount"></span></button>
  <div class="art"><svg viewBox="0 0 280 230" id="drawing" aria-hidden="true"></svg></div>
  <footer><i data-icon="sound"></i> Saksofon altowy Es</footer>
 </aside>
@@ -16,6 +17,8 @@
  <header><div><div class="kicker" id="subtitle"></div><h1 id="heading"></h1></div>
  <div class="row"><button id="tune"><i data-icon="wave"></i>Tuner</button></div></header>
  <div id="steps"></div>
+ <div id="songs" hidden></div>
+ <div id="variant" hidden></div>
  <section id="pitch" hidden>
  <div class="row"><b>Tuner</b><label>Cel <select id="target"></select></label><button id="mic">Włącz mikrofon</button><button id="closePitch" aria-label="Zamknij tuner">✕</button></div>
  <p id="reading" role="status">Użyj słuchawek, aby mikrofon słyszał tylko saksofon.</p>
@@ -36,6 +39,15 @@
  <div class="between"><div class="kicker" id="part"></div><div class="row"><button id="previous" aria-label="Poprzednie ćwiczenie"><i data-icon="left"></i></button><button id="next">Dalej<i data-icon="right"></i></button></div></div>
  <h2 id="title"></h2>
  <p id="hint"></p>
+ <div id="voiceTools" class="libraryTools" hidden>
+  <select id="voiceKey" aria-label="Tonacja dla altu"><option value="C">Początkująca · C-dur</option><option value="A">Zaawansowana · A-dur</option></select>
+  <label>Od taktu <input type="number" id="barFrom" min="1" value="1"></label>
+  <label>do <input type="number" id="barTo" min="1" value="224"></label>
+  <button id="barLoop">Zapętl</button><button id="allBars">Całość</button>
+  <select id="voiceMix" aria-label="Akompaniament">
+   <option value="rhythm">Bas i perkusja</option><option value="drums">Sama perkusja</option><option value="solo">Bez podkładu</option>
+  </select>
+ </div>
  <div class="between tools"><div class="row"><label><input id="labels" type="checkbox" checked>Nazwy nut</label><label><input id="keys" type="checkbox" checked>Palcowanie</label></div>
  <label class="fullOnly">Pięciolinie <select id="lines"><option>2</option><option>3</option><option>4</option></select></label>
  <div class="fullOnly" id="mini"><button id="miniMic" aria-pressed="false"><i data-icon="wave"></i>Tuner</button><div class="gauge" id="miniDial"><span>−</span><span>0</span><span>+</span></div><b id="miniText">Wyłączony</b></div>
@@ -53,7 +65,53 @@
  <div class="between options"><label><input id="metronome" type="checkbox">Metronom</label><label><input id="auto" type="checkbox">Automatyczne przejścia</label><label><i data-icon="sound"></i><input id="volume" aria-label="Głośność" type="range" value="55"></label></div>
  </div>
  <section class="progress"><div class="between"><b id="rating"></b><strong id="percent"></strong></div><input id="slider" aria-label="Opanowanie poziomu" type="range" value="0"><small id="save">Ustaw swoją ocenę. Zapisuje się w tej przeglądarce.</small></section>
+ <div id="encore" hidden></div>
 </main>
+<div id="finale" hidden>
+ <header><div><div class="kicker" id="finalStage"></div><h1>Repertuar finałowy</h1></div>
+ <button id="backLesson">‹ Wróć do ćwiczeń</button></header>
+ <p>Wybierz utwór, posłuchaj wykonania i sprawdź dostępne nuty. Pełne wydania u wydawców mogą być płatne.</p>
+ <div class="libraryTools">
+  <input id="findSong" type="search" aria-label="Szukaj utworu" placeholder="Tytuł, wykonawca lub film">
+  <select id="filterSong" aria-label="Rodzaj nut"><option value="">Wszystkie utwory</option><option value="alto">Wydania z altem</option><option value="pdf">Moje nuty PDF</option></select>
+  <button id="addSong" class="on">＋ Dodaj utwór</button>
+ </div>
+ <form id="newSong" hidden>
+  <input id="newTitle" required maxlength="100" placeholder="Tytuł" aria-label="Tytuł">
+  <input id="newArtist" required maxlength="100" placeholder="Wykonawca" aria-label="Wykonawca">
+  <label><input id="newVocal" type="checkbox" checked>Utwór z wokalem</label>
+  <input id="newVideo" type="url" pattern="https://.+" placeholder="Link do nagrania (opcjonalny)" aria-label="Link https do nagrania">
+  <button class="on">Zapisz lokalnie</button><button type="button" id="cancelSong">Anuluj</button>
+ </form>
+ <p id="libraryNotice" role="status"></p>
+ <div id="library">
+  <div id="songList"></div>
+  <section id="songDetail">
+   <div class="kicker" id="artist"></div><h2 id="songTitle"></h2>
+   <small id="version"></small>
+   <div id="maryi" hidden>
+    <div class="between"><strong>Melodia wokalu · 224 takty</strong><small>Alt Es · 6/8 · ♩ = 76</small></div>
+    <label>Wersja na alt Es <select id="previewKey"><option value="C">Początkująca · C-dur</option><option value="A">Zaawansowana · A-dur</option></select></label>
+    <div id="voicePreview"></div>
+    <div class="libraryTools"><button class="on" id="playMaryi">Otwórz pełne nuty</button><button id="tryMaryi">Ćwicz takty 1–8</button></div>
+   </div>
+   <div id="parts" class="libraryTools" role="group" aria-label="Partia do zagrania">
+    <button id="vocalPart">Melodia wokalu</button><button id="instrumentPart">Partia instrumentalna</button>
+   </div>
+   <h3>Cel wykonania</h3><p id="goal"></p>
+   <div id="external"></div>
+   <div id="related"></div>
+   <h3 id="scoreLabel">Moje nuty na alt Es</h3>
+   <p id="scoreStatus"></p>
+   <div class="libraryTools"><button id="chooseScore">Dodaj PDF</button><input id="scoreFile" type="file" accept=".pdf,application/pdf" hidden>
+   <a id="openScore" target="_blank" rel="noopener" hidden>Otwórz nuty ↗</a>
+   <button id="deleteScore" hidden>Odłącz PDF</button><button id="deleteSong" hidden>Usuń utwór</button></div>
+   <iframe id="scoreFrame" title="Moje nuty" hidden></iframe>
+   <small>Własne pliki i dodane utwory są przechowywane tylko w tej przeglądarce pod tym adresem.</small>
+  </section>
+ </div>
+</div>
 <script src="vendor/abcjs-basic-min.js"></script>
-<script src="lessons.js"></script><script src="course.js"></script><script src="audio.js"></script><script src="app.js"></script><script src="tuner.js"></script>
+<script src="lessons.js"></script><script src="course.js"></script><script src="maryi.js"></script><script src="vocal.js"></script><script src="practice.js"></script><script src="repertoire.js"></script><script src="audio.js"></script><script src="app.js"></script><script src="tuner.js"></script>
+<script src="catalog.js"></script><script src="finale.js"></script>
 </body></html>

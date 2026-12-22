@@ -3,11 +3,86 @@ const fs = require("node:fs")
 const vm = require("node:vm")
 const assert = require("node:assert/strict")
 const source = name => fs.readFileSync(name+".js","utf8")
-const scope = vm.createContext({assert})
-vm.runInContext(source("lessons")+source("course")+source("audio")+source("tuner").split("const graph=")[0],scope)
+const scope = vm.createContext({assert,abc:require("../vendor/abcjs-basic-min.js")})
+vm.runInContext(["lessons","course","practice","maryi","vocal","repertoire","catalog","audio"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
 vm.runInContext(`
 let item
-assert.equal(levels.length,14)
+item=maryiPart()
+const vocal=timeline()
+const beginner=maryiPart(1,224,"C")
+assert.equal(beginner.bars[0],"z2E-EF2")
+assert.equal(beginner.vocalTrack.events.length,vocal.events.length)
+for(const [i,e] of beginner.vocalTrack.events.entries()){
+ const ref=vocal.events[i]
+ assert.equal(e.start,ref.start)
+ assert.equal(e.sound,ref.sound)
+ assert.equal(e.joined,ref.joined)
+ if(ref.n==="z")assert.equal(e.n,"z")
+ else {
+  assert.equal(midi[notes.indexOf(e.n)],ref.n-9)
+  assert.ok(fingers[notes.indexOf(e.n)])
+ }
+}
+assert.equal(beginner.vocalTrack.shift,-9)
+assert.equal(vocal.length,224*3)
+assert.equal(vocal.events.filter(e=>e.n!=="z").length,625)
+assert.equal(vocal.events.filter(e=>e.joined).length,214)
+assert.equal(vocal.chords.flat().length,631-284)
+assert.equal(vocal.chords.flat().reduce((sum,n)=>sum+n.beats,0),631*3)
+assert.equal(vocal.events.filter(e=>e.duration===.25).length,4)
+assert.equal(noteLabel(64),"Cis²")
+assert.equal(noteLabel(77),"D³")
+assert.equal(pitchOf(69),440)
+assert.equal(maryiPart(78,81).vocalTrack.length,12)
+assert.throws(()=>maryiPart(3,2))
+for(let i=1;i<=224;i++){
+ const bar=maryiPart(i,i).vocalTrack
+ assert.ok(!bar.events[0].joined)
+ for(const e of bar.events)assert.ok(e.start+e.sound<=3)
+}
+assert.ok(catalog.some(s=>s.id==="panther"&&!s.vocal&&s.video==="VyZiIuMufTA"))
+assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length)
+for(const s of catalog)assert.ok(s.id && s.artist && s.title && s.video && s.goal)
+assert.ok(catalog.find(s=>s.id==="maryi").vocalVideo)
+for(const s of catalog.filter(s=>s.vocal))assert.ok(s.vocalVideo)
+for(const s of repertoire.flat())assert.ok(catalog.some(c=>c.title===s.title && c.artist===s.artist))
+assert.deepEqual(repertoire.map(list=>list.length),[2,5,3,3,3,3])
+for(const [i,list] of repertoire.slice(0,2).entries()){
+ const part=list[0],last=i===0?3:6
+ assert.equal(part.totalBars,last)
+ assert.deepEqual(part.bars,beginner.bars.slice(0,last).map((b,j)=>j===last-1?b.replace(/-$/,""):b))
+ assert.deepEqual(part.vocalTrack,maryiPart(1,last,"C").vocalTrack)
+ assert.deepEqual(list.filter(s=>s.vocal).map(s=>s.artist),["TGD","Richard Marx"])
+}
+for(const s of [...repertoire.flat(),rhythmPractice]){
+ for(item of s.lessonVersion?[s,{...s,...s.lessonVersion}]:[s]){
+  if(!item.vocalTrack){
+   assert.equal(item.bars.length,item.harmony.length)
+   for(const chord of item.harmony)assert.ok(voicings[chord.replace(/^[A-G]b?/,"")])
+  }
+  assert.equal(timeline().length,item.bars.length*item.meter)
+ }
+}
+assert.equal(levels.length,53)
+assert.deepEqual(levels.slice(14).flatMap(l=>l.items.filter(x=>x.i).map(x=>x.i)),Array.from({length:104},(_,i)=>i+33))
+for(const l of levels.slice(14)){
+ const times=[0,1,2,3].map(section=>l.items.filter(x=>x.section===section).reduce((s,x)=>s+x.seconds,0))
+ assert.ok(times[1]>=780)
+ assert.deepEqual([times[0],times[2],times[3]],[360,300,360])
+ assert.ok(l.items.filter(x=>x.section===1).every(x=>x.sourcePage>=14&&x.sourcePage<=51))
+}
+for(item of [...levels.slice(14).flatMap(l=>l.items),...repertoire.flat()].filter(x=>x.unit)){
+ const tune=abc.parseOnly("X:1\\nM:"+(item.signature||item.meter+"/"+item.unit)+"\\nL:1/"+item.unit+"\\nK:"+item.key+"\\n"+item.bars.join("|").replaceAll("M","!wedge!")+"||")[0]
+ const id=item.title+" "+item.bars[0]
+ assert.ok(!tune.warnings,id+" "+tune.warnings)
+ const audioNotes=tune.setUpAudio().tracks[0].filter(x=>x.cmd==="note")
+ const events=timeline().events.filter(e=>e.n!=="z"&&!e.joined)
+ assert.equal(events.length,audioNotes.length,id)
+ for(const [i,n] of audioNotes.entries()){
+  assert.equal(events[i].n,n.pitch-9,id+" nuta "+i)
+  assert.ok(Math.abs(events[i].start-n.start*item.unit)<.001,id+" rytm "+i)
+ }
+}
 assert.equal(book.length,33)
 assert.equal(fingers.length,notes.length)
 assert.equal(names.length,notes.length)
@@ -22,21 +97,35 @@ for(let i=1;i<=32;i++){
  assert.equal(bars.join("|"),book[i])
 }
 for (const [i,level] of levels.entries()){
- assert.equal(level.items.reduce((s,x)=>s+x.seconds,0),[900,1800,1500][i]??1800)
+ if(i<14)assert.equal(level.items.reduce((s,x)=>s+x.seconds,0),[900,1800,1500][i]??1800)
  for(item of level.items){
   const t=timeline()
   if(item.harmony){
    assert.equal(item.harmony.length,item.bars.length)
-   for(const s of item.harmony)assert.ok(voicings[s.slice(1)])
+   for(const s of item.harmony)assert.ok(voicings[s.replace(/^[A-G]b?/,"")])
   }
   assert.ok((t.length+item.meter)*60/level.tempo <= item.seconds, item.title)
   for(const [j,e] of t.events.entries()){
-   assert.ok(e.n==="z" || notes.includes(e.n))
-   assert.ok(Number.isInteger(e.start*2))
+   assert.ok(e.n==="z" || (item.unit?Number.isInteger(e.n)&&e.grip[2].length===7:notes.includes(e.n)))
+   assert.ok(Number.isInteger(e.start*(item.unit?12:2)))
    if(e.n!=="z")assert.ok(e.gain>0 && e.gain<=1)
    if(e.tie)assert.equal(t.events[j+1].n,e.n)
   }
  }
+}
+// Uruchom harmonogram wirtualnie, także dla kolejnej pętli triol.
+let level=14,track,bpm=60,played=0
+const $=()=>({selectedIndex:0,value:"rhythm"})
+tone=(time,f,d,v)=>{
+ assert.ok([time,f,d,v].every(Number.isFinite)&&d>0,item.title)
+ if(f>100&&f!==1050&&f!==720)played++
+}
+brush=()=>{}
+for(item of [...levels.slice(14).flatMap(l=>l.items),...repertoire.slice(2).flat()]){
+ track=timeline()
+ played=0
+ for(let k=0;k<track.length*24;k++)schedule(k/12,k/12)
+ assert.ok(played>0,item.title)
 }
 item=levels[9].items[2]
 assert.deepEqual(timeline().events.slice(2,6).map(e=>e.start),[2,2.5,3,3.5])

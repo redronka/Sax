@@ -2,7 +2,7 @@
 
 **Zatwierdzony wyjątek w części 2.** [Program nauki](PROGRAM_NAUKI.md) zachowuje numerację książki. [Spis treści wydania PWM](https://hatteria.pl/foto/spis_tresci/pwm/hejda_szkola_na_saksofon_spis.pdf#page=3) potwierdza zakres rozdziałów i tytuły. Nie udało się potwierdzić zapisu brakujących stron. Numery poniżej wskazują miejsca w programie. Wszystkie podane długości, tempa i aranżacje są propozycjami dla altu Es.
 
-W części 2 pokazujemy oddzielnie „Z podręcznika” i „Ćwiczenie autorskie”. Na poziomach 90 i 129 zachowujemy dostępną część książki. Na pozostałych sześciu zastępujemy brakujący materiał w całości. Wyjątek dotyczy tylko tych ośmiu poziomów. Poza nimi obowiązuje zasada wyłączności podręcznika. Każda lekcja nadal wymaga osobnego projektu i akceptacji.
+W części 2 pokazujemy oddzielnie „Z podręcznika” i „Ćwiczenie autorskie”. Na poziomach 90 i 129 zachowujemy dostępną część książki. Na pozostałych sześciu zastępujemy brakujący materiał w całości. Wyjątek dotyczy tylko tych ośmiu poziomów. Poza nimi obowiązuje zasada wyłączności podręcznika.
 
 ## Rozdział 9 · Ozdobniki i tryle
 

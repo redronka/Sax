@@ -18,16 +18,17 @@
 | 12 | [Muzyka taneczna i pierwsze samodzielne sola](#rozdzial-12) | 116–128 | 239–255 |
 | 13 | [Gra w sekcji i style jazzowe](#rozdzial-13) | 129–133 | 256–264 |
 
-## Co obejmuje akceptacja
+## Stan programu i przygotowanie lekcji
 
 - **Poziomy 1–3** są zatwierdzone i działają. Zachowujemy [projekt poziomu 1](poziom-1.md) i uzgodniony wariant A. Pierwsze fragmenty ćwiczeń 1 i 7 wracają w całości na poziomie 2.
 - **Poziomy 4–14** domykają pierwsze dwa rozdziały. Szczegóły sesji zawierają [poziomy 4–6](poziomy-4-6.md) i [poziomy 7–14](poziomy-7-14.md).
-- **Poziomy 15–133** to plan ramowy. Akceptacja programu zatwierdza kierunek i podział. Przed wdrożeniem każdej nowej lekcji nadal przedstawiamy osobno takty, tempo, czas, powtórki, melodię i aranżację do akceptacji.
+- **Poziomy 15–53** działają w aplikacji. W części 2 zakres pętli na ekranie jest podany przy numerze ćwiczenia. Do pełnych przebiegów, powtórek i wariantów artykulacji użyj wskazanej strony podręcznika. Czas na pracę z książką wlicza się do lekcji.
+- **Poziomy 54–133** to plan ramowy. Na prośbę użytkownika od razu przygotowujemy i wdrażamy wskazane lekcje bez osobnej akceptacji projektu. Dobieramy takty, tempo, czas, powtórki, melodię i aranżację zgodnie z zasadami projektu.
 - Wszystkie opracowane poziomy są dostępne od początku. Każdy ma stałą kolejność, bez losowania. Własną ocenę 0–100% ustawiasz ręcznie. Do tej samej sesji możesz wracać przez wiele dni. Liczba poziomów nie wyznacza liczby dni nauki.
 
 ## Jak czytać plan
 
-**Sesja docelowa trwa 30 minut.** Podział od poziomu 7 to 6 minut rozgrzewki, 13 minut z książką, 5 minut melodii i 6 minut improwizacji. Przy dłuższej etiudzie można przesunąć czas między częściami. Poziomy 1–3 zachowują 15, 30 i 25 minut, a poziomy 4–6 mają po 30 minut.
+**30 minut to czas orientacyjny.** Na poziomach 15–53 sesje trwają od 30 do 40 minut, zależnie od materiału w PDF. Punktem wyjścia od poziomu 7 jest 6 minut rozgrzewki, 13 minut z książką, 5 minut melodii i 6 minut improwizacji. Przy dłuższej etiudzie można przesunąć czas między częściami. Poziomy 1–3 zachowują 15, 30 i 25 minut, a poziomy 4–6 mają po 30 minut.
 
 1. **Oddech i brzmienie.** Powracają długie dźwięki, kontrola głośności, miękkie wejścia i przerwy. Wskazówki nad tabelami opisują kierunek rozgrzewki na danym etapie. Nową technikę poznajemy najpierw w jej miejscu w książce.
 2. **Praktyka z podręcznika.** Każdy zakres obejmuje oba końce. Domyślnie gramy wszystkie takty wskazanych numerów w kolejności druku. Przy podziale jednego numeru między poziomy granice wskazuje strona, wiersz lub nazwa wariacji. Wzory, gamy i chwyty przy ćwiczeniach pozostają w tej samej kolejności. Zachowujemy oryginalny rytm, oznaczenia i formę. Nuty składamy od nowa. Pomijamy wykład teoretyczny.
@@ -38,9 +39,11 @@
 
 ## Ulubione piosenki
 
-Po otrzymaniu listy utworów przypiszemy krótkie fragmenty do najwcześniejszych poziomów, na których znamy już potrzebne chwyty i rytmy. Do wyboru wystarczy tytuł i wykonawca. Przy konkretnej wersji pomocny będzie link i czas początku ulubionej frazy.
+[Zatwierdzony plan repertuaru i paneli](REPERTUAR.md) obejmuje po rozszerzeniu 24 utwory. Pierwszeństwo mają „Kolęda Maryi”, „Right Here Waiting” i „Chciałbym panią na święta” na poziomach 3, 4 i 6. Po rozdziałach dostępny jest dobrowolny panel „Zagraj coś dla siebie”. W planie dla filmu „Droga do El Dorado” przewidziano wstęp „El Dorado” na poziomie 10, „Bo kocham” na 15 i „Someday Out of the Blue” na 16. Dwa ostatnie utwory czekają na nagrania. Aktualne warianty paneli zawiera REPERTUAR.md.
 
 W projekcie lekcji wskażemy utwór, fragment i jeden cel, np. wejście po pauzie albo połączenie dwóch nut refrenu. W części 3 zagramy krótki motyw w stroju altu Es, najpierw wolno, potem z podkładem. W części 4 można zmienić jego rytm lub zakończenie. Wliczamy ten materiał w czas sesji. Część 2 i kolejność podręcznika pozostają bez zmian.
+
+Po ostatnim poziomie znajduje się **Finał kursu**. Jest dostępny od początku i pokazuje wszystkie utwory. Docelowo każdy będzie zawierał pełne opracowanie na alt Es. Repertuar może się zmieniać bez zmiany numeracji i ocen lekcji.
 
 ## Kompletność źródła
 
@@ -318,4 +321,4 @@ W dostępnym przykładzie graj partię altu Es. Pozostałe głosy stanowią odni
 | 95–115 | Symbole akordów dopasowane do stroju altu, wariacje, glissando i zsynchronizowane partie w różnych strojach. |
 | 116–133 | Pulsacje charakterystyczne dla stylów, przejścia solo i tutti, wyciszanie głosu altu w aranżacji wielogłosowej. |
 
-**Zatwierdzono** podział na rozdziały, menu boczne, kierunek rozwoju podkładów i wyjątek opisany w [uzupełnieniach](UZUPELNIENIA.md). Kolejna lekcja do zaprojektowania i akceptacji to poziom 15.
+**Zatwierdzono** podział na rozdziały, menu boczne, kierunek rozwoju podkładów i wyjątek opisany w [uzupełnieniach](UZUPELNIENIA.md). Kolejny poziom do opracowania to 15.

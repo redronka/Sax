@@ -1,0 +1,110 @@
+# Zagraj coś dla siebie
+
+## Na następną sesję pracy
+
+Henry Mancini – [Różowa Pantera (The Pink Panther Theme)](https://www.youtube.com/watch?v=VyZiIuMufTA). Motyw instrumentalny jest już w katalogu. W następnej sesji opracuj go na alt Es, przygotuj podkład i dobierz miejsce w kursie.
+
+## Dostępne panele 03–06
+
+W każdej sekcji są trzy pętle bez oceny i limitu czasu. Utwory wymagające nowych nagrań zostają w planie do późniejszego opracowania. Liczby w nawiasach wskazują poziom, na którym można również wybrać ten fragment zamiast melodii lekcji.
+
+| Po poziomie | Wokal TGD „Kolęda Maryi” | Pozostałe propozycje |
+|---|---|---|
+| 22 | t. 1–12, C-dur (17) | Star Wars w G-dur (20), Right Here Waiting (16) |
+| 31 | t. 1–16, A-dur (26) | El Dorado w D-dur (23), Star Trek w A-dur (31) |
+| 46 | t. 1–25, A-dur (36) | Star Wars w B-dur (40), El Dorado w As-dur (45) |
+| 53 | t. 1–39, A-dur (53) | El Dorado ze staccato (47), Star Wars z akcentami (49) |
+
+## Melodia wokalu na alcie Es
+
+W panelach gramy fragmenty śpiewanej melodii. W pierwszej kolejności korzystamy z dostępnych nagrań wokalu. Weryfikujemy wysokości, rytm i oddechy, a uproszczenia opisujemy na karcie lub we wskazówkach. Ćwiczenia autorskie zostają w lekcjach.
+
+Głównym celem w „Kolędzie Maryi” jest zagranie partii solistki od pierwszego wejścia po ostatnią zwrotkę. Najpierw słuchamy zdania, zaznaczamy oddech i powtarzamy je na saksofonie. Następnie łączymy zdania i wyłączamy linię prowadzącą w podkładzie. Głosy chóru mogą pozostać. [Podkład iSing](https://ising.pl/sklep/podklady/tgd-koleda-maryi) oferuje niezależny wybór melodii i chórków.
+
+W piosenkach przygotowujemy osobno zapis wokalu dla altu i partię instrumentalną. Zachowujemy długości sylab, przedtakty, pauzy i charakterystyczne ozdobniki. Do gry z oryginalnym nagraniem przenosimy dźwięki koncertowe o sekstę wielką w górę i w razie potrzeby korygujemy oktawę całej frazy. Przy zmianie tonacji podkładu dostosowujemy też partię altu. W duetach wskazujemy głos ucznia. W „El Dorado” wstęp trąbki zostaje osobnym zadaniem.
+
+Zatwierdzony plan · 24 utwory · saksofon altowy Es · [program nauki](PROGRAM_NAUKI.md)
+
+Po ostatnim poziomie każdego rozdziału w menu pojawia się przycisk **Zagraj coś dla siebie**. Po zakończeniu sesji można też od razu wybrać utwór lub przejść do następnego rozdziału. Panel jest dostępny od początku, bez progu procentowego. Nie ma numeru poziomu, oceny ani obowiązkowego czasu.
+
+Na każdej karcie widać tytuł, wykonawcę, nazwę fragmentu, liczbę taktów i jedną umiejętność. Kliknięcie otwiera nuty z palcowaniem, możliwością odsłuchu, pętlą fragmentu, zmianą tempa, metronomem i własnym podkładem. Wersja z wcześniejszego rozdziału zostaje dostępna. Można wrócić i porównać obie.
+
+## Pierwsze trzy utwory
+
+To kolejność wprowadzania do części 3. W części 4 możemy odpowiedzieć na poznany motyw. W rozdziale 1 proponuję opcję zamiany autorskiej melodii na fragment piosenki w tym samym czasie. Punkt 2 pozostaje zgodny z podręcznikiem. Panel można też wybrać niezależnie od lekcji.
+
+| Priorytet | Pierwsza próba | Po poziomie 7 | Po poziomie 14 |
+|---|---|---|---|
+| 1. [TGD – Kolęda Maryi](https://www.youtube.com/watch?v=2DrV-PYilXU) | 3 · pierwsze wejście wokalu | Takty 1–3, 56 BPM, C-dur na alcie, 6/8 | Takty 1–6, 60 BPM, kontynuacja frazy z basem i perkusją |
+| 2. [Richard Marx – Right Here Waiting](https://www.pianokeyboardnotes.com/right-here-waiting-for-you-piano.html) | 4 · początek refrenu, powtórzenie nuty i zejście po stopniach, w 4/4 | 2 takty, 60 BPM, prawa ręka dołącza do lewej, pianino gra odpowiedź | 4 takty, połącz oba zdania, dodaj bas i odtwórz rytm ósemkowy |
+| 3. [Plamiasty – Chciałbym panią na święta](https://music.amazon.com/tracks/B0HTGMBRZ2) | 6 · autorskie ćwiczenie rytmu. Wokal czeka na weryfikację z nagraniem | 2 takty, 64 BPM, skrócony motyw z wyraźną pauzą, bas i lekka perkusja | 4 takty, krótsze wartości i odpowiedź gitary, zachowaj puls w pauzach |
+
+Tempa dotyczą ćwiczeń. W refrenie Marxa upraszczamy rytm. Przyjmujemy wygodną transpozycję dla altu i dopasowujemy do niej podkład. [Opracowanie TGD](https://www.strefamuzyka.pl/produkt/koleda-maryi-tgd/) pokazuje, dlaczego warto rozdzielić tonację nagrania od wersji do nauki. W utworze Marxa początek refrenu można zapisać dla altu w zakresie D¹–G¹. Na poziomie 4 zachowujemy cztery uderzenia w takcie piosenki, choć ćwiczenia 16–17 są na trzy.
+
+## Droga do El Dorado
+
+Zachowujemy trzy osobne utwory. „Bo kocham” pozostaje na poziomie 15.
+
+- **El Dorado** · [nagranie od początku](https://www.youtube.com/watch?v=shYBwCZVAuE). Interesuje nas przede wszystkim wejście trąbki przed wokalem. Na poziomie 10 gramy kwartę G¹–C² w pierwszym takcie i robimy takt przerwy. Po 14 łączymy wstęp w cztery takty przy 60 BPM, sięgając do G². W [opracowaniu partii trąbki](https://www.eltonchords.com/chords/el-dorado/el-dorado) zapis dla trąbki i wersja koncertowa różnią się w jednym stopniu po transpozycji. W ćwiczeniu przyjęto linię koncertową jako wzór interwałów, uproszczony rytm i własny podkład. Przed grą z oryginałem sprawdzimy rozbieżność ze słuchu.
+- **Someday Out of the Blue** · [nagranie](https://www.youtube.com/watch?v=93TS94f9NP4). Na poziomie 16 proponujemy dwa takty pierwszej frazy refrenu przy 60 BPM. Pianino podaje puls, alt łączy ósemki, potem zostawia pauzę na oddech. Na 20 rozbudujemy fragment do czterech taktów przy 68 BPM z basem i gitarą. [Opracowanie akordów](https://www.eltonchords.com/chords/el-dorado/someday-out-of-the-blue) zaczyna się w koncertowym B-dur, co dla altu Es daje zapis G-dur. Pierwszy wybór w panelu po 22.
+
+## Pozostałe utwory według trudności pierwszej próby
+
+„Od” oznacza proponowany poziom krótkiego wycinka po uproszczeniu rytmu i transpozycji. „Powrót” wskazuje moment na trudniejszy wariant. To szacunki dydaktyczne. Konkretne takty, chwyty i rytm sprawdzimy przy projekcie danej aranżacji. Jeśli po uproszczeniu trudno poznać melodię, pełny motyw zagra podkład, a uczeń tylko jego zakończenie.
+
+| Od | Utwór | Pierwsze zadanie | Powrót |
+|---:|---|---|---|
+| 7 | Ralph McTell – [Streets of London](https://www.fabermusic.com/shop/streets-of-london-d48717) | Zagraj zakończenie zdania zwrotki na jednym wydechu nad gitarą. | 16 · dodaj krótsze nuty i pauzy. |
+| 8 | Cat Stevens – Father and Son | Wybierz dolny głos ojca. Powtórz krótkie zdanie i zmień tylko końcową nutę. | 14 · odpowiedz w drugim rejestrze. |
+| 9 | Gordon Lightfoot – Song for a Winter’s Night | Zagraj fragment pierwszego zdania, utrzymując końcową nutę nad ruchem gitary. | 18 · dodaj wejście przed pierwszą miarą. |
+| 10 | Star Trek – serial oryginalny | Zagraj pierwsze dwie nuty [fanfary opartej na kwartach](https://www.johndcook.com/blog/2022/05/03/quartal-melody-star-trek-fanfare/). | 14 · połącz kolejne skoki i wyrównaj barwę. |
+| 10 | Elton John – El Dorado | Początek wstępu trąbki, kwarta i powrót. | 14 · cały motyw w uproszczonym rytmie. |
+| 11 | John Williams – Star Wars, Main Title | Zacznij od kwinty głównego tematu. Podkład gra przedtakt. | 24 · przejmij [triolowy przedtakt](https://www.aaronkrerowicz.com/star-wars-blog/heroic-qualities-in-the-star-wars-main-theme). |
+| 12 | Elton John – Candle in the Wind (1973) | Wejdź w miejsce wokalu na końcu pierwszego zdania i wycisz długą nutę. | 18 · połącz wejście i zakończenie frazy. |
+| 13 | [Nil Moliner – Vuela Alto](https://www.youtube.com/watch?v=IMjZ9ZyM7cc) | Odpowiedz na początek refrenu krótkim echem, początkowo w równych wartościach. | 27 · przywróć drobniejsze wartości wokalu. |
+| 14 | Herkules – [Go the Distance](https://www.youtube.com/watch?v=JDjoWJLzNgU) | Zagraj dojście do dłuższej nuty refrenu bez zmiany barwy przy przejściu między rejestrami. | 23 · rozwiń do czterech taktów. |
+| 15 | Droga do El Dorado – [Bo kocham](https://www.tekstowo.pl/droga-do-el-dorado/bo-kocham) / [Without Question](https://www.eltonography.com/songs/without_question.html) | Zagraj krótkie powtórzenia z refrenu. Zostaw miejsce na odpowiedź pianina. | 23 · połącz dwie frazy ballady. |
+| 16 | Madness – [Our House](https://www.officialcharts.com/songs/madness-our-house/) | Zagraj tytułowe zawołanie w refrenie. Odlicz pauzę, gdy odpowiada sekcja. | 47 · skróć atak i dodaj odpowiedzi sekcji dętej. |
+| 16 | Elton John – Someday Out of the Blue | Połącz ósemki w pierwszej frazie refrenu. | 20 · cztery takty w G-dur dla altu Es. |
+| 17 | Pocahontas – Colors of the Wind | Zagraj zakończenie refrenu z łagodnym wyciszeniem i oddechem po frazie. | 29 · rozwiń łuk dynamiczny w dłuższym zdaniu. |
+| 18 | Aladyn – A Whole New World | Zacznij od jednej partii duetu. Wejdź po pytaniu pianina. | 28 · zamień się z podkładem rolami. |
+| 19 | Vaiana – How Far I’ll Go | Zagraj końcowy odcinek refrenu z długą nutą docelową. | 27 · dołącz gęstszy rytm poprzedzający wejście. |
+| 20 | [Nil Moliner – Libertad](https://nilmoliner.com/musica/) | Zagraj krótki fragment refrenu w wygodnej tonacji G-dur, wolno nad stałym basem. | 49 · odtwórz przesunięte akcenty. |
+| 21 | Ed Sheeran – [Perfect](https://www.fender.com/articles/songs/learn-perfect-ed-sheeran-guitar) | Zagraj długie nuty refrenu. Gitara dzieli puls na trzy. | 24 · przejmij podział trójkowy. Oryginalny puls 12/8 ćwiczymy osobno. |
+| 22 | Merida Waleczna – [Touch the Sky](https://www.tekstowo.pl/merida-waleczna/chwytam-wiatr) | Zagraj samo wzniesienie melodii refrenu. Gitara przejmuje szybsze nuty. | 27 · dodaj krótsze grupy w wolnym tempie. |
+| 24 | Coco – Proud Corazón | Zagraj krótką odpowiedź na finałową frazę, licząc puls z gitarą. | 36 · dołącz szybsze przejścia i akcenty. |
+| 27 | Encanto – [Waiting on a Miracle](https://www.halleonard.com/product/4007599/waiting-on-a-miracle) | Zacznij od dwóch taktów w uproszczonym opracowaniu na trzy. | 51 · porównaj grupowanie sześciu ósemek po dwie i po trzy z [rytmem bambuco](https://scholars.lynn.edu/files/41296927/Wanumen_Manuela_Encanto_Paper_MUH_530.pdf#page=8). |
+
+## Przerywniki po rozdziałach
+
+Docelowo w każdym panelu od trzech do sześciu propozycji. W dalszych rozdziałach wracają te same melodie w nowych aranżacjach. Poniżej podano numery ostatnich poziomów rozdziałów.
+
+| Po poziomie | Co wybrać | Cel |
+|---:|---|---|
+| 7 | Kolęda Maryi · Right Here Waiting · Chciałbym panią na święta | Początek zwrotki TGD i refrenu Marxa. Plamiasty w planie. |
+| 14 | Trzy priorytety w dłuższych wersjach · Star Trek · Star Wars · El Dorado | Zagraj cztery takty lub wybierz krótki skok filmowy. |
+| 22 | Someday Out of the Blue · Streets of London · Father and Son · Song for a Winter’s Night · Candle in the Wind · Perfect | Prowadź frazę nad gitarą lub pianinem. |
+| 31 | Go the Distance · Bo kocham · Colors of the Wind · A Whole New World · How Far I’ll Go | Krótkie sceny muzyczne i duety z podkładem. |
+| 46 | Vuela Alto · Libertad · Touch the Sky · Proud Corazón | Zagraj szybsze przejścia w wygodnych tonacjach. |
+| 53 | Our House · Chciałbym panią na święta · Waiting on a Miracle | Oddechy, akcenty i różne podziały pulsu. |
+| 66 | Right Here Waiting · Kolęda Maryi · Perfect | Porównaj ten sam odcinek w dwóch tonacjach. |
+| 83 | Song for a Winter’s Night · Bo kocham · Father and Son | Odpowiedz na znany temat autorską frazą w moll. |
+| 94 | Kolęda Maryi · Colors of the Wind · Touch the Sky | Ozdób ostatnią nutę jednej frazy. |
+| 104 | Perfect · Candle in the Wind · Right Here Waiting | Dopasuj zakończenie do akordu basu. |
+| 115 | Star Trek · Star Wars · Go the Distance | Połącz szerokie skoki w dłuższy temat. |
+| 128 | Libertad · Our House · Proud Corazón · Vuela Alto | Zagraj temat i krótkie solo w wybranym stylu. |
+| 133 | Cały repertuar z aktualnej listy | Wybierz utwór, posłuchaj wykonania i porównaj je z ćwiczeniami kursu. Docelowo zagraj pełną partię altu. |
+
+## Finał kursu
+
+Finał jest dostępny od początku pod listą rozdziałów. Każdy utwór ma cel wykonawczy, odnośnik do nagrania i opis dostępnego materiału. Wydania zewnętrzne obejmują różne stopnie trudności i obsady. Własne pliki PDF można podpiąć lokalnie.
+
+Pierwsze pełne opracowanie to „Kolęda Maryi”. Źródłem są przekazane pliki MuseScore i PDF. Pierwszą linię transponowano o dziewięć półtonów dla altu Es. Druga, ukryta pięciolinia zawiera akordy w stroju koncertowym. W 224 taktach znajdują się 625 główek nut głosu prowadzącego, 214 łuków przedłużających oraz 4 pauzy. Dane zapisano w `maryi.js`. Bas i perkusja są opcjonalnym dodatkiem autorskim.
+
+„Kolęda Maryi” to [wersja TGD zaczynająca się od słów „Ciemna nocy, niepojęta”](https://www.tekstowo.pl/tgd-trzecia-godzina-dnia/koleda-maryi), do muzyki Wojciecha Trzcińskiego i słów Ernesta Brylla. Wszystkie fragmenty w panelach pobieramy z tego samego zapisu MuseScore co wersję finałową.
+
+## Ustalenia przed przygotowaniem nut
+
+- Wybór Plamiastego jest wstępny. Dla Star Trek przyjęto serial z 1966 r., dla Vuela Alto solową wersję Nila Molinera. Przy El Dorado pierwszeństwo ma wskazany polski wers, który prowadzi do „Bo kocham”.
+- Linki z listy prowadziły do wyników wyszukiwania. Przed rozpisaniem wybieramy wykonanie i fragment. Każdy projekt zawiera zakres nut dla altu, rytm, tempo, długość, plan podkładu oraz wskazanie uproszczeń.
+- Przed publicznym udostępnieniem zapisu i aranżacji sprawdzimy możliwość wykorzystania materiału. Ten dokument zawiera propozycje ćwiczeń bez nut i nagrań.

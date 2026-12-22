@@ -29,7 +29,7 @@ const graph=$("trace")
 let stream,analyzer,samples,historyPoints=[],timer,request=0
 const target=$("target")
 target.innerHTML='<option value="">Z nut</option>'+names.map((n,i)=>'<option value="'+notes[i]+'">'+n+'</option>').join("")
-let lastTarget
+let lastLabel,lastTarget
 function paint(){
  const now=performance.now()
  historyPoints=historyPoints.filter(p=>now-p.t<=8000)
@@ -62,15 +62,16 @@ function measure(){
  const e=atBeat(Math.max(0,beatIndex)%track.length)
  const note=target.value||(e.n==="z"?lastTarget:e.n)||"G"
  if(note!==lastTarget)historyPoints=[]
+ lastLabel=target.value?noteLabel(note):e.n==="z"?lastLabel||"G¹":e.grip?.[1]||noteLabel(note)
  lastTarget=note
  const goal=pitchOf(note), cents=f?1200*Math.log2(f/goal):null
  historyPoints.push({t:performance.now(),cents})
  paint()
  const recent=historyPoints.slice(-25).map(p=>p.cents).filter(v=>v!==null)
  const span=Math.round(Math.max(...recent)-Math.min(...recent))
- const label=names[notes.indexOf(note)]+" · "+goal.toFixed(1)+" Hz"
+ const label=lastLabel+" · "+goal.toFixed(1)+" Hz"
  const value=f?(Math.round(cents)>0?"+":"")+Math.round(cents)+" ct":"…"
- $("miniText").textContent=names[notes.indexOf(note)]+"  "+value
+ $("miniText").textContent=lastLabel+"  "+value
  $("miniText").style.color=$("miniDial").style.getPropertyValue("--needle")
  $("reading").textContent=label+"  /  "+(f?
  value+" · "+(Math.abs(cents)<=10?"w stroju":cents<0?"za nisko":"za wysoko")+

@@ -10,7 +10,9 @@ Codzienna praktyka na saksofonie altowym Es. Otwórz `index.html` w przeglądarc
 - [Poziomy 4–6](poziomy-4-6.md) · po 30 minut · ćwiczenia 16–23.
 - [Poziom 7 i rozdział 2](poziomy-7-14.md) · po 30 minut · ćwiczenia 24–32.
 
-Menu obejmuje [13 rozdziałów i 133 poziomy](PROGRAM_NAUKI.md). Dostępne są poziomy 1–14. Ocena całego programu uwzględnia wszystkie 133 poziomy. Rozdziały 9 i 13 mają [zatwierdzone uzupełnienia](UZUPELNIENIA.md).
+Menu obejmuje [13 rozdziałów i 133 poziomy](PROGRAM_NAUKI.md). Dostępne są poziomy 1–53. Ocena całego programu uwzględnia wszystkie 133 poziomy. Rozdziały 9 i 13 mają [zatwierdzone uzupełnienia](UZUPELNIENIA.md).
+
+**Rozdziały 03–06** obejmują ćwiczenia 33–136 i zajmują 30–40 minut na poziom. Na ekranie znajdziesz pętle z podanym zakresem taktów. Część dłuższych ćwiczeń ma przepisany tylko początek. Pełny przebieg zagraj z podręcznika. Przy otwieraniu aplikacji z dysku odnośnik przy zadaniu prowadzi do odpowiedniej strony pliku `../../szkoa-na-saksofon.pdf`. Na stronie internetowej użyj przycisku **Wybierz PDF**. Plik zostaje w przeglądarce do zamknięcia lub odświeżenia karty.
 
 Wybierz poziom i naciśnij **Start**. Timer obejmuje odliczenie. Nuty danego ćwiczenia powtarzają się do końca czasu. Przy bardzo wolnym tempie czas wydłuża się, aby zmieścić co najmniej jeden przebieg. **Dalej** przechodzi do następnego ćwiczenia. Automatyczne przejścia można włączyć pod odtwarzaczem. Pozostaw kartę aktywną podczas sesji.
 
@@ -22,7 +24,21 @@ Przełącznik **Metronom** pod odtwarzaczem działa w każdym trybie, również 
 
 ## Widok nut
 
+Po każdym z rozdziałów 1–6 w menu znajdziesz **Zagraj coś dla siebie**. Wybierz kartę i wciśnij Start. Fragment gra w pętli do zatrzymania, bez limitu czasu i oceny. Na poziomach 3, 4, 6, 10, 16, 17, 20, 23, 26, 31, 36, 40, 45, 47, 49 i 53 w części Melodia można też wybrać wariant w ramach czasu lekcji. „Wokal” oznacza fragment śpiewanej melodii, a „Instrument” osobny motyw instrumentalny. Na poziomie 6 pozostało autorskie ćwiczenie rytmiczne. [Plan repertuaru](REPERTUAR.md) opisuje 24 utwory.
+
 W zwykłym widoku widzisz jedną pięciolinię. Kliknij **Pełny ekran**, aby zobaczyć także kolejne wiersze z palcowaniem. Wróć przyciskiem **Zwiń ekran** lub klawiszem Esc. Aktywny takt ma zielone tło, a strzałki obok numerów taktów przenoszą odtwarzanie na początek sąsiedniego wiersza. Płynne przewijanie respektuje systemowe ustawienie ograniczenia ruchu.
+
+## Finał kursu
+
+**Kolęda Maryi** jest dostępna w „Melodii wokalu” i bezpośrednio przez `index.html#maryi`. Przycisk „Otwórz pełne nuty” wczytuje 224 takty. „Ćwicz takty 1–8” otwiera krótką pętlę. Dowolny zakres ustawisz nad pięciolinią. Tempo wyrażamy w ćwierćnutach na minutę, metronom w 6/8 wybija dwie ćwierćnuty z kropką na takt. Domyślne 76 pochodzi z oznaczenia na końcu pliku. Zapis dotyczy dostarczonego opracowania, więc tonacja i tempo mogą się różnić od nagrania TGD.
+
+Wersja początkująca w C-dur na alcie obejmuje E¹–F² i brzmi w Es-dur. Wersja zaawansowana w A-dur obejmuje Cis²–D³ i brzmi w koncertowym C-dur. Obie zachowują 224 takty oraz rytm melodii. Domyślne „Zagraj sam” zostawia miejsce na solówkę nad basem i perkusją. Możesz też wybrać samą perkusję lub grę bez podkładu. „Posłuchaj” włącza melodię. Metronom działa niezależnie. [Narzędzia do podkładów](PODKLADY.md) opisują możliwości dalszej pracy.
+
+W piosenkach przełączaj widok między **Melodią wokalu** i **Partią instrumentalną**. Każda ma osobny PDF. Dotychczasowe pliki pozostają w widoku instrumentalnym. Pole `vocalScore` przechowuje ścieżkę do opracowania wokalu dla altu Es, a `vocalRecordings` wskazuje śpiewane nagrania tam, gdzie podstawowy link prowadzi do innego wykonania. Przeglądarka wyświetla dostarczone nuty bez automatycznej transpozycji.
+
+Przycisk pod menu lub adres `index.html#final` otwiera bibliotekę. Własne utwory i PDF-y są zapisane lokalnie w IndexedDB pod kluczem utworu. Zachowaj oryginalne pliki. Wyczyszczenie danych strony usuwa lokalne kopie.
+
+Wspólną listę edytuj w `catalog.js`. Każdy utwór ma stałe, unikalne `id`. Nie zmieniaj go przy poprawkach nazwy i nie używaj ponownie dla innego utworu. Opcjonalne pole `score` to ścieżka do gotowej partii altu w PDF. Własny PDF użytkownika ma pierwszeństwo. Pola `source` i `format` opisują wydanie zewnętrzne.
 
 ## Tuner i dane
 
