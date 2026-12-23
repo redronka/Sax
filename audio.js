@@ -71,6 +71,7 @@ function brush(t,d,v,high=false){
  src.start(t);src.stop(t+d)
 }
 function questionAt(bar){
+ if(item.soloEnd!==undefined&&bar>=item.soloEnd)return false
  const size=item.phraseBars||2
  return item.section===3 && (item.voice||level===1) && bar%(size*2)<size
 }
@@ -89,10 +90,65 @@ function pantherBacking(t,d,bar,beat,root,chord){
  }
  if(step===5&&beat===3)brush(t+d/3,.22,.07)
 }
+function pulseStyle(bar){
+ return item.alternate&&bar>=4?item.alternate:item.style
+}
+function swingPulse(bar){
+ return item.danceBand&&["swing","bop","boogie"].includes(pulseStyle(bar))
+}
+function horn(t,n,d,gain,brass=false){
+ tone(t,hz(n),d,gain,"triangle")
+ tone(t,hz(n+12),d,gain*(brass?.45:.17),"sine")
+ if(brass)tone(t,hz(n+19),d,gain*.16,"sine")
+}
+function danceBacking(t,d,bar,beat,root,chord){
+ const style=pulseStyle(bar),band=item.band
+ const off=swingPulse(bar)?2/3:.5
+ const boogie=style==="boogie",rock=style==="rock",latin=style==="latin",cool=style==="cool"
+ const bass=boogie?[0,chord[0]-root,7,9]:rock?[0,0,7,7]:[0,chord[0]-root,7,chord[2]-root]
+ if(!cool&&!latin||beat%2===0)tone(t,hz(root-12+bass[beat]),d*(cool?1.8:.94),.17,"triangle",true)
+ if(boogie||rock)tone(t+off*d,hz(root-12+bass[beat]+(rock?12:7)),d*.32,.09,"triangle",true)
+ if(latin&&beat%2)tone(t+d*.5,hz(root-12),d*.48,.12,"triangle",true)
+ if(!beat||beat===2&&!cool){
+  const at=t+(beat===2&&!rock?off*d:0)
+  chord.forEach((n,j)=>piano(at+.006*j,n,d*(cool?2.6:.8),.05))
+ }
+ if(rock||latin||boogie||item.rhythmGuitar){
+  if(rock||beat%2)chord.forEach(n=>guitar(t+off*d,n,d*.32,.036))
+ }
+ if(beat%2)brush(t,cool?.32:.12,rock?.115:.065)
+ else if(!cool)tone(t,68,.22,.11,"sine",true)
+ if(!cool){
+  brush(t,style==="bop"?.21:.07,.036,true)
+  if(beat%2||rock||latin)brush(t+d*off,.08,.04,true)
+ }
+ if(item.finalForm&&bar===31&&beat===3)
+  for(let i=0;i<4;i++)brush(t+i*d/4,.09,.05+i*.02)
+ if(!band||item.breaks&&!questionAt(bar))return
+ if(band==="brass"){
+  const call=bar>=4&&bar<8
+  if(call&&beat%2===0)horn(t,chord[0]-12,d*.84,.08)
+  if(!call&&beat!==3){
+   horn(t,chord[1]+12,d*.62,.038,true)
+   horn(t,chord[0]-12,d*.62,.058)
+  }
+ }else if(band==="saxes"){
+  const tenorLeads=bar>=8||item.section===2
+  if(!beat||beat===2){
+   // Drugi alt, drugi tenor i baryton. Pierwszy tenor przejmuje melodię.
+   horn(t,chord[1],1.6*d,.036)
+   horn(t,chord[0]-12,1.6*d,.042)
+   horn(t,root-24,1.7*d,.055)
+  }
+  if(!item.voice&&(tenorLeads||!beat))
+   horn(t,chord[(bar+beat)%chord.length]+(tenorLeads?0:-12),d*(tenorLeads?.88:2.4),tenorLeads?.088:.04)
+ }
+}
 function arrangement(t,d,bar,beat){
- const {style,voice,harmony,meter}=item
+ const {voice,harmony,meter}=item,style=pulseStyle(bar)
  const symbol=harmony[bar],root=midi[notes.indexOf(symbol[0])]-(symbol[1]==="b"?1:0)
  const chord=voicings[symbol.replace(/^[A-G]b?/,"")].map(i=>root+i)
+ if(item.danceBand&&style!=="samba")return danceBacking(t,d,bar,beat,root,chord)
  if(style==="study"){
   if(beat)return
   tone(t,hz(root-12),d*meter*.92,.14,"triangle",true)
@@ -143,7 +199,8 @@ function arrangement(t,d,bar,beat){
    tone(t+j*.012,hz(n),meter*d,.041*gain)
    piano(t+j*.012,n,2*d,.045*gain)
   })
-  if(!voice && (style==="guitar"||style==="rise"&&bar<4||bar===3&&last))
+  if(item.author&&style==="smooth"&&beat%2)guitar(t+d*.5,chord[beat%chord.length],d*.65,.06)
+ if(!voice && (style==="guitar"||style==="rise"&&bar<4||bar===3&&last))
    guitar(t+d*.5,chord[beat%chord.length],d,.085*gain)
  }
  if(beat%2)brush(t,.23,.09*gain)
@@ -216,11 +273,11 @@ function timeline(){
    beat+=4
   }
  })
- for(let j=0;j<events.length;j++){
+ for(let j=events.length-1;j>=0;j--){
   const e=events[j]
   if(e.slide)e.glideTo=events[j+1].n
   e.sound=e.duration
-  if(e.tie){e.sound+=events[j+1].duration;events[j+1].joined=true}
+  if(e.tie){e.sound+=events[j+1].sound;events[j+1].joined=true}
  }
  return {events,length:beat}
 }
@@ -262,10 +319,17 @@ function schedule(k,t){
   if(pos%.5===0)vocalBacking(t,d,e.bar,pos)
  }else if((item.section>=2||item.harmony)&&Number.isInteger(k))backing(t,d,e.bar,pos)
  const question=questionAt(e.bar)
- if(e.start===b && e.n!=="z" && !e.joined && (mode<2||question&&mode===2)){
+ const solo=item.finalForm&&e.bar>=16&&e.bar<32
+ if(e.start===b && e.n!=="z" && !e.joined && (mode===0||mode===1&&!solo||question&&mode===2)){
   const swell=!!e.tie&&item.bars[e.bar].includes("!<(!")
   const gain=(mode===0||question ? .27 : .105)*(e.accent?1.18:swell?1:e.gain)
-  let length=d*e.sound*(e.art==="."?(e.legato?.78:.48):e.art==="M"?.28:e.legato?1.02:e.accent?.81:.96)
+  let beats=e.sound
+  if(swingPulse(e.bar)){
+   const delay=beat=>beat%1===.5?1/6:0
+   t+=d*delay(b)
+   beats+=delay(b+beats)-delay(b)
+  }
+  let length=d*beats*(e.art==="."?(e.legato?.78:.48):e.art==="M"?.28:e.legato?1.02:e.accent?.81:.96)
   if(e.graces){
    const step=Math.min(.075,length/(2*e.graces.length))
    for(const [pitch] of e.graces){
@@ -276,7 +340,8 @@ function schedule(k,t){
   }
   if(question&&item.voice){
    const n=typeof e.n==="number"?e.n:midi[notes.indexOf(e.n)]
-   if(item.voice==="drums")brush(t,length*.55,gain*.55)
+   if(item.voice==="tenor")horn(t,n-12,length,gain*.8)
+   else if(item.voice==="drums")brush(t,length*.55,gain*.55)
    else if(item.voice==="bass")tone(t,hz(n-12),length,gain,"triangle",true)
    else (item.voice==="guitar"?guitar:piano)(t,n,length,gain)
    return

@@ -10,7 +10,13 @@ Codzienna praktyka na saksofonie altowym Es. Otwórz `index.html` w przeglądarc
 - [Poziomy 4–6](poziomy-4-6.md) · po 30 minut · ćwiczenia 16–23.
 - [Poziom 7 i rozdział 2](poziomy-7-14.md) · po 30 minut · ćwiczenia 24–32.
 
-Menu obejmuje [13 rozdziałów i 133 poziomy](PROGRAM_NAUKI.md). Dostępne są poziomy 1–115. Ocena całego programu uwzględnia wszystkie 133 poziomy. Rozdziały 9 i 13 mają [zatwierdzone uzupełnienia](UZUPELNIENIA.md).
+Menu obejmuje [13 rozdziałów i 133 poziomy](PROGRAM_NAUKI.md). Wszystkie poziomy są dostępne od początku. Ocena kursu jest średnią Twoich ocen poziomów. Rozdziały 9 i 13 mają [zatwierdzone uzupełnienia](UZUPELNIENIA.md).
+
+W **Rozgrzewce** wybierz **Na dziś** albo powtórz poznane ćwiczenie. Warianty zaczynają się od najwyższego dostępnego poziomu. W dłuższych listach możesz szukać po numerze poziomu lub nutach. Przycisk **Jak ćwiczyć?** otwiera wskazówki na podstawie przewodnika „Aksamitne brzmienie saksofonu altowego”.
+
+**Rozdział 13** obejmuje poziomy 129–133. W ćwiczeniu 256 graj partię altu z kolejnych wierszy na s. 130–132. Takty liczymy od początku wskazanego fragmentu. Po ostatnim wierszu odtwarzanie automatyczne zatrzyma się przed osobnym, autorskim boogie. Kolejne ćwiczenia sekcyjne są autorskie. Głosy zespołu są syntezowane. W finale zagraj 16 taktów tematu, 16 taktów własnego solo i 16 taktów powrotu. **Posłuchaj** odtwarza przykład w całości, **Zagraj razem** zostawia miejsce na solo, a **Zagraj sam** wycisza alt przez wszystkie 48 taktów.
+
+**Rozdział 12** obejmuje poziomy 116–128. Zacznij od synkop na jednej nucie. Przejdź przez 17 przykładów ćwiczenia 239, potem przez wybrane fragmenty ćwiczeń 240–255. Pętle zawierają odliczenie dopełniające przedtakty. Numery taktów dotyczą wskazanej części. W ćwiczeniu 253 tryle rozpisano w wolnym tempie. Całe 24 takty zapisanej solówki znajdziesz w części **Improwizacja** na poziomie 127. Dłuższe utwory z pełnym przebiegiem powtórek i oznaczeniami wykonawczymi zagraj z podręcznika.
 
 **Rozdział 11** obejmuje poziomy 105–115. Przećwicz kolejno duże skoki, etiudy, temat i cztery wariacje „Karnawału weneckiego”, glissanda i sześć przykładów transpozycji na alt Es. W dłuższych utworach pętle obejmują wybrane takty. Pełny przebieg, oznaczenia tempa i zakończenia znajdziesz na s. 104–114. W trybie **Posłuchaj** syntezator płynnie zmienia wysokość od nuty oznaczonej „gliss.” do następnej.
 
@@ -34,7 +40,7 @@ Przełącznik **Metronom** pod odtwarzaczem działa w każdym trybie, również 
 
 ## Widok nut
 
-Po każdym z rozdziałów 1–11 wybierz **Zagraj coś dla siebie**. Nowe utwory trafiają na początek listy. Każdy poznany utwór zostaje w kolejnych panelach w najnowszym opracowaniu dla danego poziomu. W części **Melodia** możesz też zagrać utwór od razu na poziomie, który go wprowadza. Panele pozwalają grać bez limitu czasu i oceny.
+Po każdym z rozdziałów 1–13 wybierz **Zagraj coś dla siebie**. Nowe utwory trafiają na początek listy. Każdy poznany utwór zostaje w kolejnych panelach w najnowszym opracowaniu dla danego poziomu. W części **Melodia** możesz też zagrać utwór od razu na poziomie, który go wprowadza. Panele pozwalają grać bez limitu czasu i oceny.
 
 W **Finale kursu** oznaczenie **Zagraj** wskazuje 19 pozycji z interaktywnymi nutami i podkładem. Pod najnowszym opracowaniem dostępne są wcześniejsze wersje. Pozostałe 18 pozycji to materiały do odsłuchu lub dalszego opracowania. [Plan repertuaru](REPERTUAR.md) zawiera listę utworów.
 

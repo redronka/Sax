@@ -265,23 +265,25 @@ async function advance(automatic){
  stop()
  if(item.review)return showWarmups()
  if(idx+1<lesson.items.length){
+  const endOfSource=item.exercise===256&&lesson.items[idx+1].author
   loadItem(idx+1)
-  if(automatic)start()
+  if(automatic&&!endOfSource)start()
  }else{
   if(studio.classList.contains("expanded"))await collapse()
   if(panel==="maryi"||panel==="finalSong")return $("finalLink").click()
   if(panel!==null)return loadLevel(chapters[panel][0]-1)
   const c=chapters.findIndex(([end])=>end===level+1)
-  if(level+1===chapters.at(-1)[0]){
-   $("encore").hidden=false
-   $("encore").innerHTML='<button class="on">♫ Repertuar finałowy</button>'
-   $("encore").firstChild.onclick=()=>$("finalLink").click()
-  }
   if(repertoire[c]){
    $("encore").hidden=false
    $("encore").innerHTML='<button class="on">♫ Zagraj coś dla siebie</button>'+(levels[level+1]?'<button>Kolejny rozdział</button>':"")
    $("encore").firstChild.onclick=()=>openPanel(c)
    if(levels[level+1])$("encore").lastChild.onclick=()=>loadLevel(level+1)
+  }
+  if(level+1===chapters.at(-1)[0]){
+   const finale=document.createElement("button")
+   finale.textContent="♫ Repertuar finałowy"
+   finale.onclick=()=>$("finalLink").click()
+   $("encore").append(finale)
   }
   $("cue").textContent="Koniec sesji · oceń poziom poniżej"
   $("slider").focus()
@@ -601,6 +603,8 @@ function display(t=elapsed){
  $("elapsed").value=Math.min(1,t/duration())
  const b=beatIndex%track.length
  $("cue").textContent=!left?"Czas minął":beatIndex<0?(playing?"Przygotuj się · "+Math.ceil(-beatIndex):""):
+ item.finalForm?["Temat","Twoje solo","Powrót"][Math.floor(atBeat(b).bar/16)]+" · takt "+(atBeat(b).bar%16+1)+"/16":
+ item.soloEnd!==undefined&&atBeat(b).bar>=item.soloEnd?"Razem z sekcją":
  item.section===3&&(item.voice||level===1)?(questionAt(atBeat(b).bar)?"Słuchaj":"Twoja odpowiedź"):
  item.section===3?"Improwizuj":atBeat(b).n==="z"?"Odpocznij":"Graj · "+(atBeat(b).grip?.[1]||noteLabel(atBeat(b).n))
 }

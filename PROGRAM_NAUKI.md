@@ -321,4 +321,4 @@ W dostępnym przykładzie graj partię altu Es. Pozostałe głosy stanowią odni
 | 95–115 | Symbole akordów dopasowane do stroju altu, wariacje, glissando i zsynchronizowane partie w różnych strojach. |
 | 116–133 | Pulsacje charakterystyczne dla stylów, przejścia solo i tutti, wyciszanie głosu altu w aranżacji wielogłosowej. |
 
-**Zatwierdzono** podział na rozdziały, menu boczne, kierunek rozwoju podkładów i wyjątek opisany w [uzupełnieniach](UZUPELNIENIA.md). Kolejny poziom do opracowania to 15.
+**Zatwierdzono** podział na rozdziały, menu boczne, kierunek rozwoju podkładów i wyjątek opisany w [uzupełnieniach](UZUPELNIENIA.md). W aplikacji są dostępne poziomy 1–133. Zakres pętli z podręcznika podano przy ćwiczeniach.
