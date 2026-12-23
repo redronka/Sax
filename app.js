@@ -76,14 +76,92 @@ function loadLevel(i){
  $("slider").value=prefs.rating[i]??0
  $("rating").textContent="Opanowanie poziomu "+(i+1)
  $("percent").textContent=(prefs.rating[i]??0)+"%"
- nav();loadItem(0)
+ nav();showWarmups()
 }
 $("slider").oninput=()=>{
  prefs.rating[level]=+$("slider").value
  $("percent").textContent=prefs.rating[level]+"%"
  nav();save()
 }
-function loadItem(i,alternative=null){
+$("warmBack").onclick=()=>showWarmups()
+async function showWarmups(){
+ if(studio.classList.contains("expanded"))await collapse()
+ loadItem(0,null,true)
+ const daily=lesson.items.filter(x=>x.section===0),library=toneLibrary(level)
+ const box=$("warmups")
+ box.innerHTML=`<button id="today">
+  <span><small>NA DZIŚ · ${daily.reduce((s,x)=>s+x.seconds,0)/60} MIN</small>
+  <strong>${daily.map(x=>x.title).join("  ·  ")}</strong></span>
+  <b>Otwórz rozgrzewkę ${icon("right")}</b></button>
+  <h2>Aksamitne brzmienie</h2>
+  <p>Wybierz ćwiczenie do powtórki. Każdy wariant zachowuje nuty i tempo ze swojej lekcji.</p>
+  <div class="toneGrid">${[...library].map(([kind,variants])=>{
+   const [name,goal]=toneGuides[kind]
+   return `<section><button class="toneOpen" data-kind="${kind}">
+    <small>Od poziomu ${number(variants[0].from)}</small><strong>${name}</strong>
+    <span>${goal}</span></button>
+    <div class="between"><button data-kind="${kind}">Warianty (${variants.length})</button>
+    <button data-kind="${kind}" data-guide aria-label="Jak ćwiczyć – ${name}">Jak ćwiczyć?</button></div></section>`
+  }).join("")}</div>`
+ box.onclick=e=>{
+  if(e.target.closest("#today"))return loadItem(0)
+  const button=e.target.closest("[data-kind]")
+  if(button)openTone(button.dataset.kind,library.get(button.dataset.kind).slice().sort((a,b)=>b.from-a.from),button.hasAttribute("data-guide"))
+ }
+}
+function openTone(kind,variants,guide){
+ const dialog=$("warmChoice"),content=$("warmContent")
+ const [name,goal,page,...steps]=toneGuides[kind]
+ $("warmName").textContent=name
+ if(guide){
+  content.innerHTML=`<p>${goal}</p><ol>${steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+   <p>„Aksamitne brzmienie saksofonu altowego”, s. ${page}</p><button class="on">Wybierz wariant</button>`
+  content.querySelector("button").onclick=()=>openTone(kind,variants,false)
+ }else{
+  content.innerHTML='<p>Wybierz poziom i dźwięki. Po powtórce wrócisz do rozgrzewek.</p>'
+  if(variants.length>6){
+   const search=document.createElement("input"),empty=document.createElement("p")
+   search.type="search"
+   search.placeholder="Poziom lub nuty, np. 12 albo G A H"
+   search.setAttribute("aria-label","Filtruj według poziomu lub nut")
+   empty.textContent="Brak pasujących wariantów."
+   empty.hidden=true
+   search.oninput=()=>{
+    const terms=search.value.trim().toLowerCase().split(/[\s,·]+/).filter(Boolean)
+    let matches=0
+    variants.forEach(({from,notes},i)=>{
+     const pitches=notes.toLowerCase().normalize("NFKC").split(" · ")
+     const match=terms.every(t=>/^\d+$/.test(t)?Number(t)===from:
+      pitches.some(n=>n===t.normalize("NFKC")||n.slice(0,-1)===t))
+     buttons[i].hidden=!match
+     if(match)matches++
+    })
+    empty.hidden=matches>0
+   }
+   content.append(search,empty)
+  }
+  const buttons=[]
+  for(const {exercise,tempo,from,notes} of variants){
+   const button=document.createElement("button")
+   button.className="toneVersion"
+   button.innerHTML=`<small>Poziom ${number(from)} · ${tempo} BPM</small><strong>${exercise.title}</strong><span>${notes}</span>`
+   button.onclick=()=>{
+    dialog.close()
+    const returnTempo=bpm
+    $("tempo").value=bpm=tempo
+    loadItem(0,{...exercise,review:from,returnTempo})
+   }
+   buttons.push(button)
+   content.append(button)
+  }
+ }
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
+}
+function loadItem(i,alternative=null,menu=false){
+ $("warmups").hidden=!menu
+ studio.hidden=menu
+ $("warmBack").hidden=panel!==null||lesson.items[i].section!==0
  stop()
  if(panel===null&&item?.returnTempo){
   bpm=item.returnTempo
@@ -145,10 +223,11 @@ function loadItem(i,alternative=null){
  const seconds=lesson.items.filter(x=>x.section===j).reduce((a,x)=>a+x.seconds,0)
  return '<button class="'+(item.section===j?"on":"")+'"><b>'+(j+1)+'</b><span>'+s+'<small>'+seconds/60+' min</small></span></button>'
  }).join("")
- Array.from($("steps").children).forEach((el,j)=>el.onclick=()=>loadItem(lesson.items.findIndex(x=>x.section===j)))
+ Array.from($("steps").children).forEach((el,j)=>el.onclick=()=>j===0?showWarmups():loadItem(lesson.items.findIndex(x=>x.section===j)))
  $("part").textContent="Ćwiczenie "+(i+1)+" z "+lesson.items.length+(item.author?" · Ćwiczenie autorskie":item.section===1?" · T. Hejda":"")
  $("previous").disabled=!idx
- $("next").innerHTML=(idx===lesson.items.length-1?"Zakończ":"Dalej")+icon("right")
+ if(item.review)$("part").textContent="Powtórka · poziom "+item.review
+ $("next").innerHTML=(item.review?"Wróć":idx===lesson.items.length-1?"Zakończ":"Dalej")+icon("right")
  }
  $("title").textContent=item.title
  $("hint").textContent=item.hint
@@ -184,6 +263,7 @@ function reset(){
 $("previous").onclick=()=>loadItem(idx-1)
 async function advance(automatic){
  stop()
+ if(item.review)return showWarmups()
  if(idx+1<lesson.items.length){
   loadItem(idx+1)
   if(automatic)start()
@@ -374,6 +454,7 @@ function staff(start,limit,slot){
  return {row,start,limit,band,boundaries}
 }
 function render(){
+ if(studio.hidden)return
  if(!$("finale").hidden)return
  paper.replaceChildren()
  activeDial=null

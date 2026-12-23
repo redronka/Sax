@@ -4,9 +4,16 @@ const vm = require("node:vm")
 const assert = require("node:assert/strict")
 const source = name => fs.readFileSync(name+".js","utf8")
 const scope = vm.createContext({assert,abc:require("../vendor/abcjs-basic-min.js")})
-vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio","advanced","harmony","leaps","collection"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
+vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio","advanced","harmony","leaps","collection","warmups"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
 vm.runInContext(`
 let item
+assert.deepEqual([...toneLibrary(0).keys()],["long"])
+assert.equal(toneLibrary(2).size,4)
+const library=toneLibrary(levels.length-1)
+assert.equal(library.size,12)
+assert.equal(library.get("long")[0].notes,"G¹")
+assert.equal(library.get("response")[0].notes,"G¹ · B¹ · C²")
+assert.equal([...library.values()].flat().length,levels.flatMap(l=>l.items.filter(x=>x.section===0)).length)
 for(const token of ["^G","^g"]){
  const [,name,grip,aux]=altoGrip(token,"C",{})
  const diagram=fingeringDiagram(grip,token==="^g",aux)

@@ -17,6 +17,8 @@
  <header><div><div class="kicker" id="subtitle"></div><h1 id="heading"></h1></div>
  <div class="row"><button id="tune"><i data-icon="wave"></i>Tuner</button></div></header>
  <div id="steps"></div>
+ <div id="warmups" hidden></div>
+ <dialog id="warmChoice" aria-labelledby="warmName"><form method="dialog"><button>Zamknij</button></form><h2 id="warmName"></h2><div id="warmContent"></div></dialog>
  <div id="songs" hidden></div>
  <div id="variant" hidden></div>
  <section id="pitch" hidden>
@@ -40,7 +42,7 @@
   <p id="gripHint"></p><button id="gripClose">Zamknij</button>
  </dialog>
  <section id="practice">
- <div class="between"><div class="kicker" id="part"></div><div class="row"><button id="previous" aria-label="Poprzednie ćwiczenie"><i data-icon="left"></i></button><button id="next">Dalej<i data-icon="right"></i></button></div></div>
+ <div class="between"><div class="kicker" id="part"></div><div class="row"><button id="warmBack" hidden>Rozgrzewki</button><button id="previous" aria-label="Poprzednie ćwiczenie"><i data-icon="left"></i></button><button id="next">Dalej<i data-icon="right"></i></button></div></div>
  <h2 id="title"></h2>
  <p id="hint"></p>
  <div id="voiceTools" class="libraryTools" hidden>
@@ -127,6 +129,6 @@
  </div>
 </div>
 <script src="vendor/abcjs-basic-min.js"></script>
-<script src="lessons.js"></script><script src="course.js"></script><script src="maryi.js"></script><script src="vocal.js"></script><script src="practice.js"></script><script src="repertoire.js"></script><script src="audio.js"></script><script src="advanced.js"></script><script src="harmony.js"></script><script src="leaps.js"></script><script src="catalog.js"></script><script src="collection.js"></script><script src="fingerings.js"></script><script src="app.js"></script><script src="tuner.js"></script>
+<script src="lessons.js"></script><script src="course.js"></script><script src="maryi.js"></script><script src="vocal.js"></script><script src="practice.js"></script><script src="repertoire.js"></script><script src="audio.js"></script><script src="advanced.js"></script><script src="harmony.js"></script><script src="leaps.js"></script><script src="catalog.js"></script><script src="collection.js"></script><script src="fingerings.js"></script><script src="warmups.js"></script><script src="app.js"></script><script src="tuner.js"></script>
 <script src="finale.js"></script>
 </body></html>
