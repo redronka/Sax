@@ -97,6 +97,15 @@ function showSong(s){
  const vocal=vocalSelected(s)
  $("maryi").hidden=!(vocal&&s.id==="maryi")
  if(!$("maryi").hidden)previewMaryi()
+ const score=vocal?s.vocalScore:s.score
+ const plan=$("scorePlan")
+ plan.hidden=!!(s.textbook||s.custom||score||!$("maryi").hidden)
+ if(!plan.hidden){
+  const parts=vocal?["Zwrotki","Refren","Połączenie części w kolejności nagrania"]:
+   s.vocal?["Motywy instrumentalne","Połączenie z melodią wokalu"]:
+   ["Pełny temat","Motywy poboczne","Powrót tematu i zakończenie"]
+  $("plannedParts").textContent="Do opracowania · "+(s.plannedParts?.[vocal?"vocal":"instrument"]||parts).join(" · ")
+ }
  $("parts").hidden=!s.vocal
  $("vocalPart").setAttribute("aria-pressed",vocal)
  $("instrumentPart").setAttribute("aria-pressed",!vocal)
@@ -123,7 +132,7 @@ function showSong(s){
   heading.textContent="Przygotowanie od poziomu "+s.from
   $("related").append(heading)
   const versions=versionsBySong.get(s.id)||[]
-  if(s.id==="maryi"){
+  if(vocal&&s.id==="maryi"){
    const full=document.createElement("button")
    full.textContent="Zagraj całość · "+maryiBars.length+" takty ›"
    full.onclick=()=>openMaryi(1,maryiBars.length)
@@ -132,7 +141,7 @@ function showSong(s){
   for(const entry of versions.slice().reverse()){
    const button=document.createElement("button")
    const best=s.id!=="maryi"&&entry===versions.at(-1)
-   button.textContent=(best?"Zagraj · ":"Poziom "+entry.from+" · ")+entry.focus+(entry.vocalTrack?" · "+entry.bars.length+" t.":"")+" ›"
+   button.textContent=(best?"Zagraj · ":"")+"Poziom "+entry.from+" · "+(s.vocal?(entry.vocal?"Wokal · ":"Instrument · "):"")+entry.focus+(entry.vocalTrack?" · "+entry.bars.length+" t.":"")+" ›"
    button.onclick=()=>openArrangement(entry)
    $("related").append(button)
   }
@@ -140,11 +149,11 @@ function showSong(s){
  }
  clearScore()
  $("deleteSong").hidden=!s.custom
- const pdf=vocal?s.vocalPdf:s.pdf,score=vocal?s.vocalScore:s.score
+ const pdf=vocal?s.vocalPdf:s.pdf
  $("chooseScore").textContent=pdf?"Zmień PDF":"Dodaj PDF"
  $("deleteScore").hidden=!pdf
  $("scoreFrame").hidden=$("openScore").hidden=!(pdf||score)
- $("scoreStatus").textContent=pdf?pdf.name:!$("maryi").hidden?"Pełny zapis interaktywny znajdziesz powyżej. Możesz też dodać własny PDF.":score?"Pełna partia na saksofon altowy Es":"Brak pełnej partii w aplikacji. Możesz dołączyć własne nuty."
+ $("scoreStatus").textContent=pdf?pdf.name:!$("maryi").hidden?"Pełny zapis interaktywny znajdziesz powyżej. Możesz też dodać własny PDF.":score?"Pełna partia na saksofon altowy Es":!plan.hidden?"Możesz dołączyć własny PDF.":"Brak pełnej partii w aplikacji. Możesz dołączyć własne nuty."
  if(pdf||score){
   if(pdf)pdfUrl=URL.createObjectURL(pdf)
   $("openScore").href=pdfUrl||score

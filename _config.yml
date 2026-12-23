@@ -1,6 +1,7 @@
 exclude:
   - AGENTS.md
   - README.md
+  - AUDYT.md
   - poziom-1.md
   - PROGRAM_NAUKI.md
   - REPERTUAR.md

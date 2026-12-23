@@ -15,7 +15,7 @@ const versionsBySong=new Map()
  function add(id,from,title,artist,focus,tempo,hint,notes,chords,key="C",meter=4,style="smooth",unit=4){
   const part={...excerpt(from,title,artist,focus,tempo,hint,"",chords,style),
    bars:typeof notes==="string"?expandNotes(notes).split("|"):notes.slice(),key,unit,meter,lessonVersion:{}}
-  if(!catalog.some(s=>s.id===id))catalog.push({id,title,artist,from,format:"Alt Es",version:focus,goal:hint,vocal:false})
+  if(!catalog.some(s=>s.id===id))catalog.push({textbook:!['ode','bells','grace'].includes(id),id,title,artist,from,format:"Alt Es",version:focus,goal:hint,vocal:false})
   songVersions.push(part)
   return part
  }

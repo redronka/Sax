@@ -18,7 +18,8 @@
 #related button{margin:3px 6px 3px 0;white-space:normal;height:auto;padding:8px 10px;text-align:left}
 #songDetail .libraryTools{margin-bottom:10px}
 #parts{margin-top:16px}
-#maryi{margin-top:14px;padding:14px;background:#f3f8f5;border:1px solid #dceae4;border-radius:14px}
+#scorePlan div{margin-top:6px;font-size:14px}
+#scorePlan,#maryi{margin-top:14px;padding:14px;background:#f3f8f5;border:1px solid #dceae4;border-radius:14px}
 #maryi .between{flex-wrap:wrap}
 #voicePreview{margin:8px 0}
 #voiceTools input{width:68px;padding:6px;border:1px solid var(--line);border-radius:8px}

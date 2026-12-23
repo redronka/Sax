@@ -23,7 +23,7 @@
 - **Poziomy 1–3** są zatwierdzone i działają. Zachowujemy [projekt poziomu 1](poziom-1.md) i uzgodniony wariant A. Pierwsze fragmenty ćwiczeń 1 i 7 wracają w całości na poziomie 2.
 - **Poziomy 4–14** domykają pierwsze dwa rozdziały. Szczegóły sesji zawierają [poziomy 4–6](poziomy-4-6.md) i [poziomy 7–14](poziomy-7-14.md).
 - **Poziomy 15–115** działają w aplikacji. W części 2 zakres pętli na ekranie jest podany przy numerze ćwiczenia. Do pełnych przebiegów, powtórek i wariantów artykulacji użyj wskazanej strony podręcznika. Czas na pracę z książką wlicza się do lekcji.
-- **Poziomy 116–133** to plan ramowy. Na prośbę użytkownika od razu przygotowujemy i wdrażamy wskazane lekcje bez osobnej akceptacji projektu. Dobieramy takty, tempo, czas, powtórki, melodię i aranżację zgodnie z zasadami projektu.
+- **Poziomy 116–133** działają w aplikacji. Każdy trwa 30 minut. Rozdział 12 obejmuje muzykę taneczną i sola, a rozdział 13 grę w sekcji i style jazzowe. Zobacz [audyt podstawowej wersji kursu](AUDYT.md).
 - Wszystkie opracowane poziomy są dostępne od początku. Każdy ma stałą kolejność, bez losowania. Własną ocenę 0–100% ustawiasz ręcznie. Do tej samej sesji możesz wracać przez wiele dni. Liczba poziomów nie wyznacza liczby dni nauki.
 
 ## Jak czytać plan

@@ -29,3 +29,9 @@
 3. Przygotuj czytelny zapis melodii na pięciolinii dla saksofonu altowego Es.
 4. Dostosuj tonację i trudność do poziomu ucznia. Zachowaj rozpoznawalną frazę i zaznacz uproszczenia.
 5. Stwórz sekcję rytmiczną do samodzielnej gry. Dopasuj bas i perkusję do tonacji, tempa i frazowania. Pozostaw miejsce na solówkę i umożliwiaj wyłączenie melodii prowadzącej.
+
+## Kolejne tytuły w Finale kursu
+
+- Przy każdym nowym tytule dodaj stałe id w katalogu, rozróżnij wokal i instrumentalne wykonanie, przygotuj łatwy fragment na niższym poziomie oraz kolejne warianty zgodne z poznanymi chwytami. Włącz je do Melodii, paneli po rozdziałach i Finału. Aktualizuj REPERTUAR.md i testy.
+- Docelowo połącz pełne zwrotki, refreny, motywy i zakończenie w kolejności wykonania, z wyborem taktów i podkładem jak w „Kolędzie Maryi”. Dla muzyki instrumentalnej rozpisz pełną formę bez wymyślania zwrotek.
+- Jeśli brakuje źródła lub części, dodaj dostępny materiał od razu. W miejscu pełnych nut pokaż komunikat o planie kursu i wymień brakujące części. W razie potrzeby ustaw plannedParts.vocal lub plannedParts.instrument w katalogu. Fragment, link i prywatny PDF nie zastępują pełnego opracowania kursowego. Wyjątkiem są pozycje z „Szkoły na saksofon” oznaczone textbook.

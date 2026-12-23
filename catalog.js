@@ -1,6 +1,9 @@
 // Stałe id łączy utwór z prywatną kopią nut niezależnie od kolejności listy.
 const catalog=[
  {"id":"maryi","title":"Kolęda Maryi","artist":"TGD","from":3,"video":"2DrV-PYilXU","source":"https://nuty.eu/note/1976/koleda-maryi-tgd","format":"Wokal i orkiestra dęta","version":"Ciemna nocy, niepojęta…","goal":"Poprowadź linię wokalu jednym oddechem do końca zdania. W ostatniej zwrotce zbuduj crescendo i wycisz finał."},
+ {id:"imperial",title:"Marsz Imperialny",artist:"John Williams",from:6,video:"s3SZ5sIMY6o",
+  format:"Alt Es",version:"Gwiezdne wojny · Imperium kontratakuje · The Imperial March (Darth Vader’s Theme)",
+  goal:"Zagraj trzy równe ataki na A. Zachowaj puls przy skoku z F do C i odpowiedz w wyższym rejestrze."},
  {"id":"waiting","title":"Right Here Waiting","artist":"Richard Marx","from":4,"video":"Dy1Sus0WErs","source":"https://www.sheetmusicplus.com/en/product/right-here-waiting-24118845.html","format":"Alt solo","version":"Saksofon","goal":"Zacznij z samym pianinem. W powtórzeniu refrenu dodaj krótkie ozdobniki i utrzymaj intonację na długich nutach."},
  {"id":"swieta","title":"Chciałbym panią na święta","artist":"Plamiasty","from":6,"video":"https://music.amazon.com/tracks/B0HTGMBRZ2","source":"","format":"","version":"Nagranie","goal":"Zachowaj taneczny puls. Rozdziel krótkie akcenty zwrotki i płynny refren."},
  {"id":"london","title":"Streets of London","artist":"Ralph McTell","from":7,"video":"DiWomXklfv8","source":"https://www.prestomusic.com/sheet-music/products/7031336--raphael-ravenscroft-the-complete-saxophone-player-book-1","format":"Alt · podręcznik dla początkujących","version":"Nagranie","goal":"Zagraj kolejne zwrotki z różną dynamiką. W ostatniej zostaw gitarze więcej miejsca."},
@@ -31,6 +34,6 @@ const vocalRecordings={
  perfect:"2Vv-BfVoq4g",brave:"-8Q_OpCE-4k",coco:"sLkDCF_EbqI",miracle:"xaKBLYF6ZfI"
 }
 for(const s of catalog){
- s.vocal=!["wars","trek","panther"].includes(s.id)
+ s.vocal=!["imperial","wars","trek","panther"].includes(s.id)
  if(s.vocal)s.vocalVideo=vocalRecordings[s.id]||s.video
 }

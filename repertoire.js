@@ -89,3 +89,19 @@ repertoire[4].push({
   pantherLead+"|z/2c/2e(a2|^g3)z|z4",pantherChanges,"panther","https://www.youtube.com/watch?v=VyZiIuMufTA"),
  unit:4,key:"Am",group:3,lessonVersion:{}
 })
+
+// Marsz Imperialny · a-moll na alcie Es. Krótkie pętle z własną harmonią.
+const marchOpening="AAAF3/4c/4|AF3/4c/4A2"
+function imperialMarch(from,focus,tempo,hint,music,harmony){
+ return {...excerpt(from,"Marsz Imperialny","John Williams",focus,tempo,hint,music,harmony,
+  "guitar","https://www.youtube.com/watch?v=s3SZ5sIMY6o"),key:"Am",unit:4,lessonVersion:{}}
+}
+repertoire[0].push(imperialMarch(6,"Trzy ataki · rytm uproszczony",56,
+ "Powtórz A trzy razy. Zagraj F i wyższe C równymi ćwierćnutami. W czwartym takcie weź oddech.",
+ "AAAF|cAFc|A4|z4","Am F Am E7"))
+repertoire[1].push(imperialMarch(14,"Początek tematu · równe ósemki",64,
+ "Na czwartej mierze podziel F i C po równo. Powtórz tę parę po następnym A. Rytm uproszczony.",
+ "AAAF/2c/2|AF/2c/2A2","Am Am"))
+repertoire[5].push(imperialMarch(48,"Temat i odpowiedź · rytm punktowany",76,
+ "W parze F–C przedłuż F, a C zagraj na ostatniej szesnastce. Po drugim takcie weź oddech. Odpowiedź zacznij na wysokim E i wróć przez Gis do A.",
+ marchOpening+"|eeef3/4c/4|^GF3/4c/4A2","Am Am Am E7"))

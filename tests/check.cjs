@@ -60,7 +60,7 @@ for(const s of catalog)assert.ok(s.id && s.artist && s.title && (s.video||versio
 assert.ok(catalog.find(s=>s.id==="maryi").vocalVideo)
 for(const s of catalog.filter(s=>s.vocal))assert.ok(s.vocalVideo)
 for(const s of repertoire.flat())assert.ok(catalog.some(c=>c.title===s.title && c.artist===s.artist))
-assert.deepEqual(repertoire.map(list=>list.length),[2,6,7,10,12,13,14,16,17,18,19,19,19])
+assert.deepEqual(repertoire.map(list=>list.length),[3,7,8,11,13,14,15,17,18,19,20,20,20])
 for(const [i,list] of repertoire.entries()){
  const ids=new Set(list.map(s=>s.songId))
  assert.equal(ids.size,list.length)
@@ -92,6 +92,16 @@ for(const s of [...songVersions,rhythmPractice]){
   assert.equal(timeline().length,item.bars.length*item.meter)
  }
 }
+const march=versionsBySong.get("imperial")
+assert.deepEqual(march.map(v=>[v.from,v.bars.length,v.tempo]),[[6,4,56],[14,2,64],[48,4,76]])
+assert.equal(catalog.find(s=>s.id==="imperial").vocal,false)
+assert.deepEqual(catalog.filter(s=>s.textbook).map(s=>s.id),
+ ["saints","sole","paloma","brahms","karlik","adele","leaves","summertime","czardas","venice"])
+for(const song of catalog){
+ const versions=versionsBySong.get(song.id)
+ if(versions)assert.equal(versions[0].from,song.from,song.title)
+}
+for(const l of levels)assert.deepEqual([...new Set(l.items.map(x=>x.section))],[0,1,2,3])
 assert.equal(levels.length,133)
 const technicalParts=n=>levels[n-1].items.filter(x=>x.section===1)
 assert.equal(levels.length,chapters.at(-1)[0])

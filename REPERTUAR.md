@@ -1,5 +1,17 @@
 # Zagraj coś dla siebie
 
+## Marsz Imperialny
+
+John Williams, [The Imperial March (Darth Vader’s Theme)](https://www.youtube.com/watch?v=s3SZ5sIMY6o) z filmu „Imperium kontratakuje”. Oddzielna karta od „Star Wars, Main Title”. Początek frazy oparto na [zapisie Singing Bell](https://www.singing-bell.com/wp-content/uploads/2021/11/Star-Wars-Imperial-March_Glockenspiel_Singing-bell.pdf). Tonacja ćwiczebna a-moll na alcie Es, własna harmonia i podkład. Zapis nie był porównywany ze ścieżką dźwiękową.
+
+| Poziom | Zadanie | Tempo | Panel po poziomie |
+|---|---|---:|---:|
+| 6 | Trzy ataki i skok F–C, równe ćwierćnuty, takt na oddech | 56 | 7 |
+| 14 | Dwa takty z równymi ósemkami | 64 | 14 |
+| 48 | Cztery takty, rytm punktowany i odpowiedź w górze | 76 | 53 |
+
+W Finale pozostały do opracowania wstęp, cały temat, dalsze motywy, powroty i zakończenie w kolejności nagrania.
+
 ## Różowa Pantera
 
 Henry Mancini – [Różowa Pantera (The Pink Panther Theme)](https://www.youtube.com/watch?v=VyZiIuMufTA). Na poziomie 39 po ćwiczeniach Es i w panelu po 46 dostępne są dwie frazy na alt Es w a-moll, 76 BPM. Wysokości przeniesiono z [lekcji Get Your Sax Together](https://www.getyoursaxtogether.com/blog/panther). Rytm uproszczono, a bas, fortepian i szczotki opracowano do ćwiczenia w pętli. Tonacja podkładu to c-moll. Wersji nie porównano z dźwiękiem z podanego filmu.
@@ -10,17 +22,17 @@ Każdy panel obejmuje utwory ze wszystkich wcześniejszych rozdziałów. Gdy poj
 
 | Rozdział | Nowe utwory | Łącznie |
 |---|---|---:|
-| 01 | Kolęda Maryi, Right Here Waiting | 2 |
-| 02 | Oda do radości, Star Trek, El Dorado, Star Wars | 6 |
-| 03 | When the Saints Go Marching In | 7 |
-| 04 | ’O sole mio, La Paloma, Walc Brahmsa | 10 |
-| 05 | Karlik, Różowa Pantera | 12 |
-| 06 | Jingle Bells | 13 |
-| 07 | Aria Adeli | 14 |
-| 08 | Autumn Leaves, Summertime | 16 |
-| 09 | Czardasz | 17 |
-| 10 | Amazing Grace | 18 |
-| 11 | Karnawał wenecki | 19 |
+| 01 | Kolęda Maryi, Right Here Waiting, Marsz Imperialny | 3 |
+| 02 | Oda do radości, Star Trek, El Dorado, Star Wars | 7 |
+| 03 | When the Saints Go Marching In | 8 |
+| 04 | ’O sole mio, La Paloma, Walc Brahmsa | 11 |
+| 05 | Karlik, Różowa Pantera | 13 |
+| 06 | Jingle Bells | 14 |
+| 07 | Aria Adeli | 15 |
+| 08 | Autumn Leaves, Summertime | 17 |
+| 09 | Czardasz | 18 |
+| 10 | Amazing Grace | 19 |
+| 11 | Karnawał wenecki | 20 |
 
 Opracowania instrumentalne z materiału kursu korzystają z ćwiczeń 41, 68, 70, 73, 98, 146, 167, 168, 206 i 236. Oda do radości, Jingle Bells i Amazing Grace mają uproszczony rytm. Akompaniamenty przygotowano do ćwiczenia w pętli na alcie Es.
 
@@ -121,7 +133,10 @@ Poniżej zachowano propozycje do dalszego opracowania. W dalszych rozdziałach w
 
 ## Finał kursu
 
-Finał jest dostępny od początku pod listą rozdziałów. Każdy utwór ma cel wykonawczy, odnośnik do nagrania i opis dostępnego materiału. Wydania zewnętrzne obejmują różne stopnie trudności i obsady. Własne pliki PDF można podpiąć lokalnie.
+Każdy tytuł spoza podręcznika ma docelowo otrzymać pełny przebieg na alt Es. [Lista braków i kolejność prac](AUDYT.md) obejmuje też utwory z samymi fragmentami. Dla każdej nowej pozycji przygotuj kolejno łatwą frazę, rozwinięcie z właściwym rytmem i pełne wykonanie. W piosenkach zachowaj zwrotki, refreny, łączniki, pauzy i oddechy. W instrumentalnych rozpisz tematy, odpowiedzi i repryzy. Wyodrębnij motywy do osobnej nauki. W obu przypadkach połącz części, dodaj wybór zakresu taktów, odsłuch, wersję zaawansowaną i sekcję bez głosu prowadzącego, jak w „Kolędzie Maryi”.
+
+
+Finał jest dostępny od początku pod listą rozdziałów. Karty zawierają cel wykonawczy, opis materiału oraz odnośnik do nagrania, jeśli jest dostępne. Wydania zewnętrzne obejmują różne stopnie trudności i obsady. Własne pliki PDF można podpiąć lokalnie.
 
 Pierwsze pełne opracowanie to „Kolęda Maryi”. Źródłem są przekazane pliki MuseScore i PDF. Pierwszą linię transponowano o dziewięć półtonów dla altu Es. Druga, ukryta pięciolinia zawiera akordy w stroju koncertowym. W 224 taktach znajdują się 625 główek nut głosu prowadzącego, 214 łuków przedłużających oraz 4 pauzy. Dane zapisano w `maryi.js`. Bas i perkusja są opcjonalnym dodatkiem autorskim.
 

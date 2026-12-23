@@ -42,7 +42,7 @@ Przełącznik **Metronom** pod odtwarzaczem działa w każdym trybie, również 
 
 Po każdym z rozdziałów 1–13 wybierz **Zagraj coś dla siebie**. Nowe utwory trafiają na początek listy. Każdy poznany utwór zostaje w kolejnych panelach w najnowszym opracowaniu dla danego poziomu. W części **Melodia** możesz też zagrać utwór od razu na poziomie, który go wprowadza. Panele pozwalają grać bez limitu czasu i oceny.
 
-W **Finale kursu** oznaczenie **Zagraj** wskazuje 19 pozycji z interaktywnymi nutami i podkładem. Pod najnowszym opracowaniem dostępne są wcześniejsze wersje. Pozostałe 18 pozycji to materiały do odsłuchu lub dalszego opracowania. [Plan repertuaru](REPERTUAR.md) zawiera listę utworów.
+W **Finale kursu** oznaczenie **Zagraj** wskazuje 20 pozycji z interaktywnymi nutami i podkładem. Pod najnowszym opracowaniem dostępne są wcześniejsze wersje. Pozostałe 18 pozycji to materiały do odsłuchu lub dalszego opracowania. [Audyt kursu](AUDYT.md) opisuje zakres sprawdzenia i braki. [Plan repertuaru](REPERTUAR.md) zawiera listę utworów.
 
 W zwykłym widoku widzisz jedną pięciolinię. Kliknij **Pełny ekran**, aby zobaczyć także kolejne wiersze z palcowaniem. Wróć przyciskiem **Zwiń ekran** lub klawiszem Esc. Aktywny takt ma zielone tło, a strzałki obok numerów taktów przenoszą odtwarzanie na początek sąsiedniego wiersza. Płynne przewijanie respektuje systemowe ustawienie ograniczenia ruchu.
 
