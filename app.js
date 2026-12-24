@@ -173,6 +173,7 @@ function loadItem(i,alternative=null,menu=false){
  }
  idx=i;item=alternative||lesson.items[i];track=timeline()
  $("variant").hidden=true
+ $("meter").textContent=item.vocalTrack?"6/8":item.signature||item.meter+"/"+(item.unit||4)
  $("voiceTools").hidden=!item.vocalTrack
  $("tempo").max=item.vocalTrack?240:140
  for(const control of $("voiceTools").children)control.hidden=panel!=="maryi"&&control.id!=="voiceMix"
@@ -307,10 +308,40 @@ for(const button of lineButtons)button.onclick=()=>{
  save()
  if(studio.classList.contains("expanded"))render()
 }
+const settings=$("settings")
+$("openSettings").onclick=()=>settings.showModal()
+$("closeSettings").onclick=()=>settings.close()
+settings.onclick=e=>{
+ if(e.target!==settings)return
+ const box=settings.getBoundingClientRect()
+ if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)settings.close()
+}
+// Zachowaj te same kontrolki, ich zdarzenia i pozycje w widoku lekcji.
+const fullControls=[
+ [document.querySelector("#practice .tools"),document.querySelector(".studyHead")],
+ [$("exerciseNav"),$("navSlot")],
+ [$("noteOptions"),$("notationOptions")],[$("lines"),$("notationOptions")],
+ [$("tempoOptions"),$("tempoSlot")],[$("mode"),$("modeSlot")],
+ [$("metronome").parentElement,$("playbackOptions")],[$("auto").parentElement,$("playbackOptions")],
+ [$("voiceTools"),settings],[$("keyHelp"),$("notationOptions")],
+ [$("cue"),document.querySelector("#practice .player")],
+ [$("volume").parentElement,document.querySelector("#practice .player")]
+].map(([control,destination])=>{
+ const position=document.createComment(control.id)
+ control.before(position)
+ return {control,destination,position}
+})
 function fullView(on){
+ if(!on&&settings.open)settings.close()
+ for(const {control,destination,position} of fullControls){
+  if(on)destination.append(control)
+  else position.after(control)
+ }
+ $("expand").title=on?"Zwiń ekran":"Pełny ekran"
+ $("expand").setAttribute("aria-label",$("expand").title)
  studio.classList.toggle("expanded",on)
  $("expand").setAttribute("aria-pressed",on)
- $("expand").querySelector("span").textContent=on?"Zwiń ekran":"Pełny ekran"
+ $("expand").querySelector("span").textContent=$("expand").title
  render()
 }
 async function collapse(){
@@ -326,7 +357,7 @@ $("expand").onclick=async()=>{
 }
 document.addEventListener("fullscreenchange",()=>fullView(document.fullscreenElement===studio))
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape" && !gripDetail.hasAttribute("open") && !document.fullscreenElement && studio.classList.contains("expanded"))collapse()
+ if(e.key==="Escape" && !settings.open && !gripDetail.hasAttribute("open") && !document.fullscreenElement && studio.classList.contains("expanded"))collapse()
 })
 const gripDetail=$("gripDetail")
 paper.addEventListener("click",event=>{

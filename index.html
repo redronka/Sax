@@ -41,10 +41,21 @@
   <h2 id="gripName"></h2><div id="gripImage"></div>
   <p id="gripHint"></p><button id="gripClose">Zamknij</button>
  </dialog>
+ <dialog id="settings" aria-labelledby="settingsTitle">
+  <div class="between"><h2 id="settingsTitle">Opcje</h2><button id="closeSettings" aria-label="Zamknij opcje">✕</button></div>
+  <div id="notationOptions"></div>
+  <div id="playbackOptions">
+   <div class="between"><span>Metrum</span><strong id="meter"></strong></div>
+   <div class="between"><label for="tempo">Tempo</label><div id="tempoSlot"></div></div>
+   <div class="between" id="modeSlot"><label for="mode">Tryb gry</label></div>
+  </div>
+ </dialog>
  <section id="practice">
- <div class="between"><div class="kicker" id="part"></div><div class="row"><button id="warmBack" hidden>Rozgrzewki</button><button id="previous" aria-label="Poprzednie ćwiczenie"><i data-icon="left"></i></button><button id="next">Dalej<i data-icon="right"></i></button></div></div>
+ <div class="studyHead">
+ <div class="between studyNav"><div class="kicker" id="part"></div><div class="row" id="exerciseNav"><button id="warmBack" hidden>Rozgrzewki</button><button id="previous" aria-label="Poprzednie ćwiczenie"><i data-icon="left"></i></button><button id="next">Dalej<i data-icon="right"></i></button></div></div>
  <h2 id="title"></h2>
  <p id="hint"></p>
+ </div>
  <div id="voiceTools" class="libraryTools" hidden>
   <select id="voiceKey" aria-label="Tonacja dla altu"><option value="C">Początkująca · C-dur</option><option value="A">Zaawansowana · A-dur</option></select>
   <label>Od taktu <input type="number" id="barFrom" min="1" value="1"></label>
@@ -54,12 +65,13 @@
    <option value="rhythm">Bas i perkusja</option><option value="drums">Sama perkusja</option><option value="solo">Bez podkładu</option>
   </select>
  </div>
- <div class="between tools"><div class="row"><label><input id="labels" type="checkbox" checked>Nazwy nut</label><label><input id="keys" type="checkbox" checked>Palcowanie</label></div>
+ <div class="between tools"><div class="row" id="noteOptions"><label><input id="labels" type="checkbox" checked>Nazwy nut</label><label><input id="keys" type="checkbox" checked>Palcowanie</label></div>
  <div id="lines" role="group" aria-label="Pięciolinie na pełnym ekranie"><span>Pięciolinie<span class="normalOnly"> na pełnym ekranie</span></span>
   <button type="button">2</button><button type="button">3</button><button type="button">4</button>
  </div>
- <div class="fullOnly" id="mini"><button id="miniMic" aria-pressed="false"><i data-icon="wave"></i>Tuner</button><div class="gauge" id="miniDial"><span>−</span><span>0</span><span>+</span></div><b id="miniText">Wyłączony</b></div>
+ <div class="fullOnly" id="navSlot"><div class="fullOnly" id="mini"><button id="miniMic" aria-pressed="false"><i data-icon="wave"></i>Tuner</button><div class="gauge" id="miniDial"><span>−</span><span>0</span><span>+</span></div><b id="miniText">Wyłączony</b></div></div>
  <div class="row"><button id="back" aria-label="Poprzednia pięciolinia">‹</button><small id="range"></small><button id="forward" aria-label="Następna pięciolinia">›</button>
+ <button class="fullOnly" id="openSettings" aria-haspopup="dialog" aria-controls="settings" aria-label="Opcje" title="Opcje"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span>Opcje</span></button>
  <button id="expand" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg><span>Pełny ekran</span></button></div></div>
  <template id="restTemplate">
   <div class="restDial">
@@ -74,7 +86,7 @@
  <div class="between legend"><small id="keyHelp">● naciśnij　○ zwolnij　·　lewa, potem prawa　·　◆ klapa oktawowa　·　Dotknij chwytu, aby powiększyć</small><span id="cue"></span></div>
  <div class="player">
  <div class="row"><button id="play"><i data-icon="play"></i>Start</button><button id="reset" title="Od początku" aria-label="Od początku"><i data-icon="reset"></i></button><strong id="clock"></strong></div>
- <div class="row"><button id="slower" aria-label="Wolniej">−</button><label><input type="number" id="tempo" min="35" max="140" aria-label="Tempo"> BPM</label><button id="faster" aria-label="Szybciej">+</button></div>
+ <div class="row" id="tempoOptions"><button id="slower" aria-label="Wolniej">−</button><label><input type="number" id="tempo" min="35" max="140" aria-label="Tempo"> BPM</label><button id="faster" aria-label="Szybciej">+</button></div>
  <select id="mode" aria-label="Tryb odtwarzania"><option>Posłuchaj</option><option>Zagraj razem</option><option>Zagraj sam</option><option>Bez dźwięku</option></select>
  <progress id="elapsed" value="0" max="1"></progress>
  </div>
