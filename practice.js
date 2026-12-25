@@ -54,7 +54,13 @@ function sourceStudy(page,key,meter,music,tip,unit=4,signature){
   "e[(fe)]|d[(ed)]|c[(dc)]|B[(cB)]",
   "A[(fd)]|[(ec)]d|(c2|c)z"
  ].join("|"),"Pilnuj pauzy po D. Zagraj drugi motyw z takim samym pulsem.")
- ex(15,"C",6,"!mf!(c3c)Bc|(B3A2)G|(A3A)GC|(E3E2)E|(G3G)DE|(F3D)zF|(A3A)GA|(G3G2)G|(c3c)Bc|(B3A2)G","Licz dwie grupy po trzy. Nie skracaj pierwszej nuty.",8)
+ ex(15,"C",6,[
+  "!mf!c3-cBc|(B3A2)G|A3-AGC|E3-E2E|G3-GDE|(F3D)zF",
+  "A3-AGA|G3-G2G|c3-cBc|(B3A2)G|A3-AGC|E3-E2E",
+  "D3-DEG|(G3D2)B|d3-dcA|G3-G2z|d3-dBG|(c3G2)G|f3-fdG",
+  "e3-eze|a3-age|(g3f2)d|f3-fee|e3-e2z|d3-dBG|(c3G2)G",
+  "f3-fgf|e3-eze|d3-dc'b|(a3g2)c|e3-ede|c3-c2z"
+ ].join("|"),"Licz dwie grupy po trzy. Nie skracaj pierwszej nuty.",8)
  ex(16,"C",2,[
   "([EGAG]|[cBdc]|[edfe]|g2)",
   "([ac'ba]|[geag]|[fdgf]|ed)",

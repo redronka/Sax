@@ -33,13 +33,16 @@ function nav(){
   }).join("")
   const start=Math.max(first,levels.length)+1
   const planned=start<=end?`<small>W planie · poziomy ${start}–${end}</small>`:""
+  const repeat=`<button data-repeat="${c}" class="musicLink ${panel==="revision"&&lesson.chapter===c?"active":""}">Powtórka · bez limitu</button>`
   const music=repertoire[c]?`<button data-panel="${c}" class="musicLink ${panel===c?"active":""}">♫ Zagraj coś dla siebie <b>${repertoire[c].length}</b></button>`:""
-  return `<details ${open?"open":""}><summary><span>${number(c+1)}. ${title}</span><b>${score}%</b></summary><div class="choices">${buttons}${music}${planned}</div></details>`
+  return `<details ${open?"open":""}><summary><span>${number(c+1)}. ${title}</span><b>${score}%</b></summary><div class="choices">${buttons}${repeat}${music}${planned}</div></details>`
  }).join("")
 }
 $("levels").onclick=e=>{
  const button=e.target.closest("button[data-index]")
  if(button)loadLevel(Number(button.dataset.index))
+ const repeat=e.target.closest("[data-repeat]")
+ if(repeat)openRevision(+repeat.dataset.repeat)
  const music=e.target.closest("[data-panel]")
  if(music)openPanel(Number(music.dataset.panel))
 }
@@ -159,6 +162,7 @@ function openTone(kind,variants,guide){
  dialog.scrollTop=0
 }
 function loadItem(i,alternative=null,menu=false){
+ $("theory").hidden=panel!==null&&panel!=="revision"
  $("warmups").hidden=!menu
  studio.hidden=menu
  $("warmBack").hidden=panel!==null||lesson.items[i].section!==0
@@ -188,7 +192,7 @@ function loadItem(i,alternative=null,menu=false){
   $("tempo").value=bpm
   Array.from($("songs").children).forEach((el,j)=>el.setAttribute("aria-pressed",i===j))
   if(panel==="finalSong")$("subtitle").textContent="Finał kursu · "+item.focus
-  if(Number.isInteger(panel)){
+  if(Number.isInteger(panel)||panel==="revision"){
    const list=$("songs"),card=list.children[i]
    if(card.offsetTop<list.scrollTop)list.scrollTop=card.offsetTop
    if(card.offsetTop+card.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=card.offsetTop+card.offsetHeight-list.clientHeight
@@ -202,6 +206,7 @@ function loadItem(i,alternative=null,menu=false){
   }
   $("previous").disabled=i===0
   $("next").textContent=panel==="maryi"||panel==="finalSong"?"Wróć do finału":i===lesson.items.length-1?"Wróć do lekcji":"Następny utwór"
+  if(panel==="revision")$("next").textContent=i===lesson.items.length-1?"Wróć do lekcji":"Następne ćwiczenie"
  }else{
  $("encore").hidden=true
  if(item.section===2){
@@ -232,28 +237,7 @@ function loadItem(i,alternative=null,menu=false){
  }
  $("title").textContent=item.title
  $("hint").textContent=item.hint
- if(item.sourcePage){
-  const pdfPage=item.sourcePage+(item.sourcePage>=89?8:12)
-  const link=document.createElement("a")
-  link.textContent="Podręcznik · strona PDF "+pdfPage+" ↗"
-  link.target="_blank"
-  link.rel="noopener"
-  const showSource=()=>{link.href=(manualURL||"../../szkoa-na-saksofon.pdf")+"#page="+pdfPage}
-  const choose=document.createElement("input")
-  choose.type="file";choose.accept="application/pdf";choose.hidden=true
-  const button=document.createElement("button")
-  button.type="button";button.textContent="Wybierz PDF"
-  button.onclick=()=>choose.click()
-  choose.onchange=()=>{
-   if(!choose.files.length)return
-   if(manualURL)URL.revokeObjectURL(manualURL)
-   manualURL=URL.createObjectURL(choose.files[0])
-   showSource();link.hidden=false
-  }
-  link.hidden=!manualURL&&location.protocol!=="file:"
-  showSource()
-  $("hint").append(" ",link," ",button,choose)
- }
+ if(item.section===1)studyActions()
  $("mode").selectedIndex=item.section>=2||item.harmony?1:3
  reset()
 }
@@ -272,13 +256,18 @@ async function advance(automatic){
  }else{
   if(studio.classList.contains("expanded"))await collapse()
   if(panel==="maryi"||panel==="finalSong")return $("finalLink").click()
+  if(panel==="revision")return returnToStudy()
   if(panel!==null)return loadLevel(chapters[panel][0]-1)
   const c=chapters.findIndex(([end])=>end===level+1)
   if(repertoire[c]){
    $("encore").hidden=false
    $("encore").innerHTML='<button class="on">♫ Zagraj coś dla siebie</button>'+(levels[level+1]?'<button>Kolejny rozdział</button>':"")
+   const repeat=document.createElement("button")
+   repeat.textContent="Powtórka bez limitu"
+   repeat.onclick=()=>openRevision(c)
    $("encore").firstChild.onclick=()=>openPanel(c)
    if(levels[level+1])$("encore").lastChild.onclick=()=>loadLevel(level+1)
+   $("encore").prepend(repeat)
   }
   if(level+1===chapters.at(-1)[0]){
    const finale=document.createElement("button")
@@ -663,6 +652,7 @@ function tick(){
  updateRestGuide(currentRest)
  display(t)
 }
+setupGuide()
 loadLevel(0)
 let paperWidth=paper.clientWidth,paperHeight=paper.clientHeight
 new ResizeObserver(()=>{
