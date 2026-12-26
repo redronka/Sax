@@ -1,8 +1,7 @@
 // Stałe id łączy utwór z prywatną kopią nut niezależnie od kolejności listy.
 const catalog=[
  {id:"take-five",title:"Take Five",artist:"Paul Desmond",from:54,video:"DQLkR0pzsRc",
-  format:"Alt Es",version:"Dwie frazy · równy rytm ćwiczebny · 5/4",
-  plannedParts:{instrument:["Oryginalny rytm i rejestr","Pozostały temat i solo","Harmonia i zakończenie"]},
+  format:"Alt Es",version:"MIDI · 184 takty · 5/4 oraz dwie frazy ćwiczebne",
   goal:"Licz pięć równych miar. W pierwszej frazie przećwicz F–Fis–G i powrót do F. W drugiej zwróć uwagę na B (B♭)."},
  {"id":"maryi","title":"Kolęda Maryi","artist":"TGD","from":3,"video":"2DrV-PYilXU","source":"https://nuty.eu/note/1976/koleda-maryi-tgd","format":"Wokal i orkiestra dęta","version":"Ciemna nocy, niepojęta…","goal":"Poprowadź linię wokalu jednym oddechem do końca zdania. W ostatniej zwrotce zbuduj crescendo i wycisz finał."},
  {id:"imperial",title:"Marsz Imperialny",artist:"John Williams",from:6,video:"s3SZ5sIMY6o",

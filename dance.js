@@ -43,27 +43,75 @@
  }
  const row=(i,name,key,music,hint,meter)=>excerpt(239,i<12?116:117,i+". "+name,key,music,hint,meter)
  dance("Fokstrot i swing",84,[
-  row(1,"Fokstrot","D","A2[_tB].d[(g]|g2)z2","Połącz G przez kreskę. W pauzie licz dalej."),
-  row(2,"Swing moderato","D","[~F~A-][Az]z2|[~F~A-]A~d~f","Wejdź lekko na drugą ósemkę. Zachowaj puls podczas pauz."),
-  row(3,"Swing","G","g3/2[(e]e2)","Utrzymaj pierwsze G przez półtora uderzenia."),
-  row(4,"Fox moderato","F","g(e3/4{d}A)z","Zagraj szesnastkę tuż przed zejściem na A."),
-  row(5,"Fox moderato","C","z3/4{(g}f3/4{e}d)[e(A-]|[A).A]zz2","Oddziel końcowe A od pauzy.")
+  row(1,"Fokstrot","D",[
+   "A2[_tB].d[(g-]|g2)z2|~A~B[_td].e[=g]|f2[f]^f3/2",
+   "A2[_tB].d[(g-]|g2)z2|[_ta a-a z z]g[^e]|[fd-dz]z2"
+  ].join("|"),"Połącz G przez kreskę. W pauzie licz dalej."),
+  row(2,"Swing moderato","D",[
+   "[~F~A-][Az]z2|[~F~A-]A~d~f|[~e~B-][Bz]z2|z[~=F~_B-]Bz",
+   "~A~c~f~e|[~d~F-]Fz2|~=f3/2[~e-ez]z"
+  ].join("|"),"Wejdź lekko na drugą ósemkę. Zachowaj puls podczas pauz."),
+  row(3,"Swing","G",[
+   "g3/2[(e]e2)|c3/4{A}d3/4{c}[A]~^A3/2|g3/2[(e]e2)|d3/4{c}d3/4{c}[B]~A3/2",
+   "g2d3/2[B]|d[c]A^A3/2|B3/4{d}B3/4{G}[_B]~A[~G-]|G4"
+  ].join("|"),"Utrzymaj pierwsze G przez półtora uderzenia."),
+  row(4,"Fox moderato","F",[
+   "g(e3/4{d}A)z|[z^GAcde] [f g]|a e3/4{d}Az|z2e3/4{c}_e",
+   "dA3/4{G}Dz|[z^CDEFGAB]|c4"
+  ].join("|"),"Zagraj szesnastkę tuż przed zejściem na A."),
+  row(5,"Fox moderato","C",[
+   "z3/4{g}f3/4{e}d[eA-]|[A.A]zz2|z3/4{g}f3/4{e}d[eA-]|[A.A]zz2",
+   "z3/4{g}f3/4{e}d[e_A-]|[_A._A]zz2|~e~f~g[~e~f-]|[f]~g3/2~e~f"
+  ].join("|"),"Oddziel końcowe A od pauzy.")
  ],"G","Przed północą","G[AB]cE|[FA]c2A|[GB]d[Bd]G|c2z2",home,"swing","Porównaj równy podział z dłuższą pierwszą ósemką.","guitar")
  dance("Od mambo do bossa novy",86,[
-  row(6,"Mambo","G","~D[z~F][~A]~F[~d-]|[d~c-]c~BA","Utrzymaj lekkie akcenty nad łukiem."),
-  row(7,"Boogie","F","[z]_ta3/2~a~a","Trzy wejścia po pauzie."),
-  row(8,"Calypso","C","c'c'b[ba-]|[a]a[z]zg","Przetrzymaj A przez kreskę. Powrót na G przygotuj w ciszy."),
-  row(9,"Samba","G","{~g}[g]{a~(c'bag)}","Prowadź drugi przebieg na jednym oddechu.",2),
-  row(10,"Madison","G","G[Be(^cd)]z|g[da]z2","Nie zgub pulsu po krótkim Cis."),
-  row(11,"Bossa nova","D","g4-|[g]f[g-g]a[g-]|g4","Przenieś dźwięk przez kreskę bez ponownego ataku.")
+  row(6,"Mambo","G",[
+   "~D[z~F][~A]~F[~d-]|[d~c-]c~BA|~G[z^A~B]~D[~G-]|[G]~B~G[~E-]E",
+   "~D[z~F][~A]~F[~d-]|[d~c-]c[BBAA]|G4"
+  ].join("|"),"Utrzymaj lekkie akcenty nad łukiem."),
+  row(7,"Boogie","F","[z]_tb3/2~b~b|_c'3/4{b}zB3/4{B}B3/4{B}|_d3/4{B}zb3/4{a}b|g3/4{f}zB3/2[B]|G3/4{F}zz3/4{F}G3/4{^G}","Trzy wejścia po pauzie."),
+  row(8,"Calypso","C",[
+   "c'c'b[ba-]|[a]a[z]zg|c'c'b[ba-]|[a]a[z]zg",
+   "bba[ag-]|[g]g[z]zg|(3gde[f]g[f]|e4"
+  ].join("|"),"Przetrzymaj A przez kreskę. Powrót na G przygotuj w ciszy."),
+  row(9,"Samba","G",[
+   "{~g}[g]{a~(c'bag)}|_tb[gd]|{~g}[g]{a~(c'bag)}|_tf[df]",
+   "{g}[g]{bc'bag}|{~f^efgagfe}"
+  ].join("|"),"Prowadź drugi przebieg na jednym oddechu.",2),
+  row(10,"Madison","G",[
+   "G[Be^cd]z|g[d a]z2|G[Be^cdcd]|g3/4{d}[ec]z2",
+   "G[_Be^cd]z|g[da]z2"
+  ].join("|"),"Nie zgub pulsu po krótkim Cis."),
+  row(11,"Bossa nova","D",[
+   "g4-|[g]f[g-g]a[g-]|g4-|[g]f[g-g]a[g-]",
+   "g4|f[ga-a]c'[e'-]|e'4-|[e']z3z/2"
+  ].join("|"),"Przenieś dźwięk przez kreskę bez ponownego ataku.")
  ],"A","Zatoka","[zE]G[Ac]B|A[Fc]A[GF]|G[Bd][zc]B|[Gc]E2z",home,"latin","Powtórz motyw raz z akcentem basu, raz z gitarą.","guitar")
  dance("Od cha-chy do rhythm and bluesa",88,[
-  row(12,"Cha-cha mambo","A","(A3/2[cge)zA]","Po krótkiej pauzie wejdź dokładnie na ostatnią ósemkę."),
-  row(13,"Bajao","C","[e]{cd}[ea]|[g]{de}g","Oprzyj pierwszą ósemkę o bas.",2),
-  row(14,"Fokstrot","Bb","[_tf].f[(d].f)[_tf.f]","Oddziel powtarzane F.",4),
-  row(15,"Rock and roll","F","z7/2[(c]|~a)~f[(gfdf)]","Wejdź na ostatnią ósemkę odliczenia przed pełnym taktem."),
-  row(16,"Twist","F","z2z/2[ccc]|[ca]zz2","Odlicz wejście trzech ósemek przed pełnym taktem."),
-  row(17,"Rhythm and blues","D","c3/2[c]dc|BABc","Zostaw czas na dłuższe pierwsze C.")
+  row(12,"Cha-cha mambo","A",[
+   "A3/2[cge zA]|G3/2[cge]z|G3/2[cge zG]|A3/2[cge]z",
+   "A3/2[cge zc]|d3/2[gba z a]"
+  ].join("|"),"Po krótkiej pauzie wejdź dokładnie na ostatnią ósemkę."),
+  row(13,"Bajao","C",[
+   "[e]{cd}[eg]|[f]{de}f|[d]{Bc}[de]|{c}[c]{d}e",
+   "[e]{cd}[eg]|[f]{de}f|{B}[B]{B}[Bd]|[dc]z"
+  ].join("|"),"Oprzyj pierwszą ósemkę o bas.",2),
+  row(14,"Fokstrot","Bb",[
+   "[_tf].f[(d].f)[_tf.f]|[fd].f[_tf].f[d]|f2gf-|f3/2[b]a3/4{g}f3/4{e}",
+   "[_td].d[B].d[_tdd]|[dB].d[_td].d[B]|d2ed-|d4"
+  ].join("|"),"Oddziel powtarzane F.",4),
+  row(15,"Rock and roll","F",[
+   "z7/2[(c]|~a)~f[(gfdf)]|z3[zc]|~a~f[gfdf]",
+   "z3[zc]|~_a~f[gfdf]|z3[zc]|~=a~f[gfdf]"
+  ].join("|"),"Wejdź na ostatnią ósemkę odliczenia przed pełnym taktem."),
+  row(16,"Twist","F",[
+   "z2z/2[ccc]|[ca]zz2|[aaggffed]|[cg]zz2",
+   "z2z/2[BBB]|[Bg]zz2|[ggffee dc]"
+  ].join("|"),"Odlicz wejście trzech ósemek przed pełnym taktem."),
+  row(17,"Rhythm and blues","D",[
+   "c3/2[c]dc|BABc|z[dd]ed|ceB2",
+   "c3/2[c]dc|BABc"
+  ].join("|"),"Zostaw czas na dłuższe pierwsze C.")
  ],"B","Dwie odpowiedzi","[zG]GB[dB]|A[GA]c2|[Gz]B[dc]B|c2Gz",home,"rock","Odpowiadaj basowi. Najpierw graj ćwierćnuty, potem synkopy.","bass")
 
  const foxOpening=[
@@ -95,39 +143,182 @@
   excerpt(241,118,"Swing","G",swingStudy,"Przetrzymaj H przez kreskę. Zaznacz różnicę między tenuto i krótkim D.")
  ],"d","Cztery za cztery","[zD]FA[cA]|B[Gd]Bz|EG[cd]e|d2c2",turn,"swing","Odpowiedz gitarze swoim czterotaktowym zdaniem.","guitar",4)
  dance("Boogie i rumba",82,[
-  excerpt(242,118,"Tempo boogie","A","!mf!!<(!a4!<)!|Me_tc_t^d[(e=g-]|=g4-|[=g)] [z]zz2","Wejdź na A ślizgiem od dołu. Po wzroście głośności skróć E. Zostaw całą pauzę po G."),
-  excerpt(243,119,"Rumba","D","[z(aba fdef)]|[g]g[e]g2|[z(gag e cde)]|[f]f[a]f2","W pierwszym i trzecim takcie prowadź siedem ósemek jednym wydechem.")
+  excerpt(242,118,"Tempo boogie","A",[
+   "!mf!!<(!a4!<)!|Me_tc_t^d[(e=g-]|=g4-|[=g)] [z]zz2",
+   "a4|Mg_td_t=f[^fe-]|e4-|[ez]zz3/4{e}f3/4{=g}",
+   "^g3/4{b}g3/4{=g}f3/4{e}f3/4{^g}|^g3/4{b}g3/4{f}e3/4{d}c3/4{B}|c3/4{A-}A3-|[Az]zz2",
+   "!mf!!<(!a4!<)!|Me_tc_t^d[(e=g-]|=g4-|[=g)] [z]zz2",
+   "a4|Mg_td_t=f[^fe-]|e4-|[ez]zz3/4{e}f3/4{=g}",
+   "^g3/4{b}g3/4{=g}f3/4{e}f3/4{^g}|^g3/4{b}g3/4{f}e3/4{d}c3/4{B}|c3/4{A-}A3-|[Az]z!f!MaMa",
+   "=c'4|[z]~a3/2MaMa|[f]e3/2z2|z2MaMa",
+   "=c'4|[z]~a3/2MaMa|[Mbz]z[z!p!_te_te_te]|Me z[z_te_te_te]",
+   "Me[z_te]Me[z_te]|[Me e^de=f^fg^g]|a4|Me _tc_t^d[e=g-]",
+   "=g4-|[=gz]zz2|a4|Mg_td_t=f[^fe-]",
+   "e4-|[ez]zz3/4{e}f3/4{=g}|^g3/4{b}g3/4{=g}f3/4{e}f3/4{^g}|^g z3/4{e}e3/4{f}[ga-]",
+   "a4-|[az]zMaMa|=c'3/4{a}zA3/4{A}A3/4{A}|=c3/4{A}zMa_ta",
+   "f3/4{e}zA3/2[A]|F3/4{E}zz3/4{e}f3/4{=g}|^g3/4{b}g3/4{=g}f3/4{e}f3/4{^g}|^g z3/4{e}e3/4{f}[ga-]",
+   "a4-|a2-[az]z"
+  ].join("|"),"Wejdź na A ślizgiem od dołu. Po wzroście głośności skróć E. Zostaw całą pauzę po G. Oba zakończenia i powtórkę rozpisano kolejno. Oba zakończenia i powtórkę rozpisano kolejno."),
+  excerpt(243,119,"Rumba","D",[
+   "!mf![z(aba fdef)]|[g]g[e]g2|[z(gag e cde)]|[f]f[a]f2",
+   "[z(aba f^def)]|[g]e[g]b2|[z(ac'b agfe]|d4)",
+   "[e]f[^a]c'2-|[c' e^a bc'd'c'a]|[c']c'[b]f2-|f3=f",
+   "[e]^f[^g]b2-|[bde^g].c'.b|a4-|a2[zABc]",
+   "d[f.a zABc]|d3/2[.f zbfb]|d'3/2[c'] [bagf]|[gafgeAB=c]",
+   "^c[e.g zAB=c]|c3/2[.e z g e g]|c'3/2[b a g f e]|[fgefd z]d",
+   "d'2-[d'b c'd']|~c'[~b~a-][a]~f3/2|[g]g[e]a^e|f3d",
+   "d'2-[d'_b=c'd']|~=c'[_b~a-a]~g3/2|(3~f~f~f(3~f~e~d|a z[zABc]",
+   "d[f.a zABc]|d3/2[.f zbfb]|d'3/2[c'] [bagf]|[gafgeAB=c]",
+   "^c[e.g zAB=c]|c3/2[.e z g e g]|d'3/2[b a^ab c']|d'z z2"
+  ].join("|"),"W pierwszym i trzecim takcie prowadź siedem ósemek jednym wydechem.")
  ],"E","Na dwóch ulicach","[CEGA]c[AG]|[FzAc]A2|[GBdB]G[AG]|E[DC]C2",home,"boogie","Powtórz wysokości tematu z rytmem rumby. Zacznij po pauzie.")
  dance("Swing i rock and roll",90,[
-  excerpt(244,120,"Swing","Eb","z2z/2!f![(b]a3/4{g)}|[b]~b[z]z3/4{(b}a3/4{g)}","Zagraj trzy nuty pod łukiem, potem dwa wyraźne B. Policz pauzę ósemkową z kropką."),
-  excerpt(245,120,"Rock and roll","G","GAB D|G[AB-]B[DD]|GAB[dd]|=f[dB-BGAG]","Zachowaj synkopę na H. W czwartym takcie obniż Fis do F.")
+  excerpt(244,120,"Swing","Eb",[
+   "z2z/2!f![(b]a3/4{g)}|[b]~b[z]z3/4{(b}a3/4{g)}|[b]~b[z]z3/4{(b}a3/4{g)}|b[Bb]b3/4{b}=a",
+   "~_a3/4{B}[=ef-fz]z|!mf!G3/4{B}c3/4{e}_tf[_t^f.g-]|[g]g3/2[gz]z|G3/4{B}c3/4{e}_tg[_tb~a-]",
+   "a2[az]z|a3/4{a}g3/4{g}[fa]z|g3/4{g}f3/4{f}[=eg]z|~g3/4{g}f3/4{_e}~g3/4{g}f3/4{e}",
+   "g[zf]fz|G3/4{B}c3/4{e}_tf[_t^f.g-]|[g]g3/2[gz]z|G3/4{B}c3/4{e}_tg[_tb~a-]",
+   "a2[az]z|a3/4{a}g3/4{g}[fa]z|g3/4{g}f3/4{f}[=eg]z|~g3/4{g}f3/4{_e}~f3/4{f}e3/4{d}",
+   "e3z|_g3/2[g g_f]e|=e3/2[e]e2|_e3/2[e e_d]_c",
+   "_d3/4{e}_f3/4{_g}[a].d[z]|e3/2[_g](3ed_c|=d3/2[=B-]B2|_B[zB]c3/4{d}e",
+   "g3/2[~f-]f2|G3/4{B}c3/4{e}_tf[_t^f.g-]|[g]g3/2[gz]z|G3/4{B}c3/4{e}_tg[_tb~a-]",
+   "a2[az]z|a3/4{a}g3/4{g}[fa]z|g3/4{g}f3/4{f}[=eg]z|~g3/4{g}f3/4{_e}~f3/4{f}e3/4{d}",
+   "e2-[ez]z"
+  ].join("|"),"Zagraj trzy nuty pod łukiem, potem dwa wyraźne B. Policz pauzę ósemkową z kropką. Powtórkę z dwoma zakończeniami rozpisano w nutach. Powtórkę z dwoma zakończeniami rozpisano w nutach."),
+  excerpt(245,120,"Rock and roll","G",[
+   "GABD|G[AB-]B[DD]|GAB[dd]|=f[dB-BGAG]",
+   "dc_BG|d[c_B-BGAG]|dc=BG|[dcB-BGAG]z/2",
+   "_B[GG]c[G=B-]|B[c_B-]B[GG]|G2[G_BAG]|[E].D3z/2",
+   "G3/2[^A]B3/4{^A}B3/4{=c}|^c3/4{d}[fg]z~G"
+  ].join("|"),"Zachowaj synkopę na H. W czwartym takcie obniż Fis do F.")
  ],"G","Dwa riffy","G[GB]cB|A[Ac][AF]E|[GB]d[dB]A|G2E2",home,"rock","Ułóż drugi riff nad tymi samymi akordami. Oprzyj wejście na werblu.")
  dance("Samba i koda",66,[
-  excerpt(246,121,"Samba vivo","C","!f!{~(c'egc')~(be^gb)}|{~(a c f a)~(g^ceg)}|{~(fedc)~(B G A B)}|[c z]z","Akcent pod łukiem zagraj powietrzem. Po czterech taktach zatrzymaj się na fermacie.",2),
-  excerpt(246,121,"Powrót od znaku segno · wiersz 2","C","{~(egc'bag_gf}|{~egc'bag_gf}|{~egc'bagfe}|[d)z]{z(f e_e)}","Powtórz motyw od znaku segno. W pierwszych dwóch taktach zagraj G, potem Ges. Przed następną grupą zostaw miejsce na oddech.",2),
-  excerpt(246,121,"Koda · ostatni wiersz","C","{G^GA^ABc^cd}|{^def^f}[g z]|{~(ecde~fdef}|{~gefg~afga}|{~bgab c'bc'd'}|[e')]{~C~C}[~Cz]","Po D.S. wróć do znaku na początku drugiego wiersza. Przy znaku kody przejdź do tego wejścia.",2)
+  excerpt(246,121,"Samba vivo","C","!f!{~(c'egc')~(be^gb)}|{~(a c f a)~(g^ceg)}|{~(fedc)~(B G A B)}|[c z]z|z{zg _g f}","Akcent pod łukiem zagraj powietrzem. Po czterech taktach zatrzymaj się na fermacie.",2),
+  excerpt(246,121,"Powrót od znaku segno · wiersz 2","C",[
+   "{~(egc'bag_gf}|{~egc'bag_gf}|{~egc'bagfe}|[d)z]{z(f e_e)}",
+   "{~d fc'b agf_e}|{dfba gf e_e}|{dfba gbfg}|[e z]{zg_gf}",
+   "{~egc'b ag_gf}|{~egc'b a_g=gf}|{e gc'b c'bc'^c'}|[d'z]{zd'^c'd'}",
+   "{~^c'b a^f~c'a f^d}|{~a^f^d c~f d cA}|{~g_gfe =gfed}|[c z]{cdef}",
+   "{geg^ga=gac'}|{e'c'ae}[g z]|{geg^ga=ga^a}|{ba g_g}[f z]",
+   "{fdf^fg=fgb}|{d'b g d}[f z]|{fdf^fg=fg^g}|{a=a_gf}[e z]",
+   "{geg^ga=gac'}|{e'c'ae}[g z]|{c'bc'^c'd'_bge}|{fefga}a/4[z]",
+   "{FA df Adfa}|{cegb egb e'}|{d'c'ba gfed}|[c z]{zg_gf}"
+  ].join("|"),"Powtórz motyw od znaku segno. W pierwszych dwóch taktach zagraj G, potem Ges. Przed następną grupą zostaw miejsce na oddech.",2),
+  excerpt(246,121,"Koda · ostatni wiersz","C",[
+   "{G^GA^ABc^cd}|{^def^f}[g z]|{~(ecde~fdef}|{~gefg~afga}",
+   "{~bgab c'bc'd'}|[e')]{~C~C}[~Cz]"
+  ].join("|"),"Po D.S. powtórz od segno do znaku kody w czwartym wierszu. Przy znaku kody przejdź do tego wejścia.",2)
  ],"c","Po przejściu","[zG]c[Ec]G|[AFcA]F[GA]|[zB]dG[BA]|c2z2",home,"samba","Zaczekaj na przejście perkusji, potem odpowiedz krótkim motywem.","drums")
  dance("Solo i tutti",84,[
-  excerpt(247,122,"Midnight · unisono","G","z3!f!D|~G2[_t=F].D[~G-]|Gzz[~D~G-]|[G~A]~G[~=F].D[~G]","Odlicz trzy uderzenia przed wejściem. Po opadającym zakończeniu G posłuchaj ciszy."),
-  excerpt(247,122,"Midnight · solo","G","[G(~GB~d=g~_afe)]","Rozpocznij solo od drugiej ósemki. Podkreśl D i As.",4,5),
-  excerpt(248,122,"Sax-rhythm · solo altu","C","[~(ceg c'-]c'[~^c^e]|[^g^c'-]c'3)","Prowadź linię do wysokiego Cis. Utrzymaj rytm na zmianach znaków."),
-  excerpt(248,122,"Sax-rhythm · tutti","C","~c3~(c|^c4)","Zagraj wspólny akcent przed zmianą wysokości.")
+  excerpt(247,122,"Midnight · unisono","G","z3!f!D|~G2[=F].D[~G-]|Gzz[~D~G-]|[G~A]~G[~=F].D[~G]","Odlicz trzy uderzenia przed wejściem. Po opadającym zakończeniu G posłuchaj ciszy."),
+  excerpt(247,122,"Midnight · solo","G",[
+   "[G(~GB~d=f~_ag~f)]|e2[_tg].g[g-]|g3/2[~g]g2|[z]g3/2[(e^ABd]",
+   "g[=fd-]d2)|[z]e3/2[c]~e[c]|d[_Bd]c[Bc]|[=B(~GB~dg~d=f~e]",
+   "[d~G^AB)]z2|[z_tG_tG_tG]~Gz|[z_tG_tG_tG]~Gz|[z~G~Gzz~G~Gz]",
+   "[z~G^F~G^G~A_B~=B]|c z[(^dega]|_b[ag]b[ag]|[e]d3/2[z]~g[d]",
+   "[gd=fd^gd)z~a-]|a[^fc-]c2|[z]_b3/2[(a~ge~d]|[g~dgd']c'[_bg-]",
+   "g)z^C2|=Czz2|z2z3/4{G}c3/4{e}|g3/4{~g}a3/4{^f}g3/4{~e}c3/4{~d}",
+   "e3/4{~e}f3/4{~^d}e3/4{~c}G3/4{~B}|c3/2[~c]z2|z2z3/4{G}c3/4{e}|g3/4{~g}_a3/4{~^f}g3/4{~_e}c3/4{~d}",
+   "_e3/4{~e}g3/4{~c}e3/4{~c}G3/4{~B}|c3/2[~c]z2|z2z3/4{G}c3/4{e}|g3/4{~g}a3/4{^f}g3/2[z]",
+   "=f3/4{~f}g3/4{~e}f3/2[z]|e3/4{~e}f3/4{~^d}e3/4{~g}a3/4{~c'-}|c'4|~G[z~G-]G2-",
+   "G4"
+  ].join("|"),"Rozpocznij solo od drugiej ósemki. Podkreśl D i As. Po solówce wróć do wspólnych wejść. Po solówce wróć do wspólnych wejść. Po solówce wróć do wspólnych wejść. Po solówce wróć do wspólnych wejść w tutti.",4,5),
+  excerpt(248,122,"Sax-rhythm · solo altu","C","[~(ceg c'-]c'[~^c^e]|[^g^c'-]c'3)|[~=c'=gec ~a^f_ec]|[d=fac']=e'z","Prowadź linię do wysokiego Cis. Utrzymaj rytm na zmianach znaków."),
+  excerpt(248,122,"Sax-rhythm · tutti i koda","C",[
+   "~c3~c|^c4|A2^F2|C[C D]zg",
+   "[b]c'[b c'afd]|d'[ab-]b2|[^a]b[abgec]|b[g=a-]a2",
+   "[defgabc'd']|[e']d'[~c'b g~b g]|e4-|e2zg",
+   "[b]c'[b c'afd]|[~c'a~c'b-]b2|[^a]b[~a b g e c]|[~b g ~b=a-]a2",
+   "[d'_d'c'~b_b a~_a g]|[~_g f e ~_e d c ~B_B]|[A]{z~c}(3[AcA]e[ec-]|c2z3/4{c}d3/4{^d}",
+   "[ez]zz2|z4|z2[z]b[_b]|[a_a g f e ^c B A]",
+   "d z z2|z4|z2[z^cde]|[fa=c'd'e'z]z",
+   "[b]c'[~b c'afd]|d'[ab-]b2|[^a]b[~a b g e c]|[~b g ~b=a-]a2",
+   "[D E F A c A e d]|[B c d e g e b a]|[g e A c]e[ec-]|c2[cz]g",
+   "[g f A c]e[ec-]|c2[c z z g]|[b]c'[b c'g e c]|[a ^f_e c]A[_A G-]",
+   "[G=A B c](3[d e f](3[g a b]|c'2z e'"
+  ].join("|"),"Zagraj wspólny akcent przed zmianą wysokości.",4,5)
  ],"D","Sygnał dla zespołu","[CEGc]e2|[cA]F[Ac]f|d[BG]AG|~c~G~Ez",home,"boogie","Prowadź przez cztery takty. Zakończ trzema wspólnymi akcentami.","piano",4)
  dance("Slow-fox i rozwój tematu",70,[
-  excerpt(249,123,"Slow-fox · temat","A","z2!mf!^DE|A4-|[A]_tB[_tc-]c[AE]|=G4","Po odliczeniu wejdź na Dis. Śpiewnie połącz A z dalszą frazą."),
-  excerpt(249,123,"Special-chorus · po zmianie tonacji","C","{(cB}[c-]c3)|[z(d^defecG)]","Porównaj początek z tematem. Pilnuj przejścia przez Dis."),
-  excerpt(250,124,"Tempo slow-foxa","F","[z!p!(AcAcADE)]|[DD-]D3|[z(AcA)][c]A[_D-]|_D4","Utrzymaj Des przez kreskę. Wróć do pełnej barwy po pauzie.")
+  excerpt(249,123,"Slow-fox · temat","A",[
+   "z2!mf!^DE|A4-|[A]_tB[_tc-]c[AE]|=G4",
+   "z[^FG]B[cd]|=F4|[F]E3/2e3/2[f]|^B2c2-",
+   "c z^DE|A4-|[A]_tB[_tc-]c[AE]|=G4",
+   "z[^FG]B[cd]|=F4"
+  ].join("|"),"Po odliczeniu wejdź na Dis. Śpiewnie połącz A z dalszą frazą."),
+  excerpt(249,123,"Special-chorus · po zmianie tonacji","C",[
+   "[FEeg-]g[^AB]|A4-|Az[FA]c|{(cB}[c-]c3)",
+   "[z(d^defecG)]|[_c]{AB}B3|[z^FG Bfd](3[AdB]|{_AG}[A]A3",
+   "z.G_taz|[b a ^c d]d2|[d~^d~e-e]e2|{GABc}[~a~a]{z b a g ^d e G A}",
+   "c4|[c^cd] ^d3/4{e}e3/4{_f}z/2|[d_d c G]_B2|[z]{^GA egb e'c'b d^d}[ef]",
+   "_A4|{z F ^F G}[ag](3[gc'a](3[ge f]|c{d^def^fg a^ab^b c'c'}|c'2c'z"
+  ].join("|"),"Porównaj początek z tematem. Pilnuj przejścia przez Dis."),
+  excerpt(250,124,"Tempo slow-foxa","F",[
+   "[z!p!(AcAcADE)]|[DD-]D3|[z(AcA)][c]A[_D-]|_D4",
+   "C3/4{D}F3/4{A}_td_td|c c3|B3/4{B}d3/4{B}A^G|A3/2[G-]G2",
+   "[z(AcAcADE)]|[DD-]D3|[z(AcA)][c]A[_D-]|_D4",
+   "C3/4{D}F3/4{A}_tdc|BB3|[zAcA]_A[GF-]|F[zC]{DEFGABcd}",
+   "~e2~f2|[zefe f]e3/2|c3/4{c}[cA-]A2|z_tA_tc_te",
+   "~d2~e2|[zdfd f]d3/2|G3/4{G}[GG-]G2|_A3/4{A}[AG-]G2",
+   "[zAcAcADE]|[DD-]D3|[zAcAc]A[_d-]|_d4",
+   "[=d ded]f3/2[e]|c3/4{c}[cA-]A2|d3/4{B}d3/4{B}_tA_tA|F~^f~a~g",
+   "(3[eg^d]e[e]{g d e c B _B}|[A E A G-](3[GAB](3[c d ^d]|(3[e g ^d]e[e]{g a c' _c' _b a}|[_a]~_A{e f}(3^f g ^g",
+   "[aa b a]c'3/2[b]|[g_g f e e]~e3/2|(3~a~a~a(3~b~b~b|c'4"
+  ].join("|"),"Utrzymaj Des przez kreskę. Wróć do pełnej barwy po pauzie.")
  ],"A","Wieczorne światła","E2[GA]c|A3[G F]|D[G B]d2|c3z",home,"smooth","Zostaw pierwszą i ostatnią nutę. W środku zmień kierunek melodii.")
  dance("Temat i dwie przeróbki",80,[
-  excerpt(251,125,"Temat","G","E[GB-][B]B3/2|~F3/2[.A]z[z(^A]|B)[A(G][G)]F3/2|[_tE.B]zz2","Na pierwszym H zachowaj ciągłość. Ais rozwiąż na H."),
-  excerpt(251,125,"I przeróbka","G","z2z/2[(bge)]|[(efgb-][b)]~b[z]|[(fg^ga)z c'b^g]","Po przedtakcie zagraj wznoszące ósemki płynnie. Posłuchaj, gdzie pada akcent."),
-  excerpt(251,125,"II przeróbka","G","z2z/2[g a^a]|[b e'^a b-b(g e c]|[^de^ef- f)]~b[z]","Przygotuj chromatyczne dojście w przedtakcie. Zagraj drugi takt w równych ósemkach.")
+  excerpt(251,125,"Temat","G",[
+   "E[GB-][B]B3/2|~F3/2[.A]z[z(^A]|B)[A(G][G)]F3/2|[_tE.B]zz2",
+   "E[GB-][B]B3/2|~F3/2[.A]z[z(^A]|B)[A(G][G)]F3/2|[_tE.E]zz2",
+   "_te[~fga]e z/2|[^d _te^e f-f]~f[z]|z/2 c'[c'b a g f]|[e f g a b a]z",
+   "e3/2[f g f]e|[^d e ^e f-]f2|z~c'[bagf]|[egac']z2"
+  ].join("|"),"Na pierwszym H zachowaj ciągłość. Ais rozwiąż na H."),
+  excerpt(251,125,"I przeróbka","G",[
+   "z2z/2[(bge)]|[(efgb-][b)]~b[z]|[(fg^ga)z c'b^g]|[b]^c'3/2b[_ba]",
+   "[g f e B-]B[z^A]|[B e g a a]~e'[z]|c'3/2[.a e c A ^A]|[z B ^d f c'b_b a]",
+   "[g ^d e f-f]z3/2|z~b e'2|[f a c'e'-]e'2|^d'c'a f",
+   "[gecB-]B2|z.g^d(3[eg^d]|[e g a ^a]b c'"
+  ].join("|"),"Po przedtakcie zagraj wznoszące ósemki płynnie. Posłuchaj, gdzie pada akcent."),
+  excerpt(251,125,"II przeróbka","G",[
+   "z2z/2[g a^a]|[b e'^a b-b(g e c]|[^de^ef- f)]~b[z]|^d'3/2[c'].b[eg]",
+   "[gfeB-]B2|(3[eg^d][e B G A ^A B]|[~c B ~f ^d ~a f ~c'b]|[b]b3/2[^a b g e-]",
+   "e2z[g^d]|[^c ^d e f f e c =c]|[^d f a c'-]c'2|b[^c'b a f ^d]z/2",
+   "[e.g]z[^d e ^d e-]|e3/2[f g a ^a b]|(3[=a ^a b][c'=a a]~^a3/2|b3/2[c'~^c']~d'[^d']",
+   "e'3/2[e-]ez"
+  ].join("|"),"Przygotuj chromatyczne dojście w przedtakcie. Zagraj drugi takt w równych ósemkach.")
  ],"B","Trzecia wersja","E[GB]cG|[AF]A[cA]F|B[dB][AG]D|E2C2",home,"swing","Zaproponuj trzecią wersję. Przenieś jeden akcent i dodaj krótką nutę przed celem.")
  dance("Niewinny żart",84,[
-  excerpt(252,126,"Tutti","C","!f![(c'ga c'-]c'2)|[(b^fb a-]a2)","Zacznij z całą sekcją. Nie powtarzaj ataku na długiej nucie."),
-  excerpt(252,126,"Tenor solo","C","b!p![(^FGAGce)]|e2e2|z[(g^fag ec)]|B4","Po wysokim H zejdź do krótkiego wejścia tenorowego. Wzmacniaj do E.",4,4),
-  excerpt(252,126,"Slow","F","A2A2|z[(c=BdcAF)]|E4","Zwolnij puls. Usłysz H naturalne przed zejściem na E.",4,1,62),
-  excerpt(252,127,"Powrót tutti · wiersz 1","F","[z(^A]B3/4{d}[ag](3[b^da]|[g)]~G3/2[~G~_B~^c~e]","Wróć do wspólnego rytmu po trioli. Przenieś akcenty na końcowe cztery ósemki.",4,4,80)
+  excerpt(252,126,"Tutti","C","!f![(c'ga c'-]c'2)|[(b^fb a-]a2)|[^ga c'b~a^ga a]","Zacznij z całą sekcją. Nie powtarzaj ataku na długiej nucie."),
+  excerpt(252,126,"Tenor solo","C",[
+   "b!p![(^FGAGce)]|e2e2|z[(g^fag ec)]|B4",
+   "z[^GA_BAde]|f2f2|z[b^g ab^d a]|g4-",
+   "g[^FGAGce]|e(3[e^df]e2|{z~ge^c}_B3/4{A}^c3/4{d}(3[e~g_g]|f4",
+   "[z_a f d]{b a f d c _A F D}|[E G]g e2|z[degecG]|c2z3/2[d]",
+   "[edc_BG]z3/2"
+  ].join("|"),"Po wysokim H zejdź do krótkiego wejścia tenorowego. Wzmacniaj do E.",4,4),
+  excerpt(252,126,"Slow","F",[
+   "z3[zC]|D3/4{F}A3/4{c}d3/2[e]|d d2c|A3/2[F]ED",
+   "B3z|[zC D E G B d f]|e2e2|d c3/2[G^G]d/2",
+   "c3[z c]|[d f a c']d'3/2[e']|d'd'3|c'a3/2[f]e",
+   "fd'3|d'[f' _d']b g|[a c'e'd']d2|(3~a~^g~a~c'~a",
+   "c'[=B,D E C F G]|A2A2|z[c=BdcAF]|E4",
+   "z[^CD_E D G A]|B2B2|z[d^c ed^Ga]|c4",
+   "z[=B c d c f g]|a2a2|z[^c d_e d c'=b]|_b4",
+   "z[b f]g2|a2c'2|z[ga c'ag d]|f4",
+   "f[zd] [f e d f]|e'2e'2|z[c'b](3^a~b~c'|a4",
+   "z[a^f]a2|d'2a2|[z f g a c'_c'~c'-]c'/2|c'4",
+   "c'[=B,D E C F G]|A2A2|z[c=BdcAF]|E4",
+   "z[^CD_E D G A]|A2c2|z[GA c A G D]|[F]~f3/2{d c B F}z",
+   "_A2(3_a~a~a|~g[^FGAGce]"
+  ].join("|"),"Zwolnij puls. Usłysz H naturalne przed zejściem na E.",4,1,62),
+  excerpt(252,127,"Powrót tutti · wiersz 1","F",[
+   "[^d~eB~c A.G]z|[z g^f g a g ^d e]|d(3[^C E G] [B B]z|[z A ^G A _B A](3[Ade]",
+   "f3/4{d}[ef]f2|[z(^A]B3/4{d}[ag](3[b^da]|[g)]~G3/2[~G~_B~^c~e]|a2[d c]z",
+   "c'2c'2|z[b a](3^f_tg_ta|g4|z[e] <fe>^d3/2e",
+   "a2e2|[z_t c_t d_t e]~a[_a~g-]|g2<c'=d'e'>e'^c'|e'4",
+   "c'[^FG](3[A_B G](3[c d ^d]|[e g ^d e-e]_te[z]|z/2<^a>[a g e c A c B]|B4",
+   "z[^GA](3[d^ce](3[dgf]|[e f ^f g-]g2|z(3[b d'b][g_g f e-]|ez[z C E F]",
+   "[G^FA G c B d ~c]|[e~d a ~g]c'2|e'3z"
+  ].join("|"),"Po trioli podkreśl cztery ósemki. Zwolnij przy oznaczeniu molto rit.",4,4,80)
  ],"F","Zmiana prowadzenia","~c~G~Ez|[zF]Ac2|[Bd]GA[Bd]|~c2~Gz",home,"swing","Odpowiedz na sygnał sekcji. Po krótkiej pauzie wróć z zespołem.")
  function solo253(first,music,chords,hint){
   const harmony=chords.split(" ")
@@ -145,17 +336,46 @@
  ]
  const soloHarmony=soloParts.flatMap(p=>p.harmony)
  lesson("Boogie-woogie",86,[
-  excerpt(253,127,"Temat","G","<d_c=c>[Bdgb]{(baba)}[gb]|{(baba)}[bc']a z","Przed wejściem H zagraj trzy przednutki. Tryl rozpisano na cztery szesnastki."),
+  excerpt(253,127,"Temat","G",[
+   "<d_c=c>[Bdgb]{(baba)}[gb]|{(baba)}[bc']a z|<d_c=c>[Bd g b]{(a g a g)}[g b]|{(a g a g)}[b z]z2",
+   "<d_c=c>[_B d g _b]{(a g a g)}[g b]|{(a g a g)}[g_b]a z|<d_c=c>[=B d g b]{(a g a g)}[g b]|[b z]z[z ~b]z",
+   "[c'~b c'~b]c'[a~^a]|[b~c'b~a]g3/4{d}d|~f~g z2|(3[b c'b][^a~b g e]z",
+   "[g d~f g]z2"
+  ].join("|"),"Przed wejściem H zagraj trzy przednutki. Tryl rozpisano na cztery szesnastki."),
   ...soloParts
  ],"G",part("Ruchomy bas","[GBdg]b2|[GBdg]d2|[Bdeg]b[ag]|[dB]G2z","G6 G6 G6 G7","boogie","Posłuchaj ruchu basu i zachowaj rytm pierwszego taktu."),
  {...soloParts[0],title:"Ćw. 253 · Dwa obiegi nad basem boogie · s. 127 · solo, takty 1–24",
   bars:soloParts.flatMap(p=>p.bars),harmony:soloHarmony,symbols:soloHarmony,
   hint:"Najpierw posłuchaj zapisanej partii. Wybierz „Zagraj sam” i ułóż własne 24 takty nad tym samym basem."})
  dance("Od tematu do własnego solo",76,[
-  excerpt(254,128,"Slow-fox · temat","E","z3!mp!(3[edc]|[eG-]G2(3[edc]|e(3[ece]d(3[dcB]","Po trzech uderzeniach odliczenia wejdź triolą. Utrzymaj G przez zmianę rytmu."),
-  excerpt(254,128,"Solo ad libitum · wejście","E","c2[z]!mf![G]{c^de=g}","Rozpocznij po pauzie. Na ostatniej ćwierćnucie wyraźnie pokaż cztery szesnastki."),
-  excerpt(255,128,"Tempo boogie","C","[(GAce_ta].g)[z]|[(G.Ace_ta].g)[z]","Łuk zakończ krótkim G. Powtórz z wyraźnym A."),
-  excerpt(255,129,"Solo ad libitum · F6","F","z[zF-]F3/2[F-]|F3/2[F-]F3/2[G]","Policz pauzy przed pierwszym F i połącz synkopy na jednym wydechu.")
+  excerpt(254,128,"Slow-fox · temat","E",[
+   "z3!mp!(3[edc]|[eG-]G2(3[edc]|e(3[ece]d(3[dcB]|[c]G3/2(3[ABc](3[e f ^^f]",
+   "g3/2{e g}[^^f]d3/2|^f3/2{de}[c]A3/2|B2(3d=f e|B2(3[cBA]z",
+   "[c G-]G2(3[dcB]|e(3[ece]d(3[dcB]|[cG]G(3[zBA](3[e f ^^f]|g3/2{e g}[^^f]d3/2",
+   "^f3/2{de}[c]A3/2|B2c2"
+  ].join("|"),"Po trzech uderzeniach odliczenia wejdź triolą. Utrzymaj G przez zmianę rytmu."),
+  excerpt(254,128,"Solo ad libitum","E",[
+   "c2[z]!mf![G]{c^de=g}|[f A]A[z]{de}[~f]{ed}|~g{df}[e~g e d c]|[~d A-]A[z]{c d}[.e f]",
+   "a3/2{f a}[^g]e3/2|[z=b]{egeg}[ed^ce]|[~f-f]f^d{e g}[=f]|e2[z~e]{d c}z/2",
+   "[f A-]A(3[d e ~f]f|f(3[f d f]e(3[e d c]|[d A-]A(3[z c'b](3[a g f]|a3/2{f a}[^g]e3/2",
+   "[z=b]{ege}[f] {^c d B d e f}z/4|e2(3fff|d3z"
+  ].join("|"),"Rozpocznij po pauzie. Na ostatniej ćwierćnucie wyraźnie pokaż cztery szesnastki."),
+  excerpt(255,128,"Tempo boogie","C",[
+   "[(GAce_ta].g)[z]|[(G.Ace_ta].g)[z]|[GAce_ta].g[e]|[gecA]A2",
+   "[.c](3[c d c][A c _e .d z]|[.c](3[c d c][A c e .c e-]|[e c A G-]G2-|G4",
+   "[g d g d g]d3/2|[e B e B e]B3/2|c4-|c2[z c B _B]",
+   "A2[^G A c e]|g[_tg Mf]Mg2|[f e c G-]G2-|G4",
+   "z/2^f[z ^A B ^c ^f]|b2MbMc'|[~b g b ~a a f a ~g-]|[g f e Md z Mg z]z/2",
+   "c2~C2|~C2[~C D E F]"
+  ].join("|"),"Łuk zakończ krótkim G. Powtórz z wyraźnym A."),
+  excerpt(255,129,"Solo ad libitum · F6","F",[
+   "z[zF-]F3/2[F-]|F3/2[F-]F3/2[G]|[A]F[ F-]F2|[z.F G] [A c d f _a]",
+   "[_a.a a a a a=a a-]|[a f d c-c _c B A-]|[A Mc z]z[z G]z/2|[G Mc G d G _G-G _G]",
+   "[_d d G F-]Fz|F2z2|[Mf Mg Mf g g f f-f]|[f f f f f f f f-]",
+   "[f Mb]zz2|z2[c'b _a b]|[c'Mb _a b c'b =a a-]|[a f g a a f g a-]",
+   "[a Mb]zz2|[c'c'c'c']c'[g z]|[_g g g g-g e f f-]|f z z2",
+   "z4"
+  ].join("|"),"Policz pauzy przed pierwszym F i połącz synkopy na jednym wydechu.")
  ],"c","Powrót o świcie","[DF]Ac2|[BG]D[GB]d|[ce]GA[Bc]|G2E2",turn,"boogie","Po czterech taktach odpowiedzi wróć do tematu na pierwsze uderzenie.","guitar",4)
 
  // Nr 256. Na początku pierwszej pętli pauza przedtaktu dopełniona do 4/4.

@@ -4,7 +4,7 @@ const vm = require("node:vm")
 const assert = require("node:assert/strict")
 const source = name => fs.readFileSync(name+".js","utf8")
 const scope = vm.createContext({assert,abc:require("../vendor/abcjs-basic-min.js")})
-vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio","advanced","harmony","leaps","dance","collection","warmups","guide"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
+vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio","five-data","five","advanced","harmony","leaps","dance","collection","warmups","guide"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
 vm.runInContext(`
 let item
 assert.equal(concepts.length,levels.length)
@@ -121,6 +121,24 @@ for(const s of [...songVersions,rhythmPractice]){
   }
   assert.equal(timeline().length,item.bars.length*item.meter)
  }
+}
+item=fivePart(1,184)
+assert.equal(timeline().length,920)
+assert.deepEqual(timeline().events.filter(e=>e.n!=="z"&&!e.joined).map(e=>e.n),fiveNotes.filter(x=>x[1]===3).map(x=>x[2]))
+assert.equal([...item.midiSteps.values()].flat().length,4966)
+const fiveScore=abc.parseOnly("X:1\\nM:5/4\\nL:1/4\\nK:Cm\\n"+item.bars.join("|")+"||")[0]
+assert.ok(!fiveScore.warnings)
+const midiAlto=fiveNotes.filter(n=>n[1]===3)
+const scoreAlto=fiveScore.setUpAudio().tracks[0].filter(n=>n.cmd==="note")
+assert.equal(scoreAlto.length,466)
+for(const [i,n] of scoreAlto.entries()){
+ assert.equal(n.pitch-9,midiAlto[i][2])
+ assert.ok(Math.abs(n.start*4-midiAlto[i][0]/192)<=.125)
+}
+for(let i=1;i<=184;i++){
+ item=fivePart(i,i)
+ assert.equal(timeline().length,5)
+ for(const [k,notes] of item.midiSteps)for(const e of notes)assert.ok(k/24+e.delay+e.duration<=5.00001)
 }
 const five=versionsBySong.get("take-five")
 assert.equal(catalog.find(s=>s.id==="take-five").vocal,false)
@@ -271,6 +289,30 @@ tone=(time,f,d,v)=>{
  if(f>100&&f!==1050&&f!==720)played++
 }
 brush=()=>{}
+// Ustawienia podkładu nie mogą przywracać wyciszonej partii ucznia.
+const originalTone=tone,originalBrush=brush
+function fiveMix(mode,channels){
+ item=fivePart(12,16,channels)
+ track=timeline()
+ testMode=mode
+ const count={bass:0,alto:0,piano:0,drums:0}
+ tone=(t,f,d,v,type)=>{
+  assert.ok([t,f,d,v].every(Number.isFinite)&&d>0)
+  if(type==="triangle")count[f<hz(50)?"bass":"alto"]++
+  if(type==="sine"&&f!==720&&f!==1050&&f!==62)count.piano++
+ }
+ brush=()=>count.drums++
+ for(let i=0;i<track.length*ticksPerBeat;i++)schedule(i/ticksPerBeat,i/ticksPerBeat)
+ return count
+}
+const mix=fiveMix(0)
+assert.ok(mix.bass&&mix.alto&&mix.piano&&mix.drums)
+assert.deepEqual(fiveMix(2),{...mix,alto:0})
+assert.deepEqual(fiveMix(2,{1:true}),{bass:mix.bass,alto:0,piano:0,drums:0})
+assert.deepEqual(fiveMix(3),{bass:0,alto:0,piano:0,drums:0})
+tone=originalTone
+brush=originalBrush
+testMode=0
 const originalPiano=piano
 for(item of levels.slice(94).flatMap(l=>l.items).filter(x=>x.focusNote!==undefined)){
  const events=timeline().events

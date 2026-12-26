@@ -353,6 +353,7 @@ function schedule(k,t,starting=false){
  const b=Math.round((k%track.length)*ticksPerBeat)/ticksPerBeat,e=atBeat(b),pos=Math.round((e.pos+b-e.start)*ticksPerBeat)/ticksPerBeat
  if(k%pulse===0)tone(t,pos===0?1050:720,.08,.23,"sine",true,false,clickBus)
  if(mode===3)return
+ if(item.midiSteps)return playFive(t,d,b,mode)
  if(item.vocalTrack){
   if(pos%.5===0)vocalBacking(t,d,e.bar,pos)
  }else if((item.section>=2||item.harmony)&&Number.isInteger(k))backing(t,d,e.bar,pos)

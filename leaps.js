@@ -4,7 +4,7 @@
  function loop(page,label,key,meter,music,hint,unit=4,tempo){
   const count=music.split("|").length
   const range=count===1?"takt 1":"takty 1–"+count
-  return {fullStudy:page<=106||page===112,...task(1,label+" · s. "+page+" · "+range,0,hint,abc(music)),key,meter,unit,sourcePage:page,tempo,group:2}
+  return {fullStudy:page<=106||page===112,...task(1,label+" · s. "+page+" · "+range,0,hint,abc(music)),key,meter,unit,sourcePage:page,tempo,group:label.includes("wariacja II ·")||label.endsWith("wariacja II")?1:2}
  }
  function stage(title,tempo,key,low,high,parts,name,notes,chords,aim,answer,style="smooth",meter=4,voice="piano"){
   const sound={key,unit:4},score={...sound,meter},music=abc(notes)
@@ -105,28 +105,85 @@
   ].join("|"),"Podnieś tempo o 4 BPM po trzech równych próbach.",4,48)
  ],"Między nutami","D3z|{GABd}B2z|A3z|{dcBA}D2z",D,"Odetchnij po długim tonie i wejdź krótką grupą.","Zagraj jedną grupę czterech szesnastek pomiędzy długimi nutami.")
  stage("Etiuda · tryl i dynamika",80,"C","G","g",[
-  loop(107,"Ćw. 235 · Allegro non troppo","C",6,"!p!([gecA GAc e .g.c'.a.g])|[(fd)]!accent!d2\"^tr\"B2[AE]","Na początku rozszerzaj łuk. W drugiej części porównaj tryl z rozpisanym wzorem.",8),
-  loop(107,"Ćw. 235 · drugi takt z rozwiniętym trylem","C",6,"[(fd)]!accent!d2{BcBc BcBc}[AE]","Zachowaj czas H przy szybkim ruchu palców. Dokończ stronę, pilnując zmian głośności.",8)
+  loop(107,"Ćw. 235 · Allegro non troppo","C",6,[
+   "!p!([gecA GAc e .g.c'.a.g])|[(fd)]!accent!d2\"^tr\"B2[AE]|[GDD F]\"^tr\"A[A G A G .F ^D]|[EGcA eg =d a g .d'.b.f]",
+   "[egagec AFDB,DB]|[AG]E2\"^tr\"e2[cA]|[GBegeB ^fe^dcB^D]|[EBG^F].E[z=F=D_A]z",
+   "[G_EG_B c B=A _e g c G]z/2|[_b a c'b _e'd' b g b a _a =e]|[g c f =A _e G _E F]c[^c]z/2|[c_BFE F B ^c d g .f]._B",
+   "[_ed d G =c _B]{A^G}[.A=G]z3/2|[^FD F A d c _B ^F B d]^g|[_B G B d g =f =e c .e.g] .c'|[c'_a _g b f d g d _B d B F]",
+   "[D F _B d f _b d'_b f d .c .F]|[_B_G_E G] .c[A^F^CE].A|[_B c =d =f]_b _B z2|[g f _e c _B c e c]B\"^tr\"G",
+   "[_E G]_B[_A.G]=E[F z .c.d]|[_e g _b c'_e'd' c'b _a g f _B]|[g_e c _B G B G F _D .c].e|g3/4{_b}[._a =e f c =B .c] ._e z",
+   "[d c _B _A ^F A G ^F =G ^A]z|[=B ^D^F^A ^c ^e ^d ^f ^d ^G .c .d]|[^f ^a ^c'^d' c'b](3[a^g^^f].g[=d ^c]|[.b .^a .^g .^f .=f .^e^d ^c].f[^E ^F]",
+   "[^C ^D^F^A ^c^d ^f ^a ^d'^c'=d'c']|^f2^A3/4{^G}^F[z ^e f ^g]|[b ^a ^^g a b a ^g ^f ^^c ^d ^e .f]|A3/2[B^c=d]\"^tr\"^F{^EF}B{A}z/4",
+   "[^D ^F A ^d =d =c F A c ^d ^f ^e]|[^g ^f ^e ^^d ^c =c B ^^G ^A ^c] ^c'|(3[^a ^c'^g]=g(3[a ^f =b](3[^e^g=e]=d2|(3[^d^f=d](3[^c e =c](3[_e A c]_B_A2",
+   "[D^F^A d=B ^c d F A ^d] (3[e f g]|[a c'a e^g f]E{^F A}B[z]"
+  ].join("|"),"Rozszerzaj łuk. W drugiej części porównaj tryl z rozpisanym wzorem. Sprawdź znaki chromatyczne na s. 107.",8),
+  loop(107,"Ćw. 235 · drugi takt z rozwiniętym trylem","C",6,"[(fd)]!accent!d2{BcBc BcBc}[AE]","Zachowaj czas H przy szybkim ruchu palców. Wróć do pełnej pętli z poprzedniego zadania.",8)
  ],"Jeden błysk","!p!CEG2|A2c2|!mf!{dede}d2B|c3z",C,"Wzmocnij linię tylko do początku trzeciego taktu.","W całej czterotaktowej frazie ozdób jedną nutę.")
  stage("Etiuda · wspólne zakończenie",72,"C","D","d",[
-  loop(108,"Ćw. 235 · ciąg dalszy","C",6,"[(=GDG_BGB).A.^F].D2|[(Acd^da).g ^fd]A=d","Zagraj przejście od ostatniego wiersza s. 107 do początku s. 108. Połącz z dalszym ciągiem.",8,72),
-  loop(108,"Ćw. 235 · meno mosso","C",6,"=BA3/2[^F ^DE]!tenuto!FB,","Zwolnij na rit. i zatrzymaj fermatę. Zagraj w PDF più vivo do końca etiudy.",8,58)
+  loop(108,"Ćw. 235 · ciąg dalszy","C",6,[
+   "[(=GDG_BGB).A.^F].D2|[(Acd^da).g ^fd]A=d|[c'=e'_d'c'b a ^f g _b a]z|[.f ^c _B A _E _B d _c d ^f]z",
+   "[g e _B G .A .B]G2[D_E]|[=E G ^F A _e c]d G[^F A]|[_B A ^c=e a ^f d_e g_b a_e']|[e'_c'a b ^f d g d _B A F D]",
+   "[_E D =E ^F A _B]A G2"
+  ].join("|"),"Zagraj początek strony piano po zejściu z wysokiego rejestru. Zwolnij przed meno mosso.",8,72),
+  loop(108,"Ćw. 235 · meno mosso","C",6,[
+   "=BA3/2[^F ^DE]!tenuto!FB,|!p![E^G B ^c B .G](3[D G B].e[^d c]|(3[B ^G B](3[e ^g b] [e'^c'b g .e ^c B]z/2|[^g ^f ^c]<^D>e ^d A3/2z",
+   "^c[=B c B ^E] ^F A ^C|[B, =E ^G =c B G] ^D(3[E ^F G](3[A B c]|^F[A c](3[e ^d B] ^G(3[A B c](3[=d e ^f] |{a b c'd'}[e']{=f'e'd'c' b c'b a g b a g f a g f e}z/4",
+   "{b a g f a g f e g f e d f e d c e d c B d c B A}|{G F ^C D E F G A B =c d e D E F G A B c d e g a c'}|{a g e c}[cz]zz3"
+  ].join("|"),"Przy più vivo przyspiesz dopiero po opanowaniu palcowania. Ostatnie grupy nieregularne mają uproszczony rytm.",8,58)
  ],"Wspólny znak","(CEGc)|f2c2|[GBdf]d2|!accent!c2zz",C,"Zakończ razem z fortepianem. Powtórz pętlę odrobinę szybciej.","Podnieś tempo między pętlami. Zostaw dwie miary ciszy na końcu.")
- const theme="!mf!z3z2c'|d'2c'b2a|(!tenuto!ba2)zab|c'2=bd'2c'|b3-bzc'"
  stage("Karnawał wenecki · temat i wariacja I",84,"F","c","c'",[
-  loop(108,"Ćw. 236 · temat","F",6,theme,"Po pięciu ósemkach ciszy zagraj przedtakt. Kontynuuj temat do poco animato.",8),
-  loop(108,"Ćw. 236 · wariacja I","F",6,"!mf![(d'c') .=b.c'.d'.c' (_ba).^g.a.c'.b]|.gz[.c'.b].g z[.g.a]","Przy powrocie do tematu usłysz mocne punkty pod drobnymi nutami. Dokończ na s. 109 przed wariacją II.",8)
+  loop(108,"Ćw. 236 · temat","F",6,[
+   "!mf!z3z2c'|d'2c'b2a|(!tenuto!ba2)zab|c'2=bd'2c'",
+   "a3-azc'|f'2c'c'3/2[b]a|(!tenuto!bg2)zga|b2=bd'2c'",
+   "f3-fzc'|c'b a a g f|!tenuto!fe2zga|b2=bd'2c'",
+   "a3-azc'|c'b a a g f|!tenuto!fe2zga|b2=bd'2c'",
+   "f3-fzc'"
+  ].join("|"),"Po pięciu ósemkach ciszy wejdź przedtaktem. W drugiej części zwolnij przy poco rit.",8),
+  loop(108,"Ćw. 236 · wariacja I","F",6,[
+   "!mf![(d'c') .=b.c'.d'.c' (_ba).^g.a.c'.b]|.gz[.c'.b].g z[.g.a]|[(b g).e.g.b.=b (d'c').b.c'.d'.c']|.az[c'c].azc'",
+   "[(d'c').=b.c'.a.c' (f'c')._b.a.c'.b]|.gz[C.b].gz[.g.a]|[(b g).e.g.b.=b (d'c').b.c'.d'.c']|.gz[c'c]f'zc'",
+   "[c'c c'b e b a e a g c g]|[f e g f c'f e c g c a c]|[b g e g b =b d'c'b c' c c']|[a f c A c f]a[.A.c.f.a]",
+   "[c' e c'b e b a e a g c g]|[f e g f c'f e c g c a c]|[b g e g b =b d'c'b c'd'c']|[f B a f b a]f' z2"
+  ].join("|"),"Rozpocznij lekko. Od poco più vivo utrzymuj równy ruch szesnastek. Ostatnią nutę zatrzymaj na fermacie.",8)
  ],"Kanały","c2A|B2d|e2c|f3",F,"Zaśpiewaj początek każdej miary.","Zmień podział rytmiczny, zachowując pierwszą nutę każdego taktu.","waltz",3)
  stage("Karnawał wenecki · wariacja II",56,"F","A","a",[
-  loop(109,"Ćw. 236 · wariacja II","F",6,"({dcBA})({agfe dcBA})({BAGF})({agfe dcBA})","Każda czwórka trzydziestodwójek mieści się w jednej ósemce. Zacznij bardzo wolno.",8),
-  loop(109,"Ćw. 236 · wariacja II · kolejna figura","F",6,"({GABc d cBA GFED})({C B,CD})({ED EF})({G^FG A})","Zagraj drugi takt bez przyspieszania na dole skali. Dokończ wariację do fermaty.",8)
+  loop(109,"Ćw. 236 · wariacja II","F",6,[
+   "({dcBA})({agfe dcBA})({BAGF})({bagf edcB})|({GABc d cBA GFED})({C B,CD})({ED EF})({G^FG A})|{BAG=F EFGA GF A=B dcBc gfed cBdc}|{agfe dcBA ^GAcA FCDE F^GAB}[c]{zc}",
+   "{dcBA c'bag fedc BAGF bagf edcB}|{GABc dcBA GFED CB,CD EDEF G^FGA}|{BAGF EFGA BAB=B dcBc gfed c_BAG}|{F^FG^G AB=Bc ^cd^de}f2c"
+  ].join("|"),"Każda czwórka trzydziestodwójek mieści się w jednej ósemce. Zacznij bardzo wolno.",8),
+  loop(109,"Ćw. 236 · wariacja II · kolejna figura","F",6,[
+   "{c'b ag fe dc B A G F a g fe d c B A G F E D}|{fe ba gf ed c B A _A}G G =A|{B=Bc^c d^de=f ^fg^ga b^de=f ^fg^ga b=bd'c'}|{a_ag_g f e _e d ^c=c=B_B}A{A c d e f g a b}",
+   "{c'b ag fe dc B A G F a g fe d c B A G F E D}|{fe ba gf ed c B A _A}G G =A|{B=Bc^c d^de=f ^fg^ga b^de=f ^fg^ga b=bd'c'}|{f^fg^g a b =b c'^c'd'^d'e'}f'2g"
+  ].join("|"),"Przy chromatycznych dojściach nie przyspieszaj. Zatrzymaj ostatnie dwa dźwięki.",8)
  ],"Odpowiedź w ruchu","A3|B3|{cdef}ec|f3",F,"Porównaj długie nuty z drobną odpowiedzią.","Wprowadź krótki przebieg na pierwszej mierze.","waltz",3)
  stage("Karnawał wenecki · wariacja III",56,"F","c","a",[
-  loop(110,"Ćw. 236 · wariacja III","F",3,"<ga>({g^fg c'})e({e^de g})|{(ce).g.a (gf).e.f}d'3/4{c'}","Zagraj przednutki lekko. Na kolejnym powrocie utrzymaj rytm tematu i dokończ do wariacji IV.")
+  loop(110,"Ćw. 236 · wariacja III","F",3,[
+   "<ga>({g^fg c'})e({e^de g})|{(ce).g.a (gf).e.f}d'3/4{c'}|b{bg^ga =gfdc}|B{B^G A^A B^c d=f}",
+   "b3/4{a}a g|{g^fg^ga=ag=f e^de g}|c{cA ce} {GcEG}|[C]{GAB.c.d.e g^fg e}",
+   "{e'e'^d'e' b c'^f g f c ^F G}|{B ^c d e}b3/4{a}z|{g=f e f g f d B}z|GBc",
+   "<f>{e d e f}[.b .a .g .f]|e2<ge>d|d{dcde ag e c}|c'2g",
+   "{gafg}[.g.c'.f.c']|{efe^d}[.e.c'.=d.c']|c{c^FG B c^d e c}|b3/4{a}g3/4{f}d",
+   "{ded^c}[.d.B]!tenuto!e|{fgfe}[.f.B]!tenuto!a|{a g ^f=f}e{e^def}|{c e G c}E3/2[G]",
+   "{gag^f}[.g.e'.=f.d']|{ef e^d}[.e.c'.=d a]|g{c d B c G e c a}|b3/4{a}{gfe f}d'",
+   "{ded^c}[.d.B e]{g^f}|{=f g f e}[.f.B .a g]|c{c d e f ^f g a b}|c'3/2[c'z f]"
+  ].join("|"),"Zagraj przednutki lekko. Przy każdym powrocie wskaż dźwięki tematu.")
  ],"Powrót ozdoby","<GB>A2c|d2B|<de>c2G|F3",F,"Zagraj raz bez przednutek, raz z nimi.","Ozdób powrót motywu jednym sąsiednim dźwiękiem.","waltz",3)
  stage("Karnawał wenecki · wariacja IV",52,"F","E","e",[
-  loop(110,"Ćw. 236 · wariacja IV","F",3,"(a3/4{g})({ecGE Gceg})|(f3/4{e})({dBGE DGBd})","Zachowaj proporcję rytmu punktowanego. Zagraj do końca s. 110."),
-  loop(111,"Ćw. 236 · ciąg dalszy wariacji IV","F",3,"({gecG EGce})!tenuto!f","Zacznij od górnej nuty. Połącz ostatni system poprzedniej strony z finałem na s. 111.")
+  loop(110,"Ćw. 236 · wariacja IV","F",3,[
+   "(a3/4{g})({ecGE Gceg})|(f3/4{e})({dBGE DGBd})|e3/4{f}{gecA ceg^g}|a3/4{g}{ecGE Gceg}",
+   "c'3/4{g}{ecGE Gceg}|f3/4{e}{dBGE DGBd}|e3/4{f}{gecA ceg^g}|a3/4{g}{cGFA}[Cz]",
+   "{gecG EGce}!tenuto!f|{ecGE CEGc}!tenuto!d|{cEGd cGE C A F E C}|C{C E C E G A B d}",
+   "{fdBA F A B d f d f^f}|{agfd BGBd a g f B}|e{e^def g e c G}|C{C G A B d f g a}"
+  ].join("|"),"Zachowaj proporcję rytmu punktowanego, następnie zagraj równo grupy szesnastek."),
+  loop(111,"Ćw. 236 · ciąg dalszy wariacji IV","F",3,[
+   "({gecG EGce})!tenuto!f|{ecGE CE G c}!tenuto!d|{cEGd cGEC A F E C}|C{C E C E G A B d}",
+   "{fdBA F A B d f d f^f}|{agfd BGBd a g f B}|c{cGce g c e g}|c'[c'z]c'",
+   "d'3/4{c'}{a f c A c f a c'}|b3/4{a}{g e c B G B c e}|f3/4{a}{b g e c g a b =b}|d'3/4{c'}{a f c A c f a c'}",
+   "f'3/4{c'}{a f c A c f a c'}|b3/4{a}{g e c B G B c e}|g3/4{a}{b a c'=b}d'3/4{c'}|{f c A c f c f a c'a f a}",
+   "[g]{d'c'b a g f e c A F}|{f c A c f c f a c'a f a}|[g]{d'c'b a g f e c A F}|[F]{G A B c d e f g ^g a}",
+   "[A]{B c d e f g ^g a b c'}|[c]{d^d e f g a b c'd'e'}|[.e']{.c'.c'}[a f]{.c.c}[A]|F F F",
+   "F3-|Fzz"
+  ].join("|"),"Połącz przebiegi z poprzednią stroną. Zakończ na F i utrzymaj dźwięk przez kreskę.")
  ],"Osiem taktów","Acf|d2B|Gce|f3|[Ac]fa|[gf]dB|cBG|F3",F+" "+F,"Zapamiętaj pierwsze cztery takty i ich przekształcenie.","Na początku kolejnej pętli wróć do tematu razem z pianistą.","waltz",3)
  const slide=(a,b)=>'("^gliss."'+a+b+')'
  const targets=["e","f","^f","g","^g","a","^a","b","c'","^c'"]

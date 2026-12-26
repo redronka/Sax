@@ -2,7 +2,7 @@
 
 ## Take Five
 
-[Materiał do ćwiczeń](https://www.youtube.com/watch?v=DQLkR0pzsRc) · Paul Desmond. Poziomy 54 i 56 udostępniają osobne pętle z dwóch zrzutów ekranu. Poziom 65 łączy wszystkie 20 dźwięków. Pierwszą frazę wskazuje podpis na drugim obrazie. Równe ćwierćnuty, oktawy i tempa przyjęto do ćwiczenia. Dopełnienie pauzami dotyczy tylko osobnych pętli. W Finale można wpisać własne akordy koncertowe do czterech taktów. Oryginalny rytm, harmonia i reszta utworu pozostają do opracowania.
+[Materiał do ćwiczeń](https://www.youtube.com/watch?v=DQLkR0pzsRc) · Paul Desmond. Poziomy 54 i 56 udostępniają osobne pętle z dwóch zrzutów ekranu. Poziom 65 łączy wszystkie 20 dźwięków. Pierwszą frazę wskazuje podpis na drugim obrazie. Równe ćwierćnuty, oktawy i tempa przyjęto do ćwiczenia. Dopełnienie pauzami dotyczy tylko osobnych pętli. W Finale można wpisać własne akordy koncertowe do czterech taktów. Osobno w Finale działa wersja z prywatnego pliku Take-Five-1.mid. Pominięto pusty pierwszy takt. Przyjęto metrum 5/4. Rytm zapisu na alt Es w c-moll zaokrąglono. Odsłuch korzysta z czasów wejść, długości i dynamiki nut MIDI przy rozdzielczości 192 impulsów na ćwierćnutę. Kanały 2, 3 i 10 to bas, fortepian i perkusja, a kanał 4 to alt. Brzmienia syntetyzuje przeglądarka. W trybie „Zagraj sam” grają tylko wybrane instrumenty podkładu.
 
 ## Marsz Imperialny
 

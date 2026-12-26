@@ -5,7 +5,7 @@ Porównanie numerów, odsyłaczy i długości zapisu kursowego dla 141-stronicow
 - PDF 96 kończy się na stronie drukowanej 84. PDF 97 otwiera stronę 89. Brakuje dalszej części nr 206 oraz nr 207–208.
 - PDF 140 kończy partyturę w trakcie nr 256 na stronie drukowanej 132. PDF 141 to wykaz publikacji. Brakuje dalszej części nr 256 i numerów 257–264.
 - Poziom 1 wprowadza fragmenty nr 1 i 7. W powtórce są pełne wersje z poziomu 2. Połączono kierunki nr 26–32 oraz grupy taktów nr 211–230. Nr 38 uzupełniono z 10 do 32 taktów.
-- Liczba taktów to suma długości zapisów przeznaczonych do gry w powtórce. Może zawierać rozpisane repetycje, alternatywne wykonania i osobne fragmenty. Nr 39–205, 209–234, 237–238 i 240–241 mają roboczy zapis do gry. Wymagają porównania wysokości, rytmu, powtórek i artykulacji ze skanem. W nr 41 końcówka pierwszego wiersza jest słabo czytelna. Tryle 209–210 rozpisano jako pętle. W nr 211–230 dodano zakończenia, pominięto część drobnych wariantów artykulacyjnych. W nr 237–238 odsłuch odtwarza dźwięki graniczne glissanda. Nr 235–236, 239 i 242–255 nadal wymagają sprawdzenia i uzupełnienia. Czytnik otwiera odpowiednią stronę prywatnego pliku.
+- Liczba taktów to suma długości zapisów przeznaczonych do gry w powtórce. Może zawierać rozpisane repetycje, alternatywne wykonania i osobne fragmenty. Nr 39–205, 209–234, 237–238 i 240–241 mają roboczy zapis do gry. Wymagają porównania wysokości, rytmu, powtórek i artykulacji ze skanem. W nr 41 końcówka pierwszego wiersza jest słabo czytelna. Tryle 209–210 rozpisano jako pętle. W nr 211–230 dodano zakończenia, pominięto część drobnych wariantów artykulacyjnych. W nr 237–238 odsłuch odtwarza dźwięki graniczne glissanda. Nr 235–236, 239 i 242–255 mają rozszerzone, robocze przebiegi do ćwiczenia. Wymagają kontroli z PDF. W szybkich przebiegach, szczególnie w nr 235–236, występują uproszczenia rytmu i ozdobników. Powtórki, kody i warianty mogą wymagać ręcznego powrotu do wskazanego miejsca. Liczba taktów obejmuje też dopełnienia pauzami i warianty ćwiczebne. Czytnik otwiera odpowiednią stronę prywatnego pliku.
 
 | Nr | Poziom | Strony startowe PDF | Takty w kursie | Dostępność |
 |---:|---|---|---:|---|
@@ -243,27 +243,27 @@ Porównanie numerów, odsyłaczy i długości zapisu kursowego dla 141-stronicow
 | 232 | 106 | 113 | 80 | Zapis roboczy |
 | 233 | 107 | 114 | 34 | Zapis roboczy |
 | 234 | 107 | 114 | 16 | Zapis roboczy |
-| 235 | 108, 109 | 115, 116 | 6 | Zapis kursowy i PDF |
-| 236 | 110, 111, 112, 113 | 116, 117, 118, 119 | 14 | Zapis kursowy i PDF |
+| 235 | 108, 109 | 115, 116 | 59 | Zapis roboczy |
+| 236 | 110, 111, 112, 113 | 116, 117, 118, 119 | 123 | Zapis roboczy |
 | 237 | 114 | 120 | 25 | Zapis roboczy |
 | 238 | 114 | 120 | 9 | Zapis roboczy |
-| 239 | 116, 117, 118 | 124, 125 | 29 | Zapis kursowy i PDF |
+| 239 | 116, 117, 118 | 124, 125 | 121 | Zapis roboczy |
 | 240 | 119 | 125 | 35 | Zapis roboczy |
 | 241 | 119 | 126 | 32 | Zapis roboczy |
-| 242 | 120 | 126 | 4 | Zapis kursowy i PDF |
-| 243 | 120 | 127 | 4 | Zapis kursowy i PDF |
-| 244 | 121 | 128 | 2 | Zapis kursowy i PDF |
-| 245 | 121 | 128 | 4 | Zapis kursowy i PDF |
-| 246 | 122 | 129 | 14 | Zapis kursowy i PDF |
-| 247 | 123 | 130 | 5 | Zapis kursowy i PDF |
-| 248 | 123 | 130 | 4 | Zapis kursowy i PDF |
-| 249 | 124 | 131 | 6 | Zapis kursowy i PDF |
-| 250 | 124 | 132 | 4 | Zapis kursowy i PDF |
-| 251 | 125 | 133 | 10 | Zapis kursowy i PDF |
-| 252 | 126 | 134, 135 | 11 | Zapis kursowy i PDF |
-| 253 | 127 | 135 | 26 | Zapis kursowy i PDF |
-| 254 | 128 | 136 | 4 | Zapis kursowy i PDF |
-| 255 | 128 | 136, 137 | 4 | Zapis kursowy i PDF |
+| 242 | 120 | 126 | 54 | Zapis roboczy |
+| 243 | 120 | 127 | 40 | Zapis roboczy |
+| 244 | 121 | 128 | 37 | Zapis roboczy |
+| 245 | 121 | 128 | 14 | Zapis roboczy |
+| 246 | 122 | 129 | 43 | Zapis roboczy |
+| 247 | 123 | 130 | 41 | Zapis roboczy |
+| 248 | 123 | 130 | 46 | Zapis roboczy |
+| 249 | 124 | 131 | 34 | Zapis roboczy |
+| 250 | 124 | 132 | 40 | Zapis roboczy |
+| 251 | 125 | 133 | 48 | Zapis roboczy |
+| 252 | 126 | 134, 135 | 97 | Zapis roboczy |
+| 253 | 127 | 135 | 37 | Zapis roboczy |
+| 254 | 128 | 136 | 29 | Zapis roboczy |
+| 255 | 128 | 136, 137 | 43 | Zapis roboczy |
 | 256 | 129 | 138, 139, 140 | 55 | Urwany zapis w PDF |
 | 257 | — | — | 0 | Brak w pliku |
 | 258 | — | — | 0 | Brak w pliku |

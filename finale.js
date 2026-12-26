@@ -112,7 +112,15 @@ $("fiveForm").onsubmit=e=>{
  catch{$("fiveStatus").textContent="Akordy są dostępne do zamknięcia strony."}
  openArrangement(fiveEntry)
 }
+$("fiveMidi").onsubmit=e=>{
+ e.preventDefault()
+ const a=+$("fiveFrom").value,b=+$("fiveTo").value
+ openArrangement(fivePart(Math.min(a,b),Math.max(a,b),{
+  1:$("fiveBass").checked,2:$("fivePiano").checked,9:$("fiveDrums").checked
+ }))
+}
 function showSong(s){
+ $("fiveMidi").hidden=s.id!=="take-five"
  $("fiveForm").hidden=s.id!=="take-five"
  selectedSong=s.id
  const vocal=vocalSelected(s)
@@ -120,7 +128,7 @@ function showSong(s){
  if(!$("maryi").hidden)previewMaryi()
  const score=vocal?s.vocalScore:s.score
  const plan=$("scorePlan")
- plan.hidden=!!(s.textbook||s.custom||score||!$("maryi").hidden)
+ plan.hidden=!!(s.id==="take-five"||s.textbook||s.custom||score||!$("maryi").hidden)
  if(!plan.hidden){
   const parts=vocal?["Zwrotki","Refren","Połączenie części w kolejności nagrania"]:
    s.vocal?["Motywy instrumentalne","Połączenie z melodią wokalu"]:
@@ -174,7 +182,7 @@ function showSong(s){
  $("chooseScore").textContent=pdf?"Zmień PDF":"Dodaj PDF"
  $("deleteScore").hidden=!pdf
  $("scoreFrame").hidden=$("openScore").hidden=!(pdf||score)
- $("scoreStatus").textContent=pdf?pdf.name:!$("maryi").hidden?"Pełny zapis interaktywny znajdziesz powyżej. Możesz też dodać własny PDF.":score?"Pełna partia na saksofon altowy Es":!plan.hidden?"Możesz dołączyć własny PDF.":"Brak pełnej partii w aplikacji. Możesz dołączyć własne nuty."
+ $("scoreStatus").textContent=pdf?pdf.name:s.id==="take-five"?"Pełny zapis MIDI znajdziesz powyżej.":!$("maryi").hidden?"Pełny zapis interaktywny znajdziesz powyżej. Możesz też dodać własny PDF.":score?"Pełna partia na saksofon altowy Es":!plan.hidden?"Możesz dołączyć własny PDF.":"Brak pełnej partii w aplikacji. Możesz dołączyć własne nuty."
  if(pdf||score){
   if(pdf)pdfUrl=URL.createObjectURL(pdf)
   $("openScore").href=pdfUrl||score

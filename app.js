@@ -179,7 +179,7 @@ function loadItem(i,alternative=null,menu=false){
  $("variant").hidden=true
  $("meter").textContent=item.vocalTrack?"6/8":item.signature||item.meter+"/"+(item.unit||4)
  $("voiceTools").hidden=!item.vocalTrack
- $("tempo").max=item.vocalTrack?240:140
+ $("tempo").max=item.vocalTrack||item.midiSteps?240:140
  for(const control of $("voiceTools").children)control.hidden=panel!=="maryi"&&control.id!=="voiceMix"
  if(panel==="maryi"){
   $("voiceKey").value=item.keySignature
@@ -238,7 +238,7 @@ function loadItem(i,alternative=null,menu=false){
  $("title").textContent=item.title
  $("hint").textContent=item.hint
  if(item.section===1)studyActions()
- $("mode").selectedIndex=panel==="revision"&&item.section===1?0:item.section>=2||item.harmony?1:3
+ $("mode").selectedIndex=item.section===1&&(panel==="revision"||isWorkingDraft(studyNumber(item)))?0:item.section>=2||item.harmony?1:3
  reset()
 }
 function reset(){
@@ -602,7 +602,7 @@ $("metronome").onchange=()=>{
 }
 function changeTempo(v){
  const resume=playing;stop()
- bpm=Math.min(item.vocalTrack?240:140,Math.max(35,Math.round(v)||lesson.tempo))
+ bpm=Math.min(item.vocalTrack||item.midiSteps?240:140,Math.max(35,Math.round(v)||lesson.tempo))
  $("tempo").value=bpm
  display()
  if(resume)start()
