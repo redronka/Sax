@@ -6,7 +6,7 @@
   const count=notes.split("|").length
   const range=count===1?"takt "+first:"takty "+first+"–"+(first+count-1)
   return {...task(1,"Ćw. "+no+" · "+name+" · s. "+page+" · "+range,0,hint,abc(notes)),
-   exercise:no,key,unit:4,meter,sourcePage:page,tempo,group:2}
+   exercise:no,fullStudy:no===240||no===241,key,unit:4,meter,sourcePage:page,tempo,group:2}
  }
  function part(title,notes,chords,style,hint,extra={}){
   const harmony=chords.split(" ")
@@ -66,9 +66,33 @@
   row(17,"Rhythm and blues","D","c3/2[c]dc|BABc","Zostaw czas na dłuższe pierwsze C.")
  ],"B","Dwie odpowiedzi","[zG]GB[dB]|A[GA]c2|[Gz]B[dc]B|c2Gz",home,"rock","Odpowiadaj basowi. Najpierw graj ćwierćnuty, potem synkopy.","bass")
 
+ const foxOpening=[
+  "[z].g[(eg_gfe]|[g^ceg_b].a)[z]",
+  "[_tf].f[(dfe_ed)]|[f(_ag)(f-][f)]~f[z]|[z].e[(ce_edc]",
+  "[ecd^de].a)[z]|[z(d^degade]"
+ ].join("|")
+ const foxStudy=[
+  "!mf!"+foxOpening,"[g)]!f!~g3/2(_a3/4{_e}[ag)]",
+  foxOpening,"c)!f![z(~aa)]~g3/2|f3/2[(Acdfg)]|[_ta].a[_ta-]a2",
+  "g3/2[(egae)~g-]|[g]~g[z]z2|[z(ABc)f]f[f]",
+  "[e^f^g(a-]T a2)|[(ABcd)e]e3/2|[(defg)a]~g3/2",
+  "!mf!"+foxOpening,"[c)]~e[(~gg)]~^g3/2|~a2~b2|(d'c'3-|!ff!c')[~_e'~d'-]!fermata!d'2"
+ ].join("|")
+ const swingOpening=[
+  "(B3/4{d}g3/4{f}[_te)]Md[(B-]|B3/4{d}g3/4{f}e3/2[d]",
+  "B3/4{d}g3/4{f}e3/4{d}e3/4{d}|ed3/4{A)}z[z(d-]",
+  "d3/4{e}f3/4{g}[a]a3/2)|(c3/4{d}e3/4{f}[_tg)]Mg[z]"
+ ].join("|")
+ const swingExit="(d3/4{e}d3/4{e}[f)za(g]"
+ const swingStudy=[
+  "!mf!"+swingOpening,"(d3/4{e}d3/4{c}[B)z^AB-]|B3z",
+  swingOpening,swingExit,"g2-[g)z](G|c2de|g2)MaMb|_ta[gd-]d2-",
+  "dz(gb|a[ge-]e2-|efge|a4-|a2[a)z]z",
+  swingOpening,swingExit,"g3)z"
+ ].join("|")
  dance("Fox i swing",86,[
-  excerpt(240,117,"Fox moderato","C","[z]!mf!.g[(eg_gfe]|[g^ceg_a].a)[z]|[_tf].f[(df e_ed)]","Po pierwszym skoku zagraj Ges, potem Cis i As. Po każdym oddechu zachowaj tempo."),
-  excerpt(241,118,"Swing","G","!mf!(B3/4{d}g3/4{f}[_te)]Md[B-]|B3/4{d}g3/4{f}e3/2[d]","Przetrzymaj H przez kreskę. Zaznacz różnicę między tenuto i krótkim D.")
+  excerpt(240,117,"Fox moderato","C",foxStudy,"Po pierwszym skoku zagraj Ges, potem Cis i B. Repetycja jest rozpisana. Przy drugim przejściu zmień zakończenie i zachowaj puls do fermaty."),
+  excerpt(241,118,"Swing","G",swingStudy,"Przetrzymaj H przez kreskę. Zaznacz różnicę między tenuto i krótkim D.")
  ],"d","Cztery za cztery","[zD]FA[cA]|B[Gd]Bz|EG[cd]e|d2c2",turn,"swing","Odpowiedz gitarze swoim czterotaktowym zdaniem.","guitar",4)
  dance("Boogie i rumba",82,[
   excerpt(242,118,"Tempo boogie","A","!mf!!<(!a4!<)!|Me_tc_t^d[(e=g-]|=g4-|[=g)] [z]zz2","Wejdź na A ślizgiem od dołu. Po wzroście głośności skróć E. Zostaw całą pauzę po G."),

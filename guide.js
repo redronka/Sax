@@ -1,6 +1,7 @@
 // Numeracja druku pomija 12 stron wstępnych. Po s. 84 brakuje czterech stron.
 const pdfNumber=p=>p+(p>=89?8:12)
 const studyNumber=x=>x.author||x.title.startsWith("Przed ")?0:Number(x.title.match(/ćw\. (\d+)/i)?.[1]||0)
+const hasFullStudy=x=>x.fullStudy||(studyNumber(x)>0&&studyNumber(x)<=32)
 function printedPage(x){
  const n=studyNumber(x)
  return x.sourcePage||Number(x.title.match(/· s\. (\d+)/)?.[1])||
@@ -23,12 +24,21 @@ function revisionItems(c){
    const joined=n>=26&&n<=32
    const bars=joined?book[n].split("|"):x.bars
    const title=joined?levels[i].title+" · ćw. "+n+" · oba kierunki":x.title
-   const complete=n>0&&n<=38
+   const complete=!!hasFullStudy(x)
    const incomplete=n===206||n===256
-   const label=x.author?"Autorskie":incomplete?"Fragment · brak dalszych stron":complete?"Całość w kursie":"Zapis kursowy · porównaj z PDF"
+   const label=x.author?"Autorskie":incomplete?"Fragment · brak dalszych stron":complete?n<=38?"Całość w kursie":"Przebieg w kursie":"Zapis kursowy · porównaj z PDF"
    result.push({...x,bars,title,complete,incomplete,artist:"Poziom "+(i+1)+" · "+label,
     tempo:x.tempo||levels[i].tempo,originLevel:i,original:x})
   }
+ }
+ for(const study of result){
+  if(!study.ending)continue
+  study.endingStart=study.bars.length
+  study.bars=study.bars.concat(study.ending)
+  study.harmony=study.harmony.concat(study.ending.map(()=>null))
+  study.symbols=study.symbols.concat(study.ending.map(()=>""))
+  study.title=study.title.replace(/–\d+$/,"–"+study.bars.length)
+  study.hint=study.hint.replace(" W powtórce połącz grupy wraz z zakończeniem."," Ostatnie dźwięki zagraj bez podkładu.")
  }
  return result
 }
@@ -69,12 +79,18 @@ function studyActions(){
   b.onclick=action
   $("hint").append(" ",b)
  }
- if(!revision)button(n&&n<=38?"Wykonaj pełne ćwiczenie":"Ćwicz bez limitu",()=>openRevision(c,item))
+ if(item.fullStudy&&n>=39){
+  const note=document.createElement("small")
+  note.textContent=n===41?" Odczyt końcówki pierwszego wiersza jest niepewny.":" Transkrypcja robocza · stałe tempo, oznaczenia i nuty do weryfikacji."
+  $("hint").append(note)
+ }
+ const multiPart=[209,210,231,237].includes(n)
+ if(!revision)button(multiPart?"Ćwicz tę część bez limitu":hasFullStudy(item)?"Wykonaj pełne ćwiczenie":"Ćwicz bez limitu",()=>openRevision(c,item))
  else button("Wróć do lekcji",returnToStudy)
  if(!item.author){
   const short=n===206||n===256
   if(short&&!revision)$("hint").append(" W pliku brakuje zakończenia.")
-  button(short?"Zachowany fragment w PDF":n&&n<=38?"Porównaj z PDF":"Wykonaj pełne ćwiczenie · PDF",()=>readBook(c,item))
+  button(short?"Zachowany fragment w PDF":hasFullStudy(item)?"Porównaj z PDF":"Wykonaj pełne ćwiczenie · PDF",()=>readBook(c,item))
  }
 }
 function readBook(c,current){

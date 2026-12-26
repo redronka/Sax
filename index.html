@@ -145,6 +145,14 @@
    </div>
    <h3>Cel wykonania</h3><p id="goal"></p>
    <div id="external"></div>
+   <form id="fiveForm" hidden>
+    <h3>Własne akordy do obu fraz</h3>
+    <label for="fiveChords">Cztery takty w stroju koncertowym</label>
+    <input id="fiveChords" autocomplete="off" maxlength="160" placeholder="Oddziel takty znakiem |">
+    <small>Wpisz jeden akord na takt lub dwa rozdzielone spacją (3 + 2). Używaj zapisu angielskiego, np. Bb, F#m7, Cmaj7. Puste pole pozostawia sam puls. Zapis dotyczy tej przeglądarki.</small>
+    <button type="submit">Zapisz i zagraj obie frazy</button>
+    <span role="status" id="fiveStatus"></span>
+   </form>
    <div id="related"></div>
    <h3 id="scoreLabel">Moje nuty na alt Es</h3>
    <p id="scoreStatus"></p>

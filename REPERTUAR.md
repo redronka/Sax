@@ -1,5 +1,9 @@
 # Zagraj coś dla siebie
 
+## Take Five
+
+[Materiał do ćwiczeń](https://www.youtube.com/watch?v=DQLkR0pzsRc) · Paul Desmond. Poziomy 54 i 56 udostępniają osobne pętle z dwóch zrzutów ekranu. Poziom 65 łączy wszystkie 20 dźwięków. Pierwszą frazę wskazuje podpis na drugim obrazie. Równe ćwierćnuty, oktawy i tempa przyjęto do ćwiczenia. Dopełnienie pauzami dotyczy tylko osobnych pętli. W Finale można wpisać własne akordy koncertowe do czterech taktów. Oryginalny rytm, harmonia i reszta utworu pozostają do opracowania.
+
 ## Marsz Imperialny
 
 John Williams, [The Imperial March (Darth Vader’s Theme)](https://www.youtube.com/watch?v=s3SZ5sIMY6o) z filmu „Imperium kontratakuje”. Oddzielna karta od „Star Wars, Main Title”. Początek frazy oparto na [zapisie Singing Bell](https://www.singing-bell.com/wp-content/uploads/2021/11/Star-Wars-Imperial-March_Glockenspiel_Singing-bell.pdf). Tonacja ćwiczebna a-moll na alcie Es, własna harmonia i podkład. Zapis nie był porównywany ze ścieżką dźwiękową.

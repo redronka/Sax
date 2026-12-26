@@ -145,6 +145,7 @@ function danceBacking(t,d,bar,beat,root,chord){
  }
 }
 function arrangement(t,d,bar,beat){
+ if(bar>=item.endingStart)return
  const {voice,harmony,meter}=item,style=pulseStyle(bar)
  const symbol=harmony[bar],root=midi[notes.indexOf(symbol[0])]-(symbol[1]==="b"?1:0)
  const chord=voicings[symbol.replace(/^[A-G]b?/,"")].map(i=>root+i)
@@ -208,7 +209,33 @@ function arrangement(t,d,bar,beat){
  if(bar>=4||blues)brush(t+d*(blues?.66:.5),.09,.043*gain,true)
  if(last && bar===harmony.length-1)brush(t+d*.75,.14,.08)
 }
+// Akordy opcjonalne, wyłącznie z wpisu użytkownika w stroju koncertowym.
+function readFiveChords(input){
+ if(!input.trim())return null
+ const bars=input.trim().replaceAll("♭","b").replaceAll("♯","#").split("|")
+ if(bars.length!==4)throw Error("Oddziel cztery takty trzema kreskami |.")
+ return bars.map((bar,i)=>{
+  const symbols=bar.trim().split(/\s+/)
+  if(symbols.length>2||!bar.trim())throw Error("W takcie "+(i+1)+" wpisz jeden lub dwa akordy.")
+  return symbols.map(symbol=>{
+   const match=/^([A-G])([b#]?)(.*)$/.exec(symbol)
+   if(!match||!Object.hasOwn(voicings,match[3]))throw Error("Sprawdź akord „"+symbol+"” w takcie "+(i+1)+".")
+   const root=48+({C:0,D:2,E:4,F:5,G:7,A:9,B:11})[match[1]]+({b:-1,"#":1,"":0})[match[2]]
+   return {symbol,tones:[root,...voicings[match[3]].map(v=>root+v)]}
+  })
+ })
+}
+function fivePulse(t,d,bar,beat){
+ const changes=item.changes?.[bar]
+ const chord=beat===0?changes?.[0]:beat===3?changes?.[1]:null
+ if(chord){
+  const length=(changes.length===1?5:beat===0?3:2)*d
+  chord.tones.forEach(n=>piano(t,n,length*.9,.065))
+ }
+ brush(t,.07,beat===0||beat===3?.085:.035,true)
+}
 function backing(t,d,bar,beat){
+ if(item.style==="fivePractice")return fivePulse(t,d,bar,beat)
  if(item.harmony)return arrangement(t,d,bar,beat)
  let seq=chords[level]
  if(item.section===3)seq=[ [chords[0][0]], [chords[1][0],chords[1][1]], [seq[4],seq[2],seq[2],seq[0]] ][level]
@@ -221,6 +248,16 @@ function backing(t,d,bar,beat){
   else tone(t,70,.36,.15,"sine",true)
  }
 }
+function meterAt(exercise,bar){
+ let value=exercise.meter
+ for(const start in exercise.meterChanges){
+  if(+start>bar)break
+  value=exercise.meterChanges[start]
+ }
+ return value
+}
+// Wspólny podział miary dla triol i trzydziestodwójek.
+const ticksPerBeat=24
 function timeline(){
  if(item.vocalTrack)return item.vocalTrack
  const events=[]
@@ -229,7 +266,7 @@ function timeline(){
   const raw=bar.replaceAll('"^gliss."',"!slide!").replace(/"[^"]*"/g,"").replace(/!accent!/g,">")
   let pos=0,triple=0,graces=[],slide=false
   const changes={}
-  for(const [,mark,ornament,tuplet,open,accent,art,token,num,div,tie,close] of raw.matchAll(/!([^!]+)!|\{([^}]+)\}|(\(3)?(\(?)(>?)([.M]?)([\^_=]{0,2}[A-Ga-gkz][,']?)(\d?)(?:\/([24]))?(-?)(\)?)/g)){
+  for(const [,mark,ornament,tuplet,open,accent,art,token,num,div,tie,close] of raw.matchAll(/!([^!]+)!|\{([^}]+)\}|(\(3)?(\(?)(>?)([.M]?)([\^_=]{0,2}[A-Ga-gkz][,']?)(\d?)(?:\/([248]))?(-?)(\)?)/g)){
    if(mark){
     if(mark==="slide")slide=true
     if(mark==="p")levelGain=.42
@@ -262,10 +299,10 @@ function timeline(){
    if(slide){ev.slide=true;slide=false}
    if(graces.length){ev.graces=graces;graces=[]}
    events.push(ev)
-   beat=Math.round((beat+duration)*12)/12
-   pos=Math.round((pos+duration)*12)/12
+   beat=Math.round((beat+duration)*ticksPerBeat)/ticksPerBeat
+   pos=Math.round((pos+duration)*ticksPerBeat)/ticksPerBeat
   }
-  if(pos!==item.meter)throw Error("Niepełny takt "+(b+1)+" w "+item.title)
+  if(pos!==meterAt(item,b))throw Error("Niepełny takt "+(b+1)+" w "+item.title)
   if(item.hold||[1,7,18].includes(item.i)||item.i===22&&bar.includes("H")){
    events.at(-1).duration+=2
    beat+=2
@@ -312,7 +349,7 @@ function schedule(k,t){
   if(item.countBars>1&&mode!==3&&Number.isInteger(k))backing(t,d,0,(k+item.meter*item.countBars)%item.meter)
   return
  }
- const b=Math.round((k%track.length)*12)/12,e=atBeat(b),pos=Math.round((e.pos+b-e.start)*12)/12
+ const b=Math.round((k%track.length)*ticksPerBeat)/ticksPerBeat,e=atBeat(b),pos=Math.round((e.pos+b-e.start)*ticksPerBeat)/ticksPerBeat
  if(k%pulse===0)tone(t,pos===0?1050:720,.08,.23,"sine",true,false,clickBus)
  if(mode===3)return
  if(item.vocalTrack){

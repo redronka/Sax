@@ -13,18 +13,24 @@ const revisions=chapters.flatMap((_,c)=>revisionItems(c))
 const numbers=new Set(revisions.map(studyNumber))
 assert.deepEqual(Array.from({length:264},(_,i)=>i+1).filter(n=>!numbers.has(n)),[207,208,257,258,259,260,261,262,263,264])
 assert.equal(revisions.find(x=>studyNumber(x)===38).bars.length,32)
-assert.equal(revisions.filter(x=>x.complete).length,38)
+assert.deepEqual([...new Set(revisions.filter(x=>x.complete).map(studyNumber))],Array.from({length:241},(_,i)=>i+1).filter(n=>n<206||(n>208&&n<=234)||[237,238,240,241].includes(n)))
 assert.equal(revisions.filter(x=>x.style==="study").length,20)
 for(const x of revisions){
  item=x
+ assert.ok(!x.bars.some(bar=>!bar.trim()||bar.includes("undefined")),x.title)
  const playback=timeline()
- assert.ok(playback.length>=x.bars.length*x.meter,x.title)
+ const expected=x.bars.reduce((sum,_,bar)=>sum+meterAt(x,bar),0)
+ assert.ok(playback.length>=expected,x.title)
  if(x.style==="study")assert.equal(playback.length,x.bars.length*x.meter)
  if(x.author)assert.equal(printedPage(x),null)
  else assert.ok(printedPage(x)>0&&pdfNumber(printedPage(x))<=140,x.title)
  if(x.harmony)assert.equal(x.harmony.length,x.bars.length)
  if(x.symbols)assert.equal(x.symbols.length,x.bars.length)
 }
+const mixed=revisions.find(x=>studyNumber(x)===74)
+assert.deepEqual([0,7,8,23].map(i=>meterAt(mixed,i)),[3,3,2,2])
+item=mixed
+assert.equal(timeline().length,56)
 assert.deepEqual([1,84,89,132].map(pdfNumber),[13,96,97,140])
 assert.deepEqual([...toneLibrary(0).keys()],["long"])
 assert.equal(toneLibrary(2).size,4)
@@ -79,7 +85,7 @@ for(const s of catalog)assert.ok(s.id && s.artist && s.title && (s.video||versio
 assert.ok(catalog.find(s=>s.id==="maryi").vocalVideo)
 for(const s of catalog.filter(s=>s.vocal))assert.ok(s.vocalVideo)
 for(const s of repertoire.flat())assert.ok(catalog.some(c=>c.title===s.title && c.artist===s.artist))
-assert.deepEqual(repertoire.map(list=>list.length),[3,7,8,11,13,14,15,17,18,19,20,20,20])
+assert.deepEqual(repertoire.map(list=>list.length),[3,7,8,11,13,14,16,18,19,20,21,21,21])
 for(const [i,list] of repertoire.entries()){
  const ids=new Set(list.map(s=>s.songId))
  assert.equal(ids.size,list.length)
@@ -105,12 +111,29 @@ for(const [i,list] of repertoire.slice(0,2).entries()){
 for(const s of [...songVersions,rhythmPractice]){
  for(item of s.lessonVersion?[s,{...s,...s.lessonVersion}]:[s]){
   if(!item.vocalTrack){
+   if(item.style==="fivePractice"){
+    assert.equal(item.meter,5)
+    assert.equal(timeline().length,item.bars.length*5)
+    continue
+   }
    assert.equal(item.bars.length,item.harmony.length)
    for(const chord of item.harmony)assert.ok(voicings[chord.replace(/^[A-G]b?/,"")])
   }
   assert.equal(timeline().length,item.bars.length*item.meter)
  }
 }
+const five=versionsBySong.get("take-five")
+assert.equal(catalog.find(s=>s.id==="take-five").vocal,false)
+const tones=[58,63,66,68,69,70,69,68,66,58,61,63,61,58,56,58,65,63,61,63]
+for(const [i,expected] of [tones.slice(0,9),tones.slice(9),tones].entries()){
+ item=five[i]
+ assert.deepEqual(timeline().events.filter(e=>e.n!=="z").map(e=>e.grip[0]),expected)
+ assert.ok(item.url.endsWith("DQLkR0pzsRc"))
+}
+assert.equal(readFiveChords(""),null)
+assert.throws(()=>readFiveChords("C|C|C"))
+assert.throws(()=>readFiveChords("C|H|C|C"))
+assert.deepEqual(readFiveChords("C|C|C|C F#m7")[3][1].tones,[54,57,61,64])
 const march=versionsBySong.get("imperial")
 assert.deepEqual(march.map(v=>[v.from,v.bars.length,v.tempo]),[[6,4,56],[14,2,64],[48,4,76]])
 assert.equal(catalog.find(s=>s.id==="imperial").vocal,false)
@@ -233,7 +256,7 @@ for (const [i,level] of levels.entries()){
   assert.ok((t.length+item.meter)*60/level.tempo <= item.seconds, item.title)
   for(const [j,e] of t.events.entries()){
    assert.ok(e.n==="z" || (item.unit?Number.isInteger(e.n)&&e.grip[2].length===7:notes.includes(e.n)))
-   assert.ok(Number.isInteger(e.start*(item.unit?12:2)))
+   assert.ok(Number.isInteger(e.start*(item.unit?ticksPerBeat:2)))
    if(e.n!=="z")assert.ok(e.gain>0 && e.gain<=1)
    if(e.tie)assert.equal(t.events[j+1].n,e.n,item.title)
   }
@@ -263,7 +286,7 @@ piano=originalPiano
 for(item of [...levels.slice(14).flatMap(l=>l.items),...songVersions.filter(s=>s.unit||s.vocalTrack)]){
  track=timeline()
  played=0
- for(let k=0;k<track.length*24;k++)schedule(k/12,k/12)
+ for(let k=0;k<track.length*2*ticksPerBeat;k++)schedule(k/ticksPerBeat,k/ticksPerBeat)
  assert.ok(played>0,item.title)
 }
 // W finale po wyciszeniu altu sekcja zostaje, a w grze razem alt wraca po solówce.

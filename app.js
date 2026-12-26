@@ -238,7 +238,7 @@ function loadItem(i,alternative=null,menu=false){
  $("title").textContent=item.title
  $("hint").textContent=item.hint
  if(item.section===1)studyActions()
- $("mode").selectedIndex=item.section>=2||item.harmony?1:3
+ $("mode").selectedIndex=panel==="revision"&&item.section===1?0:item.section>=2||item.harmony?1:3
  reset()
 }
 function reset(){
@@ -354,7 +354,24 @@ paper.addEventListener("click",event=>{
  if(!button)return
  $("gripName").textContent=button.dataset.name
  $("gripHint").textContent=button.dataset.hint
- $("gripImage").replaceChildren(button.querySelector("svg").cloneNode(true))
+ const image=$("gripImage")
+ image.replaceChildren(button.querySelector("svg").cloneNode(true))
+ const grace=groups.find(g=>g.mark.contains(button))?.event.graces
+ image.classList.toggle("ornament",!!grace)
+ if(grace){
+  const names=[],hints=[]
+  const pictures=grace.map(([pitch,name,grip,aux])=>{
+   const diagram=fingeringDiagram(grip,pitch>=65,aux)
+   const part=document.createElement("div")
+   part.innerHTML=diagram.svg
+   names.push(name)
+   hints.push(name+" · "+diagram.hint)
+   return part.firstElementChild
+  })
+  image.prepend(...pictures)
+  $("gripName").textContent=[...names,button.dataset.name].join(" → ")
+  $("gripHint").textContent=[...hints,button.dataset.name+" · "+button.dataset.hint].join("\n")
+ }
  if(gripDetail.showModal)gripDetail.showModal()
  else gripDetail.setAttribute("open","")
 })
@@ -366,16 +383,23 @@ function pages(){
  const starts=[]
  let depth=0
  const connected=item.bars.map(s=>{
-  for(const c of s.replaceAll("(3",""))depth+=c==="("?1:c===")"?-1:0
+  for(const c of s.replace(/![^!]*!|"[^"]*"|\(3/g,""))depth+=c==="("?1:c===")"?-1:0
   return depth>0||s.endsWith("-")
  })
  for(let i=0;i<item.bars.length;){
   starts.push(i)
   let next=Math.min(i+count,item.bars.length)
+  for(let j=i+1;j<next;j++)if(item.meterChanges?.[j])next=j
   // Nie zostawiaj samotnego taktu pauzy po dwóch długich dźwiękach.
   if(i===0 && next===4 && item.bars.length===5 && item.bars[4]==="z4")next=2
-  while(next>i && connected[next-1])next--
-  if(next===i)do{next++}while(connected[next-1])
+  const limit=next
+  while(next>i && next<item.bars.length && connected[next-1])next--
+  // Długi łuk może przejść na kolejny system. Nie rozcinaj wiązania tej samej nuty.
+  if(next===i){
+   next=limit
+   while(next>i&&item.bars[next-1].endsWith("-"))next--
+   if(next===i)do{next++}while(item.bars[next-1]?.endsWith("-"))
+  }
   i=next
  }
  return starts
@@ -420,7 +444,7 @@ function staff(start,limit,slot){
  const factor=slot?Math.min(1.7,(slot-6)/(markHeight+110)):1
  const scale=slot?1.45*factor:1.6
  const staffwidth=Math.max(row.clientWidth/scale,130+events.length*32,300)
- const header=item.unit?"M:"+(item.signature||item.meter+"/"+item.unit)+"\nL:1/"+item.unit+"\n%%stretchlast true\nK:"+item.key+"\n":item.vocalTrack?vocalHeader(item.keySignature):"M:"+item.meter+"/4\nL:1/4\n%%stretchlast true\nK:C\n"
+ const header=item.unit?"M:"+(item.signature||meterAt(item,start)+"/"+item.unit)+"\nL:1/"+item.unit+"\n%%stretchlast true\nK:"+item.key+"\n":item.vocalTrack?vocalHeader(item.keySignature):"M:"+item.meter+"/4\nL:1/4\n%%stretchlast true\nK:C\n"
  ABCJS.renderAbc(score,"X:1\n"+header+music+(limit===item.bars.length?"|":""),{
  staffwidth,add_classes:true,paddingtop:music.includes("(")?10:2,paddingbottom:4,paddingright:10,paddingleft:10,responsive:"resize"})
  const svg=score.querySelector("svg")
@@ -436,7 +460,7 @@ function staff(start,limit,slot){
   let previousBar=-1,position=0
   elements.forEach((g,j)=>{
    if(events[j].bar!==previousBar){previousBar=events[j].bar;position=0}
-   if(position++!==item.focusNote)return
+   if(events[j].bar>=item.endingStart||position++!==item.focusNote)return
    const box=g.querySelector(".abcjs-notehead").getBBox()
    const ring=document.createElementNS(svg.namespaceURI,"circle")
    ring.setAttribute("cx",box.x+box.width/2)
@@ -464,7 +488,8 @@ function staff(start,limit,slot){
  const aux=special?.[3]
  const name=special?.[1]||noteLabel(note)
  const diagram=keys?fingeringDiagram(grip,thumb,aux):null
- const button=keys?'<button class="grip" aria-label="Powiększ chwyt '+name+'" data-name="'+name+'" data-hint="'+diagram.hint+'">'+diagram.svg+'</button>':""
+ const description=events[j].graces?"Przednutki i chwyt "+name:"Powiększ chwyt "+name
+ const button=keys?'<button class="grip" aria-label="'+description+'" data-name="'+name+'" data-hint="'+diagram.hint+'">'+diagram.svg+'</button>':""
  return '<div style="left:'+x+'px">'+(labels?name:"")+button+"</div>"
  }).join("")
  elements.forEach((g,j)=>groups.push({g,mark:marks.children[j],event:events[j]}))
@@ -580,7 +605,7 @@ function start(){
  unlock();clearSound();playing=true
  startTime=context.currentTime+.06
  origin=startTime-offset*60/bpm
- nextBeat=Math.ceil(offset*12)/12
+ nextBeat=Math.ceil(offset*ticksPerBeat)/ticksPerBeat
  $("play").innerHTML=icon("pause")+"Pauza"
  tick()
 }
@@ -622,6 +647,7 @@ function display(t=elapsed){
  $("clock").textContent=panel!==null?"↻ Pętla":String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")
  $("elapsed").value=Math.min(1,t/duration())
  const b=beatIndex%track.length
+ if(item.meterChanges)$("meter").textContent=meterAt(item,atBeat(b)?.bar??0)+"/"+item.unit
  $("cue").textContent=!left?"Czas minął":beatIndex<0?(playing?"Przygotuj się · "+Math.ceil(-beatIndex):""):
  item.finalForm?["Temat","Twoje solo","Powrót"][Math.floor(atBeat(b).bar/16)]+" · takt "+(atBeat(b).bar%16+1)+"/16":
  item.soloEnd!==undefined&&atBeat(b).bar>=item.soloEnd?"Razem z sekcją":
@@ -637,10 +663,10 @@ function tick(){
   return
  }
  const position=Math.max(offset,(now-origin)*bpm/60)
- const k=Math.floor(position*12)/12
+ const k=Math.floor(position*ticksPerBeat)/ticksPerBeat
  nextBeat=Math.max(k,nextBeat)
  while(origin+nextBeat*60/bpm<now+.15){
-  schedule(nextBeat,Math.max(now,origin+nextBeat*60/bpm));nextBeat=(Math.round(nextBeat*12)+1)/12
+  schedule(nextBeat,Math.max(now,origin+nextBeat*60/bpm));nextBeat=(Math.round(nextBeat*ticksPerBeat)+1)/ticksPerBeat
  }
  const rest=item.section===3||position<0||atBeat(position%track.length)?.n!=="z"?null:restCountdown(track,position,item.vocalTrack?1.5:1)
  const previousEntry=currentRest?.entry

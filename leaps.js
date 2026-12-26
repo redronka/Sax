@@ -4,12 +4,12 @@
  function loop(page,label,key,meter,music,hint,unit=4,tempo){
   const count=music.split("|").length
   const range=count===1?"takt 1":"takty 1–"+count
-  return {...task(1,label+" · s. "+page+" · "+range,0,hint,abc(music)),key,meter,unit,sourcePage:page,tempo,group:2}
+  return {fullStudy:page<=106||page===112,...task(1,label+" · s. "+page+" · "+range,0,hint,abc(music)),key,meter,unit,sourcePage:page,tempo,group:2}
  }
  function stage(title,tempo,key,low,high,parts,name,notes,chords,aim,answer,style="smooth",meter=4,voice="piano"){
   const sound={key,unit:4},score={...sound,meter},music=abc(notes)
   const minutes=Math.ceil(13/parts.length)
-  for(const p of parts)p.seconds=minutes*60
+  for(const p of parts)p.seconds=parts.length===12?65:minutes*60
   const long=music.split("|").length===8
   const prompt=long?"Po ośmiu taktach zagraj własną wariację. ":"Posłuchaj dwóch taktów i odpowiedz w kolejnych dwóch. "
   levels.push({title,tempo,items:[
@@ -21,25 +21,88 @@
   ]})
  }
  const C="C6 F6 G7 C6",F="F6 Bb6 C7 F6",D="D6 G6 A7 D6"
- const jumps=(key,base,top,label)=>loop(104,"Ćw. 231 · "+label,key,2,Array.from({length:8},(_,i)=>{
-  if(i===7)return "[~("+base+top[1]+")]H"+top[0]
-  return [2*i,2*i+1].map(j=>{
-   const note=top[j<8?j:15-j]
-   return "~("+(j<8?note+base:base+note)+")"
-  }).join("").replace(/^(.+)$/,"[$1]")
- }).join("|"),"Akcentuj pierwszą nutę pary. Po pętli przejdź do kolejnych tonacji i wariantów ze s. 104.")
+ const jumps=(key,base,first,style,label)=>{
+  const scale="C D E F G A B c d e f g a b c' d' e' f'".split(" ")
+  const top=scale.slice(scale.indexOf(first),scale.indexOf(first)+8)
+  const pairs=[...top.map(n=>[n,base]),...top.slice(1).reverse().map(n=>[base,n])]
+  const bars=[]
+  for(let j=0;j<pairs.length;j+=2){
+   const pair=i=>{
+    const [a,b]=pairs[i]
+    if(style==="accent")return "~("+a+b+")"
+    if(style==="short")return "."+a+"."+b
+    if(style==="wedge")return "M"+a+"M"+b
+    if(style==="pairs")return "("+a+b+")"
+    if(style==="span")return (i===0||i===8?"(":"")+a+b+(i===7?")":"")
+    if(style==="offbeat")return i<8?a+(i?")":"")+"("+b:i===8?a+")"+b:a+"("+b+")"
+    if(style==="mixed")return i===14?"."+a+b:i%2?a+")."+b:"."+a+"("+b
+    return a+b
+   }
+   bars.push("["+pair(j)+(j===14?"":pair(j+1))+"]"+(j===14?"!fermata!"+first+(style==="span"?")":""):""))
+  }
+  return loop(104,"Ćw. 231 · "+label,key,2,bars.join("|"),"Trzymaj stały strumień powietrza. Po czterech taktach zamień kolejność dźwięków w parach. Zakończ na fermacie.")
+ }
  stage("Duże skoki · pewny atak",58,"C","G","g",[
-  jumps("C","G",["c","d","e","f","g","a","b","c'"],"C-dur"),
-  jumps("Db","A",["d","e","f","g","a","b","c'","d'"],"Des-dur"),
-  loop(104,"Ćw. 231 · staccato","D",2,"[.B.G.c.G]|[.d.G.e.G]|[.f.G.g.G]|[.a.G.b.G]","Zachowaj krótki dół przy każdym skoku. Dokończ wiersz i pozostałe wzory z PDF.")
+  jumps("C","G","c","accent","C-dur"),
+  jumps("Db","A","d","accent","Des-dur"),
+  jumps("D","A","d","short","D-dur · staccato"),
+  jumps("Eb","B","e","short","Es-dur · staccato"),
+  jumps("B","B","e","wedge","H-dur · krótki atak"),
+  jumps("F","c","f","pairs","F-dur · pary"),
+  jumps("F#","F","B","offbeat","Fis-dur · przesunięte łuki"),
+  jumps("Bb","F","B","span","B-dur · długi łuk"),
+  jumps("A","E","A","span","A-dur · długi łuk"),
+  jumps("Ab","E","A","span","As-dur · długi łuk"),
+  jumps("G","D","G","mixed","G-dur · zmiana artykulacji"),
+  jumps("F#","C","F","","Fis-dur · od niskiego Cis")
  ],"Odpowiedź z góry","C2G2|F2c2|G2d2|C2c2",C,"Zagraj niską nutę z basem. Wejdź miękko na górną.","Pozwól basowi zagrać dół. Odpowiadaj dopiero na trzecią miarę.","smooth",4,"bass")
  stage("Zmiany tempa i Fine",64,"Ab","E","e",[
-  loop(105,"Ćw. 232 · Allegro","Ab",3,"!mf![(Ec)(cF)(Fe)]|[(eG)(Ge)(cF)]|[(Ec)(cF)(Fe)]|[(eG)(Gc)(cF)]","Zapamiętaj powtarzany rytm. W PDF przejdź do più mosso.",4,64),
-  loop(105,"Ćw. 232 · più mosso","Ab",3,"[(Ec)(cF)(Fe)]|[(eG)(GA)(ce)]","Przyspiesz tylko po równym wykonaniu. W całości zwolnij przy rall. i zakończ powrót na Fine.",4,76)
+  loop(105,"Ćw. 232 · Allegro","Ab",3,[
+   "!mf![(Ec)(cF)(Fe)]|[(eG)(Ge)(cF)]|[(Ec)(cF)(Fe)]|[(eG)(Gc)(cF)]",
+   "[(Ed)(dF)(Fe)]|[(eG)(Gc)(cE)]|[(Ac)(cA)(FA)]|[(AC)(CF)(FE)]",
+   "[(Ec)(cF)(Fe)]|[(eG)(Gc)(cF)]"
+  ].join("|"),"Zapamiętaj powtarzany rytm i połącz ósemki parami.",4,64),
+  loop(105,"Ćw. 232 · più mosso","Ab",3,[
+   "[(Ec)(cF)(Fe)]|[(eG)(GA)(ce)]|[(Ge)(ec)(cg)]|[(B=d)(d=B)(Bg)]|[(cg)(ge)(ec')]|czz",
+   "!mf![(Ec)(c_G)(Ge)]|[(eA)(A_g)(gc)]|[(ed)(cd)(fA)]|[(cd)(GA)(FD)]",
+   "[(=Dc)(cB)(Bg)]|[(gf)(fc')(c'b)]|[(e'=d')(_d'b)(gf)]|[(ed)(BG)(FE)]",
+   "[(Ec)(cA)(Ae)]|[(ce)(ec)(ca)]|[(Ad)(dA)(Aa)]|[(da)(a=e)(ed')]",
+   "[(_ec')(c'a)(ae')]|[(eb)(bg)(ge')]|[(ae')(c'a)(ec)]|Azz"
+  ].join("|"),"Zachowaj lekkość po przyspieszeniu. Przy powrocie zakończ na Fine.",4,76),
+  loop(105,"Ćw. 232 · meno mosso","Eb",3,[
+   "!p!B3|[.B,.C.D.E.F.G]|[(BA)(=EF)(GA)]|[(cf)(ga)(c'f')]",
+   "[(f'e')(e'f')(e'd')]|[(d'c')(c'a)(ag)]|(f2e)|[(^fg)(gc')(c'e')]",
+   "[.c'.e'.e'.=a.a.c']|[.c'.^f.f.=a.a.e]|[(bc')(c'g)(gb)]|[(be)(ef)(fc)]",
+   "[(Bc)(cG)(GB)]|[(BF)(FB)(BB,)]|[(EB)(Be)(eb)]|f'zz"
+  ].join("|"),"Zwolnij i przygotuj powrót do początku Allegro.",4,56),
+  loop(105,"Ćw. 232 · D.C. al Fine","Ab",3,[
+   "!mf![(Ec)(cF)(Fe)]|[(eG)(Ge)(cF)]|[(Ec)(cF)(Fe)]|[(eG)(Gc)(cF)]",
+   "[(Ed)(dF)(Fe)]|[(eG)(Gc)(cE)]|[(Ac)(cA)(FA)]|[(AC)(CF)(FE)]",
+   "[(Ec)(cF)(Fe)]|[(eG)(Gc)(cF)]",
+   "[(Ec)(cF)(Fe)]|[(eG)(GA)(ce)]|[(Ge)(ec)(cg)]|[(B=d)(d=B)(Bg)]|[(cg)(ge)(ec')]|czz",
+   "!mf![(Ec)(c_G)(Ge)]|[(eA)(A_g)(gc)]|[(ed)(cd)(fA)]|[(cd)(GA)(FD)]",
+   "[(=Dc)(cB)(Bg)]|[(gf)(fc')(c'b)]|[(e'=d')(_d'b)(gf)]|[(ed)(BG)(FE)]",
+   "[(Ec)(cA)(Ae)]|[(ce)(ec)(ca)]|[(Ad)(dA)(Aa)]|[(da)(a=e)(ed')]",
+   "[(_ec')(c'a)(ae')]|[(eb)(bg)(ge')]|[(ae')(c'a)(ec)]|Azz"
+  ].join("|"),"Powrót do początku aż do Fine.",4,64)
  ],"Dwa kroki","(Ece)|(fce)|(dBG)|A3","Ab6 Db6 Eb7 Ab6","Powtórz tę samą linię przy 64 i 76 BPM.","Zachowaj kierunek ruchu przy zmianie tempa.","waltz",3)
  stage("Szesnastki i skoki",48,"D","D","d",[
-  loop(106,"Ćw. 233","D",2,"({EDCD GF^EF}|{BA^GA edcd}|{gf^ef ba^ga})","Przytrzymaj strumień powietrza przez trzy takty. Kontynuuj do końca ćwiczenia."),
-  loop(106,"Ćw. 234","G",2,"!mf!({DBGd Bgd b}|{c'fad}[f])z/2","Podnieś tempo o 4 BPM po trzech równych próbach. Dokończ Presto z PDF.")
+  loop(106,"Ćw. 233","D",2,[
+   "({EDCD GF^EF}|{BA^GA edcd}|{gf^ef ba^ga}|[d')]{z(^g af dA)}",
+   "({FE^DE AGFG}|{dc^Bc fe^de}|{agfg d'c'^bc'}|[e')]{z(^b c'gec)}",
+   "({GF^EF cded}|{BA^GA ^efgf}|{=edcd ^gaba}|[f)]{z(c d^GAF}",
+   "{A=GFG ^defe}|{=dc^Bc fgag}|{fe^de ^bc'd'c'}|[g)]{z(^d e^B cG)}",
+   "({FCDB A^EFd}|{=c^GA=g fBcb}|{b^efB =c^GA^E}|[F)z]{z(^GAF)}",
+   "({=GCD=c BFGe}|{d^AB=b g^cd=c'}|{bfg^c d^ABF}|[G)z]{z(=AB^G)}",
+   "({AB,CD F^CDF}|{B^FGd gcdf}|{bgd'b gedF}|[D)z]{z(F^EG}",
+   "{F^B,CF A^EFA}|{e^Bc e g^deg}|{bc'agecAG}|{BGED CDEF)}|Dz|[.d'.d.Dz]"
+  ].join("|"),"Przytrzymaj strumień powietrza przez trzy takty. Weź oddech po szczycie frazy.",4,48),
+  loop(106,"Ćw. 234","G",2,[
+   "!mf!({DBGd Bgdb}|{c'fad}[f)z]|({CAFd Afda}|{bdgB}[d)z]",
+   "({gBeG BEGB}|{cFAC}[E)z]|({eAcF ADFA}|{eBdG}[B)z]",
+   "({DBGd Bgdb}|{c'fad}[f)z]|({CAFd Afda}|{bdgB}[d)z]",
+   "({gBeG BEGB})|({eAcE ACEA})|({BdgB dGAD}|{GdBD}[G)z]"
+  ].join("|"),"Podnieś tempo o 4 BPM po trzech równych próbach.",4,48)
  ],"Między nutami","D3z|{GABd}B2z|A3z|{dcBA}D2z",D,"Odetchnij po długim tonie i wejdź krótką grupą.","Zagraj jedną grupę czterech szesnastek pomiędzy długimi nutami.")
  stage("Etiuda · tryl i dynamika",80,"C","G","g",[
   loop(107,"Ćw. 235 · Allegro non troppo","C",6,"!p!([gecA GAc e .g.c'.a.g])|[(fd)]!accent!d2\"^tr\"B2[AE]","Na początku rozszerzaj łuk. W drugiej części porównaj tryl z rozpisanym wzorem.",8),

@@ -7,6 +7,11 @@
 #finale input:not([type=checkbox]){border:1px solid var(--line);border-radius:10px;background:white;padding:9px 14px;min-width:0;flex:1;cursor:text}
 #newSong{margin:12px 0}
 #library{display:grid;grid-template-columns:minmax(210px,32%) 1fr;gap:20px;align-items:start}
+#fiveForm:not([hidden]){display:grid;gap:8px;margin:16px 0;padding:16px;background:#eff8f6;border-radius:12px}
+#fiveForm h3{margin:0}
+#fiveForm input{min-width:0;font:inherit;padding:10px;border:1px solid #799a96;border-radius:8px}
+#fiveForm button{height:auto;white-space:normal;padding:10px}
+#fiveStatus{color:#953917}
 #songList{max-height:68vh;overflow:auto;scrollbar-width:thin;padding-right:6px}
 #songList button{width:100%;display:grid;gap:2px;height:auto;padding:12px 16px;text-align:left;justify-content:stretch;margin-bottom:6px;white-space:normal;overflow-wrap:anywhere}
 #songList button[aria-pressed=true]{background:#e8f7f2;border-color:var(--green);box-shadow:inset 4px 0 var(--green)}
@@ -269,7 +274,9 @@ button.grip:hover{background:#e2f5ee}
 #gripDetail::backdrop{background:#102e3580}
 #gripImage{height:min(40vh,320px);color:var(--green)}
 #gripName{margin:0 0 10px}
-#gripHint{line-height:1.45}
+#gripHint{line-height:1.45;white-space:pre-line}
+#gripImage.ornament{display:flex;gap:6px;height:min(30vh,220px)}
+#gripImage.ornament svg{min-width:0}
 
 #today,.toneOpen,.toneVersion{width:100%;height:auto;text-align:left;white-space:normal}
 #today{justify-content:space-between;flex-wrap:wrap;background:#153b40;color:white;border:0;border-radius:18px;padding:22px 24px;gap:16px}

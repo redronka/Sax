@@ -51,6 +51,15 @@
    case 230:return "["+a+"]{"+b+c+"}["+d+"]{"+c+b+"}"
   }
  }
+ // Zakończenia po ostatnim akordzie. W powtórce gramy je bez sekcji.
+ const endings={
+  211:"!fermata!f'2",212:"!fermata!f2",213:"!fermata!f'2",214:"!fermata!_a2",
+  215:"f'2-|f'z",216:"g2-|gz",217:"e'3-|e'zz",218:"[_ez]_e'|!fermata!_e'2",
+  219:"!fermata!f'2",220:"!fermata!f6",221:"!fermata!e'2",222:"[e'e']!fermata!e'",
+  223:"f'f'|!fermata!f'2",224:"[e'e'ee]|!fermata!f'2",225:"e'3-|e'2z",
+  226:"[_ez]_e-|!fermata!_e2",227:"f'3-|f'2z",228:"!fermata!A4",
+  229:"e'2-|e'2",230:"!accent!f!accent!f|!fermata!f'2"
+ }
  const meters={217:[3,4],220:[6,8],225:[3,8],227:[3,8],228:[4,4]}
  const emphasis={213:3,215:3,217:4,219:1,221:3,223:3,225:4,229:2}
  // W nr 228 po F następują G i A. W pozostałych wzorach podstawy rosną co półton.
@@ -79,9 +88,9 @@
    const end=start+bars.length
    const title="Ćw. "+id+" · s. "+page+" · takty "+(start+1)+"–"+end
    const high=id===228&&end===10?" Na końcu zagraj Fis³ tylko z odpowiednią klapą. Bez niej pomiń ostatni przebieg.":""
-   const last=end===total?" Dokończ z PDF, uwzględniając zakończenie i podane warianty.":""
+   const last=end===total?" W powtórce połącz grupy wraz z zakończeniem.":""
    parts.push({...task(1,title,120,tip+high+last,expandNotes(bars.join("|"))),
-    sourcePage:page,exercise:id,firstMeasure:start+1,key:"C",meter,unit,group:id===228?1:3,
+    sourcePage:page,exercise:id,fullStudy:true,ending:expandNotes(endings[id]).split("|"),firstMeasure:start+1,key:"C",meter,unit,group:id===228?1:3,
     harmony,symbols,style:"study",focusNote:emphasis[id]})
   }
   return parts

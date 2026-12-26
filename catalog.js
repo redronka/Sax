@@ -1,5 +1,9 @@
 // Stałe id łączy utwór z prywatną kopią nut niezależnie od kolejności listy.
 const catalog=[
+ {id:"take-five",title:"Take Five",artist:"Paul Desmond",from:54,video:"DQLkR0pzsRc",
+  format:"Alt Es",version:"Dwie frazy · równy rytm ćwiczebny · 5/4",
+  plannedParts:{instrument:["Oryginalny rytm i rejestr","Pozostały temat i solo","Harmonia i zakończenie"]},
+  goal:"Licz pięć równych miar. W pierwszej frazie przećwicz F–Fis–G i powrót do F. W drugiej zwróć uwagę na B (B♭)."},
  {"id":"maryi","title":"Kolęda Maryi","artist":"TGD","from":3,"video":"2DrV-PYilXU","source":"https://nuty.eu/note/1976/koleda-maryi-tgd","format":"Wokal i orkiestra dęta","version":"Ciemna nocy, niepojęta…","goal":"Poprowadź linię wokalu jednym oddechem do końca zdania. W ostatniej zwrotce zbuduj crescendo i wycisz finał."},
  {id:"imperial",title:"Marsz Imperialny",artist:"John Williams",from:6,video:"s3SZ5sIMY6o",
   format:"Alt Es",version:"Gwiezdne wojny · Imperium kontratakuje · The Imperial March (Darth Vader’s Theme)",
@@ -34,6 +38,6 @@ const vocalRecordings={
  perfect:"2Vv-BfVoq4g",brave:"-8Q_OpCE-4k",coco:"sLkDCF_EbqI",miracle:"xaKBLYF6ZfI"
 }
 for(const s of catalog){
- s.vocal=!["imperial","wars","trek","panther"].includes(s.id)
+ s.vocal=!["imperial","wars","trek","panther","take-five"].includes(s.id)
  if(s.vocal)s.vocalVideo=vocalRecordings[s.id]||s.video
 }

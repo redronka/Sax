@@ -30,13 +30,13 @@ const versionsBySong=new Map()
   source(18),"C C C C C C C G7 C C C7 F C C G7 C C","C",4,"guitar")
  add("sole",28,"’O sole mio","Eduardo di Capua","Początek · A-dur",66,
   "Zagraj początek śpiewnie. Nie ponawiaj ataku po wiązaniu w czwartym takcie.",
-  source(28),"A E7 A D E7","A",2)
+  source(28).slice(0,5),"A E7 A D E7","A",2)
  add("paloma",28,"La Paloma","Sebastián Iradier","Przedtakt i triole",58,
   "Wysłuchaj przedtaktu, potem przytrzymaj G przez kreskę taktową.",
-  source(28,2),"G7 C C G7","C",2,"tango")
+  source(28,2).slice(0,4),"G7 C C G7","C",2,"tango")
  add("brahms",29,"Walc","Johannes Brahms","Pierwsza fraza · G-dur",72,
   "Zostaw lekki trzeci krok i nie przyspieszaj na krótkich nutach.",
-  source(29,2),"G G D7","G",3,"waltz")
+  source(29,2).slice(0,3),"G G D7","G",3,"waltz")
  add("karlik",37,"Karlik","Melodia śląska","Dwie części · F-dur",88,
   "Zagraj osiem taktów, a po oddechu poprowadź drugą część do D.",
   source(37,1),"F Bb C7 F F Bb C7 F A7 Dm Gm A7 C7 Gm A7 Dm","F",4,"guitar")
@@ -46,13 +46,13 @@ const versionsBySong=new Map()
   "C C C C F C G7 G7 C C C C F C G7 C","C",4,"guitar")
  add("adele",57,"Aria Adeli","Johann Strauss syn","Zemsta nietoperza · H-dur",104,
   "Zakończ każdą parę taktów lekkim staccato. Policz ciszę przed powrotem.",
-  source(57),"B B Gb7 Gb7","B",3,"waltz",8)
+  source(57).slice(0,4),"B B Gb7 Gb7","B",3,"waltz",8)
  add("leaves",70,"Autumn Leaves","Joseph Kosma","Martwe liście · slow-fox",70,
   "Zagraj melodię z wiązaniami. Zmiany akordów powierz sekcji.",
-  source(70,1),"Dm7 G7 Cmaj7 Fmaj7","C")
+  source(70,1).slice(0,4),"Dm7 G7 Cmaj7 Fmaj7","C")
  add("summertime",71,"Summertime","George Gershwin","Kołysanka · fragment",55,
   "Po dwóch miarach wejdź miękko. Utrzymaj długi ton przez kreskę taktową.",
-  source(71),"Am7 Am7 E7 Am7 Dm7 Am7")
+  source(71).slice(0,6),"Am7 Am7 E7 Am7 Dm7 Am7")
  add("czardas",90,"Czardasz","Vittorio Monti","Andante · 9 taktów",60,
   "Wysłuchaj pierwszego wejścia po pauzie. Połącz ozdobniki z główną linią.",
   source(90),"Bm Bm Em Bm Gb7 Bm Em Gb7 Bm","G",4,"chamber")
@@ -67,6 +67,25 @@ const versionsBySong=new Map()
  add("venice",113,"Karnawał wenecki","J. Viard","Temat i wejście wariacji I",100,
   "Po temacie i takcie ciszy zagraj początek pierwszej wariacji.",
   [...source(110),"z6",...source(110,1)],"C7 F F C7 F C7 F C7","F",6,"chamber",8)
+ // Zrzuty zawierają 9 i 11 nazw dźwięków. Przyjęto ćwierćnuty i wygodny
+ // rejestr altu. Pauzy dopełniają tylko osobne pętle do końca taktu.
+ const take=catalog.find(s=>s.id==="take-five")
+ const first=["G","c","_e","f","^f","g","^f","=f","_e"]
+ const second=["G","_B","c","_B","G","F","G","d","c","_B","c"]
+ function phrase(from,focus,tempo,tones){
+  const bars=[]
+  for(let i=0;i<tones.length;i+=5){
+   const rest=i+5-tones.length
+   bars.push(tones.slice(i,i+5).join("")+(rest>0?"z"+(rest===1?"":rest):""))
+  }
+  songVersions.push({...task(2,take.title,300,
+   focus+". Równe ćwierćnuty w przyjętym rejestrze altu. Licz 1–2–3, 4–5. B oznacza B♭, Es to E♭, Fis to F♯.",
+   bars.join("|")),from,artist:take.artist,focus,tempo,meter:5,unit:4,key:"C",group:2,
+   style:"fivePractice",url:"https://www.youtube.com/watch?v="+take.video,lessonVersion:{}})
+ }
+ phrase(54,"Pierwsza fraza · 9 nut",60,first)
+ phrase(56,"Druga fraza · 11 nut",60,second)
+ phrase(65,"Obie frazy · 20 nut",76,[...first,...second])
  for(const s of songVersions){
   const song=catalog.find(c=>c.title===s.title&&c.artist===s.artist)
   s.songId=song.id

@@ -92,7 +92,28 @@ function addSongLink(url,label){
  a.target="_blank";a.rel="noopener";a.href=url;a.textContent=label+" ↗"
  $("external").append(a)
 }
+const fiveEntry=versionsBySong.get("take-five").at(-1)
+function setFiveChords(value){
+ const changes=readFiveChords(value)
+ fiveEntry.changes=changes
+ fiveEntry.symbols=changes?.map(bar=>bar.map(x=>x.symbol).join("  "))
+}
+try{
+ const value=localStorage.getItem("sax.takeFive.chords")||""
+ setFiveChords(value)
+ $("fiveChords").value=value
+}catch{$("fiveStatus").textContent="Nie udało się odczytać zapisu akordów."}
+$("fiveForm").onsubmit=e=>{
+ e.preventDefault()
+ const value=$("fiveChords").value
+ try{setFiveChords(value)}catch(err){$("fiveStatus").textContent=err.message;return}
+ $("fiveStatus").textContent=""
+ try{localStorage.setItem("sax.takeFive.chords",value)}
+ catch{$("fiveStatus").textContent="Akordy są dostępne do zamknięcia strony."}
+ openArrangement(fiveEntry)
+}
 function showSong(s){
+ $("fiveForm").hidden=s.id!=="take-five"
  selectedSong=s.id
  const vocal=vocalSelected(s)
  $("maryi").hidden=!(vocal&&s.id==="maryi")
