@@ -479,6 +479,17 @@ function staff(start,limit,slot){
  const spacing=Math.min(...centers.slice(1).map((x,i)=>x-centers[i]))
  marks.style.setProperty("--factor",Math.min(factor,row.clientWidth/staffwidth*.82,spacing/44))
  const boundaries=[0,...Array.from(svg.querySelectorAll(".abcjs-bar"),bar=>bar.getBoundingClientRect().left-left)]
+ for(let bar=start;bar<limit;bar++){
+  const j=bar-start
+  const jump=document.createElement("button")
+  jump.className="barJump"
+  jump.title="Przejdź do taktu "+((item.firstBar||0)+bar+1)
+  jump.setAttribute("aria-label",jump.title)
+  jump.style.left=boundaries[j]+"px"
+  jump.style.width=(boundaries[j+1]-boundaries[j])+"px"
+  jump.onclick=()=>seek(bar)
+  score.append(jump)
+ }
  marks.innerHTML=elements.map((g,j)=>{
  const x=centers[j]
  const note=events[j].n,n=notes.indexOf(note)
@@ -571,6 +582,7 @@ function highlight(){
 }
 function seek(b){
  const resume=playing;stop()
+ if(elapsed>=duration())elapsed=0
  offset=beatIndex=track.events.find(e=>e.bar===b).start
  highlight();display()
  if(resume)start()
@@ -642,11 +654,30 @@ function updateRestGuide(rest){
  const fraction=reducedMotion.matches?1:rest.fraction
  dial.querySelector(".restArc").setAttribute("stroke-dashoffset",-2*Math.PI*24*(1-fraction))
 }
+function showPulse(b,finished){
+ const strip=$("beatStrip")
+ const event=beatIndex<0?null:atBeat(b)
+ const meter=event?meterAt(item,event.bar):item.meter
+ const count=meter/pulseLength()
+ if(strip.childElementCount!==count){
+  strip.replaceChildren(...Array.from({length:count},()=>document.createElement("span")))
+ }
+ // Wydłużone dźwięki i pauzy oddechowe mogą trwać dłużej niż zapisany takt.
+ const pos=event?event.pos+b-event.start:(beatIndex%meter+meter)%meter
+ const index=Math.floor(Math.round(pos*ticksPerBeat)/(pulseLength()*ticksPerBeat))%count
+ const next=finished||(!playing&&beatIndex<0)?null:strip.children[index]
+ const previous=strip.querySelector(".pulse")
+ if(previous!==next){
+  previous?.classList.remove("pulse")
+  next?.classList.add("pulse")
+ }
+}
 function display(t=elapsed){
  const left=Math.max(0,Math.ceil(duration()-t))
  $("clock").textContent=panel!==null?"↻ Pętla":String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")
  $("elapsed").value=Math.min(1,t/duration())
  const b=beatIndex%track.length
+ showPulse(b,!left)
  if(item.meterChanges)$("meter").textContent=meterAt(item,atBeat(b)?.bar??0)+"/"+item.unit
  $("cue").textContent=!left?"Czas minął":beatIndex<0?(playing?"Przygotuj się · "+Math.ceil(-beatIndex):""):
  item.finalForm?["Temat","Twoje solo","Powrót"][Math.floor(atBeat(b).bar/16)]+" · takt "+(atBeat(b).bar%16+1)+"/16":
@@ -666,9 +697,10 @@ function tick(){
  const k=Math.floor(position*ticksPerBeat)/ticksPerBeat
  nextBeat=Math.max(k,nextBeat)
  while(origin+nextBeat*60/bpm<now+.15){
-  schedule(nextBeat,Math.max(now,origin+nextBeat*60/bpm));nextBeat=(Math.round(nextBeat*ticksPerBeat)+1)/ticksPerBeat
+  schedule(nextBeat,Math.max(now,origin+nextBeat*60/bpm),nextBeat===offset)
+  nextBeat=(Math.round(nextBeat*ticksPerBeat)+1)/ticksPerBeat
  }
- const rest=item.section===3||position<0||atBeat(position%track.length)?.n!=="z"?null:restCountdown(track,position,item.vocalTrack?1.5:1)
+ const rest=item.section===3||position<0||atBeat(position%track.length)?.n!=="z"?null:restCountdown(track,position,pulseLength())
  const previousEntry=currentRest?.entry
  currentRest=rest&&rest.remaining*60/bpm<duration()-t?rest:null
  if(k!==beatIndex||previousEntry!==currentRest?.entry){

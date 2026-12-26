@@ -340,10 +340,11 @@ function restCountdown(sequence,position,pulse=1){
  const remaining=until-beat
  return {remaining,count:Math.ceil(remaining/pulse),fraction:remaining/(until-start),entry:events[next]}
 }
-function schedule(k,t){
+function pulseLength(){return item.vocalTrack?1.5:1}
+function schedule(k,t,starting=false){
  const mode=$("mode").selectedIndex
  const d=60/bpm
- const pulse=item.vocalTrack?1.5:1
+ const pulse=pulseLength()
  if(k<0){
   if(k%pulse===0)tone(t,k%item.meter===0?1100:800,.09,.24,"sine",true,false,clickBus)
   if(item.countBars>1&&mode!==3&&Number.isInteger(k))backing(t,d,0,(k+item.meter*item.countBars)%item.meter)
@@ -357,10 +358,17 @@ function schedule(k,t){
  }else if((item.section>=2||item.harmony)&&Number.isInteger(k))backing(t,d,e.bar,pos)
  const question=questionAt(e.bar)
  const solo=item.finalForm&&e.bar>=16&&e.bar<32
- if(e.start===b && e.n!=="z" && !e.joined && (mode===0||mode===1&&!solo||question&&mode===2)){
+ if(e.start===b && e.n!=="z" && (!e.joined||starting) && (mode===0||mode===1&&!solo||question&&mode===2)){
   const swell=!!e.tie&&item.bars[e.bar].includes("!<(!")
   const gain=(mode===0||question ? .27 : .105)*(e.accent?1.18:swell?1:e.gain)
   let beats=e.sound
+  // Po skoku zagraj pozostałą część nuty związanej z poprzednim taktem.
+  if(e.joined){
+   let i=track.events.indexOf(e)
+   while(i>0&&track.events[i].joined)i--
+   const first=track.events[i]
+   beats=first.start+first.sound-e.start
+  }
   if(swingPulse(e.bar)){
    const delay=beat=>beat%1===.5?1/6:0
    t+=d*delay(b)
