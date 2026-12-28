@@ -7,6 +7,15 @@ const scope = vm.createContext({assert,abc:require("../vendor/abcjs-basic-min.js
 vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio","five-data","father-data","five","advanced","harmony","leaps","dance","collection","warmups","guide"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
 vm.runInContext(`
 let item
+const bluesRoots=[60,67,62,69,64,71,66,61,68,63,70,65]
+assert.equal(bluesScales.length,bluesRoots.length)
+for(const [i,scale] of bluesScales.entries()){
+ item=scale
+ const playback=timeline()
+ assert.equal(playback.length,16)
+ assert.deepEqual(playback.events.map(e=>e.start),[0,1,2,3,4,5,6,8,9,10,11,12,13,14])
+ assert.deepEqual(playback.events.map(e=>e.grip[0]+9-bluesRoots[i]),[0,3,5,6,7,10,12,12,10,7,6,5,3,0],scale.title)
+}
 assert.equal(concepts.length,levels.length)
 assert.equal(new Set(concepts).size,133)
 const revisions=chapters.flatMap((_,c)=>revisionItems(c))

@@ -21,11 +21,12 @@ function progress(from,to){
 }
 function nav(){
  const menu=$("levels")
- const opened=Array.from(menu.children,d=>d.open)
+ const opened=Array.from(menu.querySelectorAll("details"),d=>d.open)
  $("overall").textContent=progress(0,chapters.at(-1)[0]).toLocaleString("pl-PL")+"%"
- menu.innerHTML=chapters.map(([end,title],c)=>{
+ const scales=bluesScales.map((x,i)=>`<button data-scale="${i}" class="musicLink">${x.title}</button>`).join("")
+ menu.innerHTML=`<details ${opened[0]?"open":""}><summary><span>Ćwiczenia · skale bluesowe</span><b>${bluesScales.length}</b></summary><div class="choices">${scales}</div></details>`+chapters.map(([end,title],c)=>{
   const first=c?chapters[c-1][0]:0
-  const open=opened[c]??(level>=first && level<end)
+  const open=opened[c+1]??(level>=first && level<end)
   const score=progress(first,end).toLocaleString("pl-PL")
   const buttons=levels.slice(first,end).map((lesson,j)=>{
    const i=first+j, rating=prefs.rating[i]??0
@@ -39,6 +40,19 @@ function nav(){
  }).join("")
 }
 $("levels").onclick=e=>{
+ const scale=e.target.closest("[data-scale]")
+ if(scale){
+  closeFinale()
+  panel="blues"
+  level=-1
+  lesson={items:bluesScales}
+  document.body.classList.add("freePlay")
+  $("songs").hidden=$("encore").hidden=true
+  $("heading").textContent="Skale bluesowe"
+  $("subtitle").textContent="Ćwiczenia · 12 tonacji · graj w pętli bez limitu czasu"
+  nav()
+  return loadItem(+scale.dataset.scale)
+ }
  const button=e.target.closest("button[data-index]")
  if(button)loadLevel(Number(button.dataset.index))
  const repeat=e.target.closest("[data-repeat]")
@@ -207,6 +221,13 @@ function loadItem(i,alternative=null,menu=false){
   $("previous").disabled=i===0
   $("next").textContent=panel==="maryi"||panel==="finalSong"?"Wróć do finału":i===lesson.items.length-1?"Wróć do lekcji":"Następny utwór"
   if(panel==="revision")$("next").textContent=i===lesson.items.length-1?"Wróć do lekcji":"Następne ćwiczenie"
+  if(panel==="blues"){
+   $("next").textContent=i===lesson.items.length-1?"Pierwsza skala":"Następna skala"
+   $("levels").querySelectorAll("[data-scale]").forEach((button,j)=>{
+    button.classList.toggle("active",i===j)
+    button.setAttribute("aria-pressed",i===j)
+   })
+  }
  }else{
  $("encore").hidden=true
  if(item.section===2){
@@ -237,8 +258,8 @@ function loadItem(i,alternative=null,menu=false){
  }
  $("title").textContent=item.title
  $("hint").textContent=item.hint
- if(item.section===1)studyActions()
- $("mode").selectedIndex=item.section===1&&(panel==="revision"||item.checkedScore)?0:item.section>=2||item.harmony?1:3
+ if(item.section===1&&panel!=="blues")studyActions()
+ $("mode").selectedIndex=item.section===1&&(panel==="revision"||panel==="blues"||item.checkedScore)?0:item.section>=2||item.harmony?1:3
  reset()
 }
 function reset(){
@@ -254,6 +275,7 @@ async function advance(automatic){
   loadItem(idx+1)
   if(automatic&&!endOfSource)start()
  }else{
+  if(panel==="blues")return loadItem(0)
   if(studio.classList.contains("expanded"))await collapse()
   if(panel==="maryi"||panel==="finalSong")return $("finalLink").click()
   if(panel==="revision")return returnToStudy()

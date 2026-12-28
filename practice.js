@@ -25,6 +25,27 @@ function expandNotes(s){
  return s.replace(/\[([^\]]+)\]|\{([^}]+)\}/g,(_,eight,sixteen)=>
   (eight||sixteen).replace(/[A-Ga-gz][',]?/g,n=>n+(eight?"/2":"/4")))
 }
+// Andrew D. Gordon, The Blues Scale In All 12 Keys · górna pięciolinia.
+const bluesScales=[
+ ["C","C","C _E F _G G _B c"],
+ ["G","G","G _B c _d d =f g"],
+ ["D","D","D =F G _A A =c d"],
+ ["A","A","A =c d _e e =g a"],
+ ["E","E","E =G A _B B =d e"],
+ ["B","H","B =d e =f f =a b"],
+ ["Gb","Ges","G =A c =c d =e g"],
+ ["Db","Des","D =E G =G A =B d"],
+ ["Ab","As","A =B d =d e _g a"],
+ ["Eb","Es","E _G A =A B _d e"],
+ ["Bb","B","B _d e =e f _a b"],
+ ["F","F","F _A B =B c _e f"]
+].map(([key,name,notes])=>{
+ const [a,b,c,d,e,f,g]=notes.split(" ")
+ const music=`${a}${b}${c}${d}|${e}${f}${g}2|${g}${f}${e}${d}|${c}${b}${a}2`
+ return {...task(1,"Skala bluesowa "+name,0,
+  "Graj równe ćwierćnuty. Przytrzymaj najwyższy dźwięk przez dwa uderzenia i zagraj go ponownie na początku trzeciego taktu.",music),
+  key,unit:4,tempo:120,artist:"Opracowanie · Andrew D. Gordon"}
+})
 const studies=[]
 function sourceStudy(page,key,meter,music,tip,unit=4,signature){
  studies.push({page,key,meter,unit,signature,music:expandNotes(music),tip})
