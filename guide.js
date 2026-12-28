@@ -1,7 +1,6 @@
 // Numeracja druku pomija 12 stron wstępnych. Po s. 84 brakuje czterech stron.
 const pdfNumber=p=>p+(p>=89?8:12)
 const studyNumber=x=>x.author||x.title.startsWith("Przed ")?0:Number(x.title.match(/ćw\. (\d+)/i)?.[1]||0)
-const isWorkingDraft=n=>n===235||n===236||n===239||n>=242&&n<=255
 const hasFullStudy=x=>x.fullStudy||(studyNumber(x)>0&&studyNumber(x)<=32)
 function printedPage(x){
  const n=studyNumber(x)
@@ -27,7 +26,7 @@ function revisionItems(c){
    const title=joined?levels[i].title+" · ćw. "+n+" · oba kierunki":x.title
    const complete=!!hasFullStudy(x)
    const incomplete=n===206||n===256
-   const label=x.author?"Autorskie":incomplete?"Fragment · brak dalszych stron":isWorkingDraft(n)?"Zapis roboczy · sprawdź z PDF":complete?n<=38?"Całość w kursie":"Przebieg w kursie":"Zapis kursowy · porównaj z PDF"
+   const label=x.author?"Autorskie":incomplete?"Fragment · brak dalszych stron":complete?n<=38?"Całość w kursie":"Przebieg w kursie":"Zapis kursowy · porównaj z PDF"
    result.push({...x,bars,title,complete,incomplete,artist:"Poziom "+(i+1)+" · "+label,
     tempo:x.tempo||levels[i].tempo,originLevel:i,original:x})
   }
@@ -80,12 +79,12 @@ function studyActions(){
   b.onclick=action
   $("hint").append(" ",b)
  }
- if(item.fullStudy&&n>=39||isWorkingDraft(n)){
+ if(item.fullStudy&&n>=39||item.checkedScore){
   const note=document.createElement("small")
-  note.textContent=isWorkingDraft(n)?" Zapis roboczy. Sprawdź nuty, rytm, powtórki i artykulację w PDF.":n===41?" Odczyt końcówki pierwszego wiersza jest niepewny.":" Transkrypcja robocza · stałe tempo, oznaczenia i nuty do weryfikacji."
+  note.textContent=item.checkedScore?" Porównano z PDF. Odsłuch zachowuje stałe tempo, bez wydłużania fermat.":n===41?" Odczyt końcówki pierwszego wiersza jest niepewny.":" Transkrypcja robocza · stałe tempo, oznaczenia i nuty do weryfikacji."
   $("hint").append(note)
  }
- const multiPart=[209,210,231,237].includes(n)
+ const multiPart=[209,210,231,235,236,237,239].includes(n)||n>=246
  if(!revision)button(multiPart?"Ćwicz tę część bez limitu":hasFullStudy(item)?"Wykonaj pełne ćwiczenie":"Ćwicz bez limitu",()=>openRevision(c,item))
  else button("Wróć do lekcji",returnToStudy)
  if(!item.author){

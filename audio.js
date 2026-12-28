@@ -249,6 +249,8 @@ function backing(t,d,bar,beat){
  }
 }
 function meterAt(exercise,bar){
+ if(exercise.last&&bar===exercise.bars.length-1)return exercise.last
+ if(bar===0&&exercise.pickup)return exercise.pickup
  let value=exercise.meter
  for(const start in exercise.meterChanges){
   if(+start>bar)break
@@ -256,19 +258,24 @@ function meterAt(exercise,bar){
  }
  return value
 }
-// Wspólny podział miary dla triol i trzydziestodwójek.
+// Standardowy podział miary. W etiudzie z kwintolą używamy 120 impulsów.
 const ticksPerBeat=24
 function timeline(){
  if(item.vocalTrack)return item.vocalTrack
+ const ticks=item.ticks||ticksPerBeat
  const events=[]
  let beat=0,index=0,slur=false,levelGain=1,ramp=null
  item.bars.forEach((bar,b)=>{
-  const raw=bar.replaceAll('"^gliss."',"!slide!").replace(/"[^"]*"/g,"").replace(/!accent!/g,">")
-  let pos=0,triple=0,graces=[],slide=false
+  const raw=bar.replaceAll("!tenuto!","").replace(/"\^tr(♭?)"/g,"!tr$1!").replaceAll('"^gliss."',"!slide!").replace(/"[^"]*"/g,"").replace(/!accent!/g,">")
+  let pos=0,remaining=0,factor=1,graces=[],slide=false,trill=null
   const changes={}
-  for(const [,mark,ornament,tuplet,open,accent,art,token,num,div,tie,close] of raw.matchAll(/!([^!]+)!|\{([^}]+)\}|(\(3)?(\(?)(>?)([.M]?)([\^_=]{0,2}[A-Ga-gkz][,']?)(\d?)(?:\/([248]))?(-?)(\)?)/g)){
+  for(const [,mark,ornament,tuplet,open,accent,art,token,num,div,tie,close] of raw.matchAll(/!([^!]+)!|\{([^}]+)\}|(\((?:3|[56]:4))?(\(?)(>?)([.M]?)([\^_=]{0,2}[A-Ga-gkz][,']?)(\d?)(?:\/([248]))?(-?)(\)?)/g)){
    if(mark){
     if(mark==="slide")slide=true
+    if(mark==="tr"||mark==="tr♭")trill=mark
+    if(mark==="pp")levelGain=.3
+    if(mark==="mp")levelGain=.6
+    if(mark==="ff")levelGain=1
     if(mark==="p")levelGain=.42
     if(mark==="mf")levelGain=.78
     if(mark==="f")levelGain=1
@@ -288,19 +295,29 @@ function timeline(){
     graces=ornament.match(/[\^_=]{0,2}[A-Ga-g][,']?/g).map(n=>altoGrip(n,item.key,changes))
     continue
    }
-   if(tuplet)triple=3
-   const duration=(Number(num)||1)/(Number(div)||1)*(triple?2/3:1)
-   if(triple)triple--
+   if(tuplet){
+    remaining=Number(tuplet[1])
+    factor=(remaining===3?2:4)/remaining
+   }
+   const duration=(Number(num)||1)/(Number(div)||1)*(remaining?factor:1)
+   if(remaining)remaining--
    const grip=item.unit&&token!=="z"?altoGrip(token,item.key,changes):null
    const n=grip?grip[0]:token
    if(open)slur=true
-   const ev={n,grip,art,index:n==="z"?-1:index++,bar:b,start:beat,duration,pos,tie,accent,gain:levelGain,legato:slur&&!close}
+   const pulsePos=b===0&&item.pickup?item.meter-item.pickup+pos:pos
+   const ev={n,grip,art,index:n==="z"?-1:index++,bar:b,start:beat,duration,pos:pulsePos,tie,accent,gain:levelGain,legato:slur&&!close}
    if(close)slur=false
+   if(trill){
+    const scale=["B,","C","D","E","F","G","A","B","c","d","e","f","g","a","b","c'","d'","e'","f'"]
+    const next=scale[scale.indexOf(token.replace(/^[_^=]+/,""))+1]
+    ev.trill=altoGrip((trill==="tr♭"?"_":"")+next,item.key,{...changes})
+    trill=null
+   }
    if(slide){ev.slide=true;slide=false}
    if(graces.length){ev.graces=graces;graces=[]}
    events.push(ev)
-   beat=Math.round((beat+duration)*ticksPerBeat)/ticksPerBeat
-   pos=Math.round((pos+duration)*ticksPerBeat)/ticksPerBeat
+   beat=Math.round((beat+duration)*ticks)/ticks
+   pos=Math.round((pos+duration)*ticks)/ticks
   }
   if(pos!==meterAt(item,b))throw Error("Niepełny takt "+(b+1)+" w "+item.title)
   if(item.hold||[1,7,18].includes(item.i)||item.i===22&&bar.includes("H")){
@@ -318,13 +335,24 @@ function timeline(){
  }
  return {events,length:beat}
 }
-function atBeat(b){return track.events.find(e=>e.start<=b && b<e.start+e.duration)}
+// Porównuj zapisane początki. Suma start + 1/3 może nachodzić na kolejną nutę.
+function eventIndex(sequence,beat){
+ if(beat<0||beat>=sequence.length)return -1
+ let low=0,high=sequence.events.length
+ while(low<high){
+  const mid=(low+high)>>>1
+  if(sequence.events[mid].start<=beat)low=mid+1
+  else high=mid
+ }
+ return low-1
+}
+function atBeat(b){return track.events[eventIndex(track,b)]}
 // Łącz pauzy przez kreski taktowe, zmianę pięciolinii i powrót na początek pętli.
 function restCountdown(sequence,position,pulse=1){
  if(position<0)return null
  const {events,length}=sequence
  const beat=position%length
- const i=events.findIndex(e=>e.start<=beat&&beat<e.start+e.duration)
+ const i=eventIndex(sequence,beat)
  if(i<0||events[i].n!=="z")return null
  let next=(i+1)%events.length
  while(events[next].n==="z"){
@@ -346,12 +374,13 @@ function schedule(k,t,starting=false){
  const d=60/bpm
  const pulse=pulseLength()
  if(k<0){
-  if(k%pulse===0)tone(t,k%item.meter===0?1100:800,.09,.24,"sine",true,false,clickBus)
+  if((k-(item.pickup||0))%pulse===0)tone(t,(k-(item.pickup||0))%item.meter===0?1100:800,.09,.24,"sine",true,false,clickBus)
   if(item.countBars>1&&mode!==3&&Number.isInteger(k))backing(t,d,0,(k+item.meter*item.countBars)%item.meter)
   return
  }
- const b=Math.round((k%track.length)*ticksPerBeat)/ticksPerBeat,e=atBeat(b),pos=Math.round((e.pos+b-e.start)*ticksPerBeat)/ticksPerBeat
- if(k%pulse===0)tone(t,pos===0?1050:720,.08,.23,"sine",true,false,clickBus)
+ const ticks=item.ticks||ticksPerBeat
+ const b=Math.round((k%track.length)*ticks)/ticks,e=atBeat(b),pos=Math.round((e.pos+b-e.start)*ticks)/ticks
+ if(pos%pulse===0)tone(t,pos===0?1050:720,.08,.23,"sine",true,false,clickBus)
  if(mode===3)return
  if(item.midiSteps)return playFive(t,d,b,mode)
  if(item.vocalTrack){
@@ -383,6 +412,15 @@ function schedule(k,t,starting=false){
     t+=step
     length-=step
    }
+  }
+  if(e.trill){
+   const count=2*Math.max(1,Math.round(beats*2))
+   for(let i=0;i<count;i++){
+    const f=hz(i%2?e.trill[0]:e.n)
+    tone(t+i*d*beats/count,f,length/count,gain,"triangle")
+    tone(t+i*d*beats/count,2*f,length/count,gain*.18,"sine")
+   }
+   return
   }
   if(question&&item.voice){
    const n=typeof e.n==="number"?e.n:midi[notes.indexOf(e.n)]

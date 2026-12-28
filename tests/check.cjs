@@ -13,7 +13,7 @@ const revisions=chapters.flatMap((_,c)=>revisionItems(c))
 const numbers=new Set(revisions.map(studyNumber))
 assert.deepEqual(Array.from({length:264},(_,i)=>i+1).filter(n=>!numbers.has(n)),[207,208,257,258,259,260,261,262,263,264])
 assert.equal(revisions.find(x=>studyNumber(x)===38).bars.length,32)
-assert.deepEqual([...new Set(revisions.filter(x=>x.complete).map(studyNumber))],Array.from({length:241},(_,i)=>i+1).filter(n=>n<206||(n>208&&n<=234)||[237,238,240,241].includes(n)))
+assert.deepEqual([...new Set(revisions.filter(x=>x.complete).map(studyNumber))],Array.from({length:255},(_,i)=>i+1).filter(n=>n<206||n>208))
 assert.equal(revisions.filter(x=>x.style==="study").length,20)
 for(const x of revisions){
  item=x
@@ -169,6 +169,13 @@ assert.deepEqual([116,117,118].map(n=>technicalParts(n).length),[5,6,6])
 const lastStudies=levels.slice(115).flatMap(l=>l.items.filter(x=>x.section===1))
 assert.deepEqual([...new Set(lastStudies.filter(x=>!x.author).map(x=>x.exercise))],
  Array.from({length:18},(_,i)=>239+i))
+const studyParts=n=>lastStudies.filter(x=>x.exercise===n)
+for(const [n,part,from,to,after] of [[246,1,1,14,32],[248,1,5,34,36],[251,0,1,16,16],[253,0,1,11,12],[255,0,1,10,20]]){
+ const bars=studyParts(n)[part].bars
+ assert.deepEqual(bars.slice(after,after+to-from+1),bars.slice(from-1,to))
+}
+assert.deepEqual(studyParts(254).map(x=>x.key),["E","E","F"])
+assert.equal(studyParts(256)[0].pickup,1.5)
 assert.equal(levels[126].items.at(-1).bars.length,24)
 assert.deepEqual([...new Set(technicalParts(129).slice(0,-1).map(x=>x.sourcePage))],[130,131,132])
 assert.deepEqual([129,130,131,132,133].map(n=>technicalParts(n).filter(x=>x.author).map(x=>x.bars.length)),
@@ -274,7 +281,8 @@ for (const [i,level] of levels.entries()){
   assert.ok((t.length+item.meter)*60/level.tempo <= item.seconds, item.title)
   for(const [j,e] of t.events.entries()){
    assert.ok(e.n==="z" || (item.unit?Number.isInteger(e.n)&&e.grip[2].length===7:notes.includes(e.n)))
-   assert.ok(Number.isInteger(e.start*(item.unit?ticksPerBeat:2)))
+   const tick=e.start*(item.unit?item.ticks||ticksPerBeat:2)
+   assert.ok(Math.abs(tick-Math.round(tick))<1e-9,item.title)
    if(e.n!=="z")assert.ok(e.gain>0 && e.gain<=1)
    if(e.tie)assert.equal(t.events[j+1].n,e.n,item.title)
   }
@@ -291,6 +299,69 @@ tone=(time,f,d,v)=>{
 brush=()=>{}
 // Ustawienia podkładu nie mogą przywracać wyciszonej partii ucznia.
 const originalTone=tone,originalBrush=brush
+const checked=revisions.filter(x=>[235,236].includes(studyNumber(x)))
+assert.deepEqual(checked.map(x=>x.bars.length),[39,1,9,11,17,16,8,8,32,16,8,18])
+assert.deepEqual(checked.slice(8).map(x=>x.key),["C","C","C","F"])
+const trills=[],secondBar=[]
+// Dźwięki koncertowe altu Es i ich chwyty w obu rejestrach.
+const referenceGrips=new Map([
+ [49,["1111111","B"]],[50,["1111111","H"]],[57,["1110100",undefined]],
+ [61,["1000000","Bis"]],[62,["1000000",undefined]],[65,["1111110",undefined]],
+ [73,["1000000","Bis"]],[74,["1000000",undefined]],[80,["0000000","D+Es+E+F"]]
+])
+const seenGrips=new Set()
+for(item of [...checked,...lastStudies]){
+ if(item.harmony)item={...item,harmony:null}
+ track=timeline()
+ const ticks=item.ticks||ticksPerBeat
+ const heard=[]
+ tone=(t,f,d,v,type)=>{
+  if(type==="triangle")heard.push([Math.round(t*bpm/60*ticks),Math.round(69+12*Math.log2(f/440))])
+ }
+ const expected=[]
+ for(const e of track.events){
+  assert.equal(atBeat(e.start),e,item.title)
+  if(e.n==="z")continue
+  for(const [pitch,name,grip,aux] of [e.grip,...(e.graces||[]),...(e.trill?[e.trill]:[])]){
+   assert.match(grip,/^[01]{7}$/,name)
+   if(referenceGrips.has(pitch)){
+    assert.deepEqual([grip,aux],referenceGrips.get(pitch),name)
+    seenGrips.add(pitch)
+   }
+   const diagram=fingeringDiagram(grip,pitch>=65,aux)
+   assert.equal(diagram.hint.includes("oktawową"),pitch>=65,name)
+  }
+  if(e.joined)continue
+  if(e.trill&&checked.includes(item))trills.push([e.n,e.trill[0]])
+  const notes=e.trill?Array.from({length:4*e.sound},(_,i)=>i%2?e.trill[0]:e.n):[...(e.graces||[]).map(g=>g[0]),e.n]
+  expected.push(...notes)
+  if(item===checked[0]&&e.bar===1)secondBar.push(...notes)
+ }
+ if(item===checked[1])assert.deepEqual(expected,secondBar)
+ if(item===checked[3]){
+  const finale=track.events.filter(e=>e.bar===9)
+  assert.deepEqual(finale.slice(16,21).map(e=>e.duration),Array(5).fill(1/5))
+  assert.deepEqual(finale.slice(21).map(e=>e.duration),Array(6).fill(1/6))
+ }
+ if(item===checked[4]){
+  assert.equal(track.length,97)
+  assert.deepEqual(track.events.slice(0,2).map(e=>[e.start,e.pos,e.n]),[[0,5,75],[1,0,77]])
+ }
+ for(let k=0;k<track.length*2*ticks;k++)schedule(k/ticks,k/ticks*60/bpm)
+ assert.deepEqual(heard.map(n=>n[1]),expected.concat(expected),item.title)
+ for(const e of track.events.filter(e=>e.n!=="z"&&!e.joined)){
+  assert.ok(heard.some(([tick])=>tick===Math.round((e.start+(swingPulse(e.bar)&&e.start%1===.5?1/6:0))*ticks)),item.title+" takt "+(e.bar+1))
+ }
+}
+assert.deepEqual(seenGrips,new Set(referenceGrips.keys()))
+assert.deepEqual(trills,[[60,62],[60,62],[67,68],[58,59],[67,68],[57,58],[64,65]])
+item=studyParts(256)[0]
+track=timeline()
+const clicks=[]
+tone=(t,f)=>{if(f>=720)clicks.push([t,f])}
+for(let k=-2.5;k<3;k+=.5)schedule(k,k)
+assert.deepEqual(clicks,[[-2.5,1100],[-1.5,800],[-.5,800],[.5,720],[1.5,1050],[2.5,720]])
+tone=originalTone
 function fiveMix(mode,channels){
  item=fivePart(12,16,channels)
  track=timeline()
@@ -328,7 +399,8 @@ piano=originalPiano
 for(item of [...levels.slice(14).flatMap(l=>l.items),...songVersions.filter(s=>s.unit||s.vocalTrack)]){
  track=timeline()
  played=0
- for(let k=0;k<track.length*2*ticksPerBeat;k++)schedule(k/ticksPerBeat,k/ticksPerBeat)
+ const ticks=item.ticks||ticksPerBeat
+ for(let k=0;k<track.length*2*ticks;k++)schedule(k/ticks,k/ticks)
  assert.ok(played>0,item.title)
 }
 // W finale po wyciszeniu altu sekcja zostaje, a w grze razem alt wraca po solówce.

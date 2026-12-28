@@ -61,12 +61,14 @@ const versionsBySong=new Map()
   "z2G|c2[ec]|e2d|c2A|G2G|c2[ec]|e2d|g3|z2e|g2[eg]|e2c|G2A|c2c|c2[ec]|e2d|c3",
   "G7 C6 C6 F6 C6 C6 C6 G7 G7 C6 C6 Am7 F6 C6 G7 C6","C",3,"waltz")
  grace.symbols=grace.harmony
+ const veniceIntro=source(110).slice(0,5)
+ veniceIntro[0]="z3z2"+veniceIntro[0]
  add("venice",110,"Karnawał wenecki","J. Viard","Temat włoski · 6/8",92,
   "Wejdź po pięciu ósemkach. Zostaw miejsce na oddech przed powtórką.",
-  source(110).slice(0,5),"C7 F F C7 F","F",6,"chamber",8)
+  veniceIntro,"C7 F F C7 F","F",6,"chamber",8)
  add("venice",113,"Karnawał wenecki","J. Viard","Temat i wejście wariacji I",100,
   "Po temacie i takcie ciszy zagraj początek pierwszej wariacji.",
-  [...source(110).slice(0,5),"z6",...source(110,1).slice(0,2)],"C7 F F C7 F C7 F C7","F",6,"chamber",8)
+  [...veniceIntro,"z6",...source(110,1).slice(0,2)],"C7 F F C7 F C7 F C7","F",6,"chamber",8)
  // Zrzuty zawierają 9 i 11 nazw dźwięków. Przyjęto ćwierćnuty i wygodny
  // rejestr altu. Pauzy dopełniają tylko osobne pętle do końca taktu.
  const take=catalog.find(s=>s.id==="take-five")

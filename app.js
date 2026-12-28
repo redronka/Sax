@@ -238,11 +238,11 @@ function loadItem(i,alternative=null,menu=false){
  $("title").textContent=item.title
  $("hint").textContent=item.hint
  if(item.section===1)studyActions()
- $("mode").selectedIndex=item.section===1&&(panel==="revision"||isWorkingDraft(studyNumber(item)))?0:item.section>=2||item.harmony?1:3
+ $("mode").selectedIndex=item.section===1&&(panel==="revision"||item.checkedScore)?0:item.section>=2||item.harmony?1:3
  reset()
 }
 function reset(){
- stop();elapsed=0;offset=-item.meter*(item.countBars||1);beatIndex=offset
+ stop();elapsed=0;offset=(item.pickup||0)-item.meter*(item.countBars||1);beatIndex=offset
  render();display()
 }
 $("previous").onclick=()=>loadItem(idx-1)
@@ -356,7 +356,8 @@ paper.addEventListener("click",event=>{
  $("gripHint").textContent=button.dataset.hint
  const image=$("gripImage")
  image.replaceChildren(button.querySelector("svg").cloneNode(true))
- const grace=groups.find(g=>g.mark.contains(button))?.event.graces
+ const note=groups.find(g=>g.mark.contains(button))?.event
+ const grace=note?.trill?[note.grip,note.trill]:note?.graces
  image.classList.toggle("ornament",!!grace)
  if(grace){
   const names=[],hints=[]
@@ -383,7 +384,7 @@ function pages(){
  const starts=[]
  let depth=0
  const connected=item.bars.map(s=>{
-  for(const c of s.replace(/![^!]*!|"[^"]*"|\(3/g,""))depth+=c==="("?1:c===")"?-1:0
+  for(const c of s.replace(/![^!]*!|"[^"]*"|\((?:3|[56]:4)/g,""))depth+=c==="("?1:c===")"?-1:0
   return depth>0||s.endsWith("-")
  })
  for(let i=0;i<item.bars.length;){
@@ -499,7 +500,7 @@ function staff(start,limit,slot){
  const aux=special?.[3]
  const name=special?.[1]||noteLabel(note)
  const diagram=keys?fingeringDiagram(grip,thumb,aux):null
- const description=events[j].graces?"Przednutki i chwyt "+name:"Powiększ chwyt "+name
+ const description=events[j].trill?"Tryl "+name+" i "+events[j].trill[1]:events[j].graces?"Przednutki i chwyt "+name:"Powiększ chwyt "+name
  const button=keys?'<button class="grip" aria-label="'+description+'" data-name="'+name+'" data-hint="'+diagram.hint+'">'+diagram.svg+'</button>':""
  return '<div style="left:'+x+'px">'+(labels?name:"")+button+"</div>"
  }).join("")
@@ -617,7 +618,8 @@ function start(){
  unlock();clearSound();playing=true
  startTime=context.currentTime+.06
  origin=startTime-offset*60/bpm
- nextBeat=Math.ceil(offset*ticksPerBeat)/ticksPerBeat
+ const ticks=item.ticks||ticksPerBeat
+ nextBeat=Math.ceil(offset*ticks)/ticks
  $("play").innerHTML=icon("pause")+"Pauza"
  tick()
 }
@@ -657,13 +659,13 @@ function updateRestGuide(rest){
 function showPulse(b,finished){
  const strip=$("beatStrip")
  const event=beatIndex<0?null:atBeat(b)
- const meter=event?meterAt(item,event.bar):item.meter
+ const meter=event&&!item.pickup&&!item.last?meterAt(item,event.bar):item.meter
  const count=meter/pulseLength()
  if(strip.childElementCount!==count){
   strip.replaceChildren(...Array.from({length:count},()=>document.createElement("span")))
  }
  // Wydłużone dźwięki i pauzy oddechowe mogą trwać dłużej niż zapisany takt.
- const pos=event?event.pos+b-event.start:(beatIndex%meter+meter)%meter
+ const pos=event?event.pos+b-event.start:((beatIndex-(item.pickup||0))%meter+meter)%meter
  const index=Math.floor(Math.round(pos*ticksPerBeat)/(pulseLength()*ticksPerBeat))%count
  const next=finished||(!playing&&beatIndex<0)?null:strip.children[index]
  const previous=strip.querySelector(".pulse")
@@ -694,11 +696,12 @@ function tick(){
   return
  }
  const position=Math.max(offset,(now-origin)*bpm/60)
- const k=Math.floor(position*ticksPerBeat)/ticksPerBeat
+ const ticks=item.ticks||ticksPerBeat
+ const k=Math.floor(position*ticks)/ticks
  nextBeat=Math.max(k,nextBeat)
  while(origin+nextBeat*60/bpm<now+.15){
   schedule(nextBeat,Math.max(now,origin+nextBeat*60/bpm),nextBeat===offset)
-  nextBeat=(Math.round(nextBeat*ticksPerBeat)+1)/ticksPerBeat
+  nextBeat=(Math.round(nextBeat*ticks)+1)/ticks
  }
  const rest=item.section===3||position<0||atBeat(position%track.length)?.n!=="z"?null:restCountdown(track,position,pulseLength())
  const previousEntry=currentRest?.entry
