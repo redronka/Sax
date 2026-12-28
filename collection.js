@@ -88,6 +88,13 @@ const versionsBySong=new Map()
  phrase(54,"Pierwsza fraza · 9 nut",60,first)
  phrase(56,"Druga fraza · 11 nut",60,second)
  phrase(65,"Obie frazy · 20 nut",76,[...first,...second])
+ const father=add("father",8,"Father and Son","Cat Stevens","Początek · uproszczony rytm",60,
+  "Pierwsze siedem nut melodii oktawę niżej. Zagraj sześć ćwierćnut i przytrzymaj ostatnie G przez dwie miary.",
+  "EFGF|EFG2","C C")
+ father.vocal=true
+ for(const [from,first,last,tempo] of [[22,6,14,55],[46,23,33,65],[66,1,52,75]]){
+  songVersions.push({...fatherPart(first,last),from,tempo,lessonVersion:{},seconds:300})
+ }
  for(const s of songVersions){
   const song=catalog.find(c=>c.title===s.title&&c.artist===s.artist)
   s.songId=song.id

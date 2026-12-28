@@ -2,6 +2,10 @@
 
 Codzienna praktyka na saksofonie altowym Es. Otwórz `index.html` w przeglądarce. Pliki strony, biblioteka abcjs 6.5.2 oraz synteza dźwięku działają lokalnie. Dla trwałego zapisu i mikrofonu najlepiej użyć localhost lub HTTPS. Projekt jest statyczny i może być serwowany z katalogu głównego repozytorium przez GitHub Pages.
 
+## Drukowanie nut
+
+Otwórz zadanie lub utwór i wybierz **Drukuj nuty** przy strzałkach pięciolinii albo naciśnij Ctrl+P. W oknie drukowania możesz też zapisać PDF. Wydruk obejmuje wszystkie takty otwartego wariantu z numeracją na początku każdej pięciolinii, bez palcowania i nazw nut. Aby wydrukować fragment utworu MIDI, w Finale kursu ustaw zakres taktów i wybierz **Zagraj z podkładem MIDI**.
+
 ## Sesje
 
 - [Pierwsze dźwięki](poziom-1.md) · 15 minut · fragmenty ćwiczeń 1 i 7.

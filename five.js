@@ -1,23 +1,31 @@
 // Zdarzenia z pliku użytkownika mają 192 impulsy na ćwierćnutę.
 // Zachowujemy przesunięcie wewnątrz kroku zegara aplikacji (1/24).
-function fivePart(first,last,channels={1:true,2:true,9:true}){
- if(!Number.isInteger(first)||!Number.isInteger(last)||first<1||last>fiveBars.length||first>last)throw RangeError("Zakres taktów MIDI")
- const firstBar=first-1,begin=firstBar*960,end=last*960
+function fivePart(first,last,channels){
+ return midiPart(fiveBars,fiveNotes,5,first,last,channels,{
+  title:"Take Five · MIDI",artist:"Paul Desmond",key:"Cm",tempo:167})
+}
+function fatherPart(first,last,channels){
+ return midiPart(fatherBars,fatherNotes,4,first,last,channels,{
+  title:"Father and Son",artist:"Cat Stevens",key:"C",tempo:75,vocal:true})
+}
+function midiPart(score,notes,meter,first,last,channels={1:true,2:true,9:true},info){
+ if(!Number.isInteger(first)||!Number.isInteger(last)||first<1||last>score.length||first>last)throw RangeError("Zakres taktów MIDI")
+ const firstBar=first-1,barTicks=meter*192,begin=firstBar*barTicks,end=last*barTicks
  const midiSteps=new Map()
- for(const [tick,ch,n,v,length] of fiveNotes){
+ for(const [tick,ch,n,v,length] of notes){
   if(ch!==3&&!channels[ch])continue
   if(tick>=end||tick+length<=begin||tick<begin&&ch===9)continue
   const start=Math.max(begin,tick),step=Math.floor((start-begin)/8)
   if(!midiSteps.has(step))midiSteps.set(step,[])
   midiSteps.get(step).push({ch,n,v:v/127,delay:(start-begin)%8/192,duration:(Math.min(end,tick+length)-start)/192})
  }
- const bars=fiveBars.slice(firstBar,last)
+ const bars=score.slice(firstBar,last)
  bars[bars.length-1]=bars.at(-1).replace(/-$/,"")
- return {section:2,title:"Take Five · MIDI",focus:"Alt Es · takty "+first+"–"+last,
+ return {section:2,...info,focus:"Alt Es · takty "+first+"–"+last,
   hint:"Zagraj sam wycisza alt. Fortepian, bas i perkusja grają według MIDI. Rytm nut na ekranie jest zaokrąglony.",
-  bars,midiSteps,firstBar,totalBars:fiveBars.length,key:"Cm",meter:5,unit:4,tempo:167,group:2}
+  bars,midiSteps,firstBar,totalBars:score.length,meter,unit:4,group:2}
 }
-function playFive(t,d,b,mode){
+function playMidi(t,d,b,mode){
  for(const {ch,n,v,delay,duration} of item.midiSteps.get(Math.round(b*ticksPerBeat))||[]){
   const at=t+delay*d,len=duration*d
   if(ch===3){

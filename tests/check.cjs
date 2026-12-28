@@ -4,7 +4,7 @@ const vm = require("node:vm")
 const assert = require("node:assert/strict")
 const source = name => fs.readFileSync(name+".js","utf8")
 const scope = vm.createContext({assert,abc:require("../vendor/abcjs-basic-min.js")})
-vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio","five-data","five","advanced","harmony","leaps","dance","collection","warmups","guide"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
+vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio","five-data","father-data","five","advanced","harmony","leaps","dance","collection","warmups","guide"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
 vm.runInContext(`
 let item
 assert.equal(concepts.length,levels.length)
@@ -85,7 +85,7 @@ for(const s of catalog)assert.ok(s.id && s.artist && s.title && (s.video||versio
 assert.ok(catalog.find(s=>s.id==="maryi").vocalVideo)
 for(const s of catalog.filter(s=>s.vocal))assert.ok(s.vocalVideo)
 for(const s of repertoire.flat())assert.ok(catalog.some(c=>c.title===s.title && c.artist===s.artist))
-assert.deepEqual(repertoire.map(list=>list.length),[3,7,8,11,13,14,16,18,19,20,21,21,21])
+assert.deepEqual(repertoire.map(list=>list.length),[3,8,9,12,14,15,17,19,20,21,22,22,22])
 for(const [i,list] of repertoire.entries()){
  const ids=new Set(list.map(s=>s.songId))
  assert.equal(ids.size,list.length)
@@ -106,11 +106,11 @@ for(const [i,list] of repertoire.slice(0,2).entries()){
  assert.equal(part.totalBars,last)
  assert.deepEqual(part.bars,beginner.bars.slice(0,last).map((b,j)=>j===last-1?b.replace(/-$/,""):b))
  assert.deepEqual(part.vocalTrack,maryiPart(1,last,"C").vocalTrack)
- assert.deepEqual(list.filter(s=>s.vocal).map(s=>s.artist).sort(),["Richard Marx","TGD"])
+ assert.deepEqual(list.filter(s=>s.vocal).map(s=>s.artist).sort(),i?["Cat Stevens","Richard Marx","TGD"]:["Richard Marx","TGD"])
 }
 for(const s of [...songVersions,rhythmPractice]){
  for(item of s.lessonVersion?[s,{...s,...s.lessonVersion}]:[s]){
-  if(!item.vocalTrack){
+  if(!item.vocalTrack&&!item.midiSteps){
    if(item.style==="fivePractice"){
     assert.equal(item.meter,5)
     assert.equal(timeline().length,item.bars.length*5)
@@ -122,6 +122,16 @@ for(const s of [...songVersions,rhythmPractice]){
   assert.equal(timeline().length,item.bars.length*item.meter)
  }
 }
+item=fatherPart(1,52)
+assert.equal(timeline().length,208)
+const lead=timeline().events.filter(e=>e.n!=="z"&&!e.joined)
+assert.equal(lead.length,284)
+for(const [i,n] of fatherNotes.filter(x=>x[1]===3).entries()){
+ assert.equal(lead[i].n,n[2])
+ assert.ok(Math.abs(lead[i].start-n[0]/192)<=.125)
+}
+assert.throws(()=>fatherPart(1,53))
+assert.equal(fatherPart(6,6).bars[0],"z3 e/2f/2")
 item=fivePart(1,184)
 assert.equal(timeline().length,920)
 assert.deepEqual(timeline().events.filter(e=>e.n!=="z"&&!e.joined).map(e=>e.n),fiveNotes.filter(x=>x[1]===3).map(x=>x[2]))

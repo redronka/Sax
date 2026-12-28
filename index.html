@@ -84,6 +84,7 @@
  <div class="fullOnly" id="navSlot"><div class="fullOnly" id="mini"><button id="miniMic" aria-pressed="false"><i data-icon="wave"></i>Tuner</button><div class="gauge" id="miniDial"><span>−</span><span>0</span><span>+</span></div><b id="miniText">Wyłączony</b></div></div>
  <div class="row"><button id="back" aria-label="Poprzednia pięciolinia">‹</button><small id="range"></small><button id="forward" aria-label="Następna pięciolinia">›</button>
  <button class="fullOnly" id="openSettings" aria-haspopup="dialog" aria-controls="settings" aria-label="Opcje" title="Opcje"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span>Opcje</span></button>
+ <button id="printScore" aria-label="Drukuj nuty" title="Drukuj nuty"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6z"/></svg><span>Drukuj nuty</span></button>
  <button id="expand" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg><span>Pełny ekran</span></button></div></div>
  <template id="restTemplate">
   <div class="restDial">
@@ -147,8 +148,8 @@
    <h3>Cel wykonania</h3><p id="goal"></p>
    <div id="external"></div>
    <form id="fiveMidi" hidden>
-    <h3>Całe MIDI · 184 takty w 5/4</h3>
-    <p>Alt wchodzi w takcie 12. Wybierz „Zagraj sam”, aby grać z fortepianem, basem i perkusją.</p>
+    <h3 id="midiHeading"></h3>
+    <p id="midiIntro"></p>
     <label>Od taktu <input type="number" id="fiveFrom" required min="1" max="184" value="1"></label>
     <label>Do taktu <input type="number" id="fiveTo" required min="1" max="184" value="184"></label>
     <div class="fiveChannels">
@@ -178,6 +179,6 @@
  </div>
 </div>
 <script src="vendor/abcjs-basic-min.js"></script>
-<script src="lessons.js"></script><script src="course.js"></script><script src="maryi.js"></script><script src="vocal.js"></script><script src="practice.js"></script><script src="repertoire.js"></script><script src="audio.js"></script><script src="advanced.js"></script><script src="harmony.js"></script><script src="leaps.js"></script><script src="catalog.js"></script><script src="dance.js"></script><script src="collection.js"></script><script src="fingerings.js"></script><script src="warmups.js"></script><script src="guide.js"></script><script src="app.js"></script><script src="tuner.js"></script>
-<script src="five-data.js"></script><script src="five.js"></script><script src="finale.js"></script>
+<script src="lessons.js"></script><script src="course.js"></script><script src="maryi.js"></script><script src="vocal.js"></script><script src="practice.js"></script><script src="repertoire.js"></script><script src="audio.js"></script><script src="advanced.js"></script><script src="harmony.js"></script><script src="leaps.js"></script><script src="catalog.js"></script><script src="dance.js"></script><script src="five-data.js"></script><script src="father-data.js"></script><script src="five.js"></script><script src="collection.js"></script><script src="fingerings.js"></script><script src="warmups.js"></script><script src="guide.js"></script><script src="app.js"></script><script src="tuner.js"></script>
+<script src="finale.js"></script>
 </body></html>

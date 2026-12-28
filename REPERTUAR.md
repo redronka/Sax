@@ -1,5 +1,9 @@
 # Zagraj coś dla siebie
 
+## Father and Son
+
+Cat Stevens · opracowanie z pliku użytkownika „STEVENS.Father and son K.mid”. W Finale dostępne są wszystkie 52 takty MIDI w 4/4 przy 75 BPM. Kanał 12 prowadzi melodię na alt Es w C-dur. Kanały 1, 2 i 10 tworzą podkład fortepianu, basu i perkusji. Zapis zaokrąglono do szesnastek, odsłuch zachowuje czasy MIDI. Pierwsze wejście przypada na czwartą miarę taktu 6. Poziom 8 wprowadza siedem nut oktawę niżej w uproszczonym rytmie. Poziomy 22 i 46 udostępniają takty 6–14 i 23–33 w wolniejszym tempie, a poziom 66 całość.
+
 ## Take Five
 
 [Materiał do ćwiczeń](https://www.youtube.com/watch?v=DQLkR0pzsRc) · Paul Desmond. Poziomy 54 i 56 udostępniają osobne pętle z dwóch zrzutów ekranu. Poziom 65 łączy wszystkie 20 dźwięków. Pierwszą frazę wskazuje podpis na drugim obrazie. Równe ćwierćnuty, oktawy i tempa przyjęto do ćwiczenia. Dopełnienie pauzami dotyczy tylko osobnych pętli. W Finale można wpisać własne akordy koncertowe do czterech taktów. Osobno w Finale działa wersja z prywatnego pliku Take-Five-1.mid. Pominięto pusty pierwszy takt. Przyjęto metrum 5/4. Rytm zapisu na alt Es w c-moll zaokrąglono. Odsłuch korzysta z czasów wejść, długości i dynamiki nut MIDI przy rozdzielczości 192 impulsów na ćwierćnutę. Kanały 2, 3 i 10 to bas, fortepian i perkusja, a kanał 4 to alt. Brzmienia syntetyzuje przeglądarka. W trybie „Zagraj sam” grają tylko wybrane instrumenty podkładu.

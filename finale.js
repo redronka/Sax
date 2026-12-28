@@ -115,12 +115,22 @@ $("fiveForm").onsubmit=e=>{
 $("fiveMidi").onsubmit=e=>{
  e.preventDefault()
  const a=+$("fiveFrom").value,b=+$("fiveTo").value
- openArrangement(fivePart(Math.min(a,b),Math.max(a,b),{
+ const part=selectedSong==="father"?fatherPart:fivePart
+ openArrangement(part(Math.min(a,b),Math.max(a,b),{
   1:$("fiveBass").checked,2:$("fivePiano").checked,9:$("fiveDrums").checked
  }))
 }
 function showSong(s){
- $("fiveMidi").hidden=s.id!=="take-five"
+ const father=s.id==="father"&&vocalSelected(s)
+ $("fiveMidi").hidden=!father&&s.id!=="take-five"
+ if(!$("fiveMidi").hidden&&$("fiveMidi").dataset.song!==s.id){
+  $("fiveMidi").dataset.song=s.id
+  const length=father?fatherBars.length:fiveBars.length
+  $("midiHeading").textContent=father?"Całe MIDI · 52 takty w 4/4":"Całe MIDI · 184 takty w 5/4"
+  $("midiIntro").textContent=(father?"Melodia wchodzi na czwartą miarę taktu 6. ":"Alt wchodzi w takcie 12. ")+"Wybierz „Zagraj sam”, aby grać z fortepianem, basem i perkusją."
+  $("fiveFrom").max=$("fiveTo").max=$("fiveTo").value=length
+  $("fiveFrom").value=1
+ }
  $("fiveForm").hidden=s.id!=="take-five"
  selectedSong=s.id
  const vocal=vocalSelected(s)
@@ -128,7 +138,7 @@ function showSong(s){
  if(!$("maryi").hidden)previewMaryi()
  const score=vocal?s.vocalScore:s.score
  const plan=$("scorePlan")
- plan.hidden=!!(s.id==="take-five"||s.textbook||s.custom||score||!$("maryi").hidden)
+ plan.hidden=!!(!$("fiveMidi").hidden||s.textbook||s.custom||score||!$("maryi").hidden)
  if(!plan.hidden){
   const parts=vocal?["Zwrotki","Refren","Połączenie części w kolejności nagrania"]:
    s.vocal?["Motywy instrumentalne","Połączenie z melodią wokalu"]:
@@ -182,7 +192,7 @@ function showSong(s){
  $("chooseScore").textContent=pdf?"Zmień PDF":"Dodaj PDF"
  $("deleteScore").hidden=!pdf
  $("scoreFrame").hidden=$("openScore").hidden=!(pdf||score)
- $("scoreStatus").textContent=pdf?pdf.name:s.id==="take-five"?"Pełny zapis MIDI znajdziesz powyżej.":!$("maryi").hidden?"Pełny zapis interaktywny znajdziesz powyżej. Możesz też dodać własny PDF.":score?"Pełna partia na saksofon altowy Es":!plan.hidden?"Możesz dołączyć własny PDF.":"Brak pełnej partii w aplikacji. Możesz dołączyć własne nuty."
+ $("scoreStatus").textContent=pdf?pdf.name:!$("fiveMidi").hidden?"Pełny zapis MIDI znajdziesz powyżej.":!$("maryi").hidden?"Pełny zapis interaktywny znajdziesz powyżej. Możesz też dodać własny PDF.":score?"Pełna partia na saksofon altowy Es":!plan.hidden?"Możesz dołączyć własny PDF.":"Brak pełnej partii w aplikacji. Możesz dołączyć własne nuty."
  if(pdf||score){
   if(pdf)pdfUrl=URL.createObjectURL(pdf)
   $("openScore").href=pdfUrl||score

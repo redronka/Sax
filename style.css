@@ -111,7 +111,7 @@ input[type=checkbox]{appearance:none;margin:0;width:32px;height:18px;background:
 input[type=checkbox]:checked{background:var(--green)}
 input[type=checkbox]:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:white}
 input:checked:before{margin-left:auto}
-#practice .tools #expand{font-size:13px;border:1px solid #dce1df;height:32px}
+#practice .tools :is(#expand,#printScore){font-size:13px;border:1px solid #dce1df;height:32px}
 .restStrip{position:relative;height:calc(var(--dial-size) + 3px);pointer-events:none}
 .restDial{position:absolute;transform:translateX(-50%);width:var(--dial-size);height:var(--dial-size);display:grid;place-items:center;border-radius:50%;font-size:calc(var(--dial-size) * .49);font-variant-numeric:tabular-nums;line-height:1}
 .restDial>*{grid-area:1/1}
@@ -175,7 +175,7 @@ body:has(.expanded){overflow:hidden}
 .expanded #hint{margin:5px 0 0;font-size:13px;line-height:1.35;max-height:5.4em;overflow:auto}
 .expanded .tools .row{gap:5px}
 .expanded #practice .tools button{height:38px;min-width:38px;padding:0 9px}
-.expanded #practice .tools :is(#openSettings,#expand,#miniMic,#exerciseNav button){font-size:13px;border:1px solid var(--line);height:38px}
+.expanded #practice .tools :is(#openSettings,#printScore,#expand,#miniMic,#exerciseNav button){font-size:13px;border:1px solid var(--line);height:38px}
 .expanded #practice .tools #openSettings{color:var(--green);background:#eff8f5}
 .expanded #paper{margin-block:5px}
 .expanded :is(.legend,.options,#elapsed){display:none}
@@ -196,7 +196,7 @@ body:has(.expanded){overflow:hidden}
 #settings:has(#keys:not(:checked)) #keyHelp{display:none}
 #settings #mode{flex:none}
 @media(max-width:950px){
- .expanded .tools :is(#openSettings,#expand) span{display:none}
+ .expanded .tools :is(#openSettings,#printScore,#expand) span{display:none}
  .expanded .studyHead{--dial:clamp(80px,11vw,100px);--side:80px}
  .expanded #miniText{font-size:12px}
  .expanded #title{font-size:18px}
@@ -330,3 +330,18 @@ button.grip:hover{background:#e2f5ee}
 #reader select{min-width:0;max-width:100%;flex:1}
 #bookFrame{width:100%;height:68dvh;margin-top:8px;border:0}
 #hint button{margin:3px 0;height:auto;padding:6px 12px;font-size:13px}
+
+#printedMusic{position:absolute;left:-200vw;top:0;width:180mm;color:black}
+#printedMusic h1{font:700 18pt Arial;margin:0 0 2mm;break-after:avoid}
+#printedMusic p{font:11pt Arial;margin:0 0 4mm;break-after:avoid}
+#printedMusic>div{display:flex;align-items:center;break-inside:avoid;padding:2mm 0}
+#printedMusic span{width:8mm;font:9pt Arial}
+#printedMusic>div>div{flex:1;min-width:0}
+#printedMusic .abcjs-note{fill:black}
+#printedMusic svg{width:100%;height:auto;overflow:visible}
+@media print{
+ @page{margin:14mm}
+ html:has(#printedMusic),body:has(#printedMusic){display:block!important;overflow:visible!important;height:auto!important;margin:0;padding:0;background:white}
+ body:has(#printedMusic)>:not(#printedMusic){display:none!important}
+ #printedMusic{position:static;width:100%}
+}

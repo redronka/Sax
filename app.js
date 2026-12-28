@@ -378,9 +378,9 @@ paper.addEventListener("click",event=>{
 })
 $("gripClose").onclick=()=>gripDetail.close?gripDetail.close():gripDetail.removeAttribute("open")
 gripDetail.onclick=e=>{if(e.target===gripDetail)$("gripClose").click()}
-function pages(){
+function pages(printing=false){
  const max=item.group??(item.bars.length===5 && !studio.classList.contains("expanded")?5:4)
- const count=Math.min(max,Math.max(2,Math.floor(paper.clientWidth/150)))
+ const count=printing?(item.midiSteps?3:Math.min(max,4)):Math.min(max,Math.max(2,Math.floor(paper.clientWidth/150)))
  const starts=[]
  let depth=0
  const connected=item.bars.map(s=>{
@@ -425,13 +425,7 @@ function addRestDials(score,band,events,centers,slot){
  }
  score.before(strip)
 }
-function staff(start,limit,slot){
- const row=document.createElement("div")
- row.className="staff"
- row.innerHTML='<div class="notation"><div class="band"></div><div class="score"></div><div class="marks"></div></div>'
- paper.append(row)
- const notation=row.firstChild
- const [band,score,marks]=notation.children
+function renderStaff(score,start,limit,staffwidth){
  const music=item.bars.slice(start,limit).map((s,j)=>{
  if(item.vocalTrack)return s+"|"
  const n=start+j+1
@@ -439,12 +433,6 @@ function staff(start,limit,slot){
  const symbol=item.symbols?'"'+item.symbols[start+j]+'"':""
  return symbol+s.replaceAll("M","!wedge!").replaceAll("k","c'")+(breath?' "^V"':"")+"|"
  }).join("")
- const events=track.events.filter(e=>e.bar>=start&&e.bar<limit&&e.index>=0)
- const labels=$("labels").checked, keys=$("keys").checked
- const markHeight=(keys?93:0)+(labels?22:0)
- const factor=slot?Math.min(1.7,(slot-6)/(markHeight+110)):1
- const scale=slot?1.45*factor:1.6
- const staffwidth=Math.max(row.clientWidth/scale,130+events.length*32,300)
  const header=item.unit?"M:"+(item.signature||meterAt(item,start)+"/"+item.unit)+"\nL:1/"+item.unit+"\n%%stretchlast true\nK:"+item.key+"\n":item.vocalTrack?vocalHeader(item.keySignature):"M:"+item.meter+"/4\nL:1/4\n%%stretchlast true\nK:C\n"
  ABCJS.renderAbc(score,"X:1\n"+header+music+(limit===item.bars.length?"|":""),{
  staffwidth,add_classes:true,paddingtop:music.includes("(")?10:2,paddingbottom:4,paddingright:10,paddingleft:10,responsive:"resize"})
@@ -454,6 +442,47 @@ function staff(start,limit,slot){
  const top=Math.min(0,bounds.y-3)
  const bottom=Math.max(view.height,bounds.y+bounds.height+3)
  svg.setAttribute("viewBox",[0,top,view.width,bottom-top].join(" "))
+ return svg
+}
+$("printScore").onclick=()=>{
+ stop()
+ window.print()
+}
+window.addEventListener("beforeprint",()=>{
+ if(studio.hidden||!$("finale").hidden||!item?.bars?.length)return
+ $("printedMusic")?.remove()
+ const sheet=document.createElement("article")
+ sheet.id="printedMusic"
+ const title=document.createElement("h1"),info=document.createElement("p")
+ title.textContent=item.title
+ info.textContent=[item.artist,item.focus?.replace(/^Alt Es · /,""),"Saksofon altowy Es",bpm+" BPM"].filter(Boolean).join(" · ")
+ sheet.append(title,info)
+ document.body.append(sheet)
+ const starts=pages(true)
+ starts.forEach((start,i)=>{
+  const limit=starts[i+1]??item.bars.length
+  const row=document.createElement("div"),number=document.createElement("span"),score=document.createElement("div")
+  number.textContent=(item.firstBar??0)+start+1
+  row.append(number,score)
+  sheet.append(row)
+  renderStaff(score,start,limit,Math.max(740,130+track.events.filter(e=>e.bar>=start&&e.bar<limit&&e.index>=0).length*21))
+ })
+})
+window.addEventListener("afterprint",()=>$("printedMusic")?.remove())
+function staff(start,limit,slot){
+ const row=document.createElement("div")
+ row.className="staff"
+ row.innerHTML='<div class="notation"><div class="band"></div><div class="score"></div><div class="marks"></div></div>'
+ paper.append(row)
+ const notation=row.firstChild
+ const [band,score,marks]=notation.children
+ const events=track.events.filter(e=>e.bar>=start&&e.bar<limit&&e.index>=0)
+ const labels=$("labels").checked, keys=$("keys").checked
+ const markHeight=(keys?93:0)+(labels?22:0)
+ const factor=slot?Math.min(1.7,(slot-6)/(markHeight+110)):1
+ const scale=slot?1.45*factor:1.6
+ const staffwidth=Math.max(row.clientWidth/scale,130+events.length*32,300)
+ const svg=renderStaff(score,start,limit,staffwidth)
  const left=svg.getBoundingClientRect().left
  marks.style.height=markHeight*factor+"px"
  const elements=Array.from(svg.querySelectorAll(".abcjs-note"))
