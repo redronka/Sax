@@ -115,19 +115,21 @@ $("fiveForm").onsubmit=e=>{
 $("fiveMidi").onsubmit=e=>{
  e.preventDefault()
  const a=+$("fiveFrom").value,b=+$("fiveTo").value
- const part=selectedSong==="father"?fatherPart:fivePart
- openArrangement(part(Math.min(a,b),Math.max(a,b),{
+ const editionId=$("fiveMidi").dataset.song
+ openArrangement(editionPart(editionId,Math.min(a,b),Math.max(a,b),{
   1:$("fiveBass").checked,2:$("fivePiano").checked,9:$("fiveDrums").checked
  }))
 }
 function showSong(s){
- const father=s.id==="father"&&vocalSelected(s)
- $("fiveMidi").hidden=!father&&s.id!=="take-five"
- if(!$("fiveMidi").hidden&&$("fiveMidi").dataset.song!==s.id){
-  $("fiveMidi").dataset.song=s.id
-  const length=father?fatherBars.length:fiveBars.length
-  $("midiHeading").textContent=father?"Całe MIDI · 52 takty w 4/4":"Całe MIDI · 184 takty w 5/4"
-  $("midiIntro").textContent=(father?"Melodia wchodzi na czwartą miarę taktu 6. ":"Alt wchodzi w takcie 12. ")+"Wybierz „Zagraj sam”, aby grać z fortepianem, basem i perkusją."
+ const editionId=midiEditionId(s.id,vocalSelected(s))
+ const edition=midiEditions[editionId]
+ $("fiveMidi").hidden=!edition
+ if(edition&&$("fiveMidi").dataset.song!==editionId){
+  $("fiveMidi").dataset.song=editionId
+  const length=edition.bars.length
+  $("midiHarmony").textContent=edition.useGuitar?"Gitara":"Fortepian"
+  $("midiHeading").textContent="Całe MIDI · "+length+" t. w "+(edition.shortBars?"4/4 i 2/4":(edition.meter||4)+"/4")
+  $("midiIntro").textContent=edition.intro+" Wybierz „Zagraj sam”, aby grać z "+(edition.useGuitar?"gitarą":"fortepianem")+", basem i perkusją."
   $("fiveFrom").max=$("fiveTo").max=$("fiveTo").value=length
   $("fiveFrom").value=1
  }

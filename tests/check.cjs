@@ -4,7 +4,7 @@ const vm = require("node:vm")
 const assert = require("node:assert/strict")
 const source = name => fs.readFileSync(name+".js","utf8")
 const scope = vm.createContext({assert,abc:require("../vendor/abcjs-basic-min.js")})
-vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio","five-data","father-data","five","advanced","harmony","leaps","dance","collection","warmups","guide"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
+vm.runInContext(["lessons","course","practice","fingerings","maryi","vocal","repertoire","catalog","audio","five-data","father-data","repertoire-data","five","advanced","harmony","leaps","dance","collection","warmups","guide"].map(source).join("\n")+source("tuner").split("const graph=")[0],scope)
 vm.runInContext(`
 let item
 const bluesRoots=[60,67,62,69,64,71,66,61,68,63,70,65]
@@ -94,7 +94,7 @@ for(const s of catalog)assert.ok(s.id && s.artist && s.title && (s.video||versio
 assert.ok(catalog.find(s=>s.id==="maryi").vocalVideo)
 for(const s of catalog.filter(s=>s.vocal))assert.ok(s.vocalVideo)
 for(const s of repertoire.flat())assert.ok(catalog.some(c=>c.title===s.title && c.artist===s.artist))
-assert.deepEqual(repertoire.map(list=>list.length),[3,8,9,12,14,15,17,19,20,21,22,22,22])
+assert.deepEqual(repertoire.map(list=>list.length),[4,11,14,17,19,20,22,24,25,26,27,27,27])
 for(const [i,list] of repertoire.entries()){
  const ids=new Set(list.map(s=>s.songId))
  assert.equal(ids.size,list.length)
@@ -115,7 +115,7 @@ for(const [i,list] of repertoire.slice(0,2).entries()){
  assert.equal(part.totalBars,last)
  assert.deepEqual(part.bars,beginner.bars.slice(0,last).map((b,j)=>j===last-1?b.replace(/-$/,""):b))
  assert.deepEqual(part.vocalTrack,maryiPart(1,last,"C").vocalTrack)
- assert.deepEqual(list.filter(s=>s.vocal).map(s=>s.artist).sort(),i?["Cat Stevens","Richard Marx","TGD"]:["Richard Marx","TGD"])
+ assert.deepEqual(list.filter(s=>s.vocal).map(s=>s.artist).sort(),i?["Cat Stevens","Elton John","Herkules","Ralph McTell","Richard Marx","TGD"]:["Ralph McTell","Richard Marx","TGD"])
 }
 for(const s of [...songVersions,rhythmPractice]){
  for(item of s.lessonVersion?[s,{...s,...s.lessonVersion}]:[s]){
@@ -128,7 +128,36 @@ for(const s of [...songVersions,rhythmPractice]){
    assert.equal(item.bars.length,item.harmony.length)
    for(const chord of item.harmony)assert.ok(voicings[chord.replace(/^[A-G]b?/,"")])
   }
-  assert.equal(timeline().length,item.bars.length*item.meter)
+  assert.equal(timeline().length,item.bars.reduce((sum,_,i)=>sum+meterAt(item,i),0))
+ }
+}
+assert.equal(midiEditionId("london",false),"oboe")
+item=editionPart("london",1,86)
+assert.equal(timeline().length,330)
+item=editionPart("london",15,16)
+assert.equal(timeline().length,6)
+assert.equal(meterAt(item,1),4)
+assert.equal(midiEditionId("candle",true),"candle")
+assert.equal(midiEditionId("candle",false),null)
+item=versionsBySong.get("candle").find(s=>!s.vocal)
+assert.deepEqual(timeline().events.filter(e=>e.n!=="z"&&!e.joined).map(e=>e.n),candleGuitarLeadNotes.map(n=>n[2]))
+assert.equal(midiEditionId("house",false),"tenor")
+assert.equal(midiEditionId("father",false),null)
+for(const [id,count,size] of [["london",86,406],["oboe",86,71],["candle",60,376],["house",104,376],["tenor",104,265],["someday",98,432],["panther",91,341],["hercules",73,387]]){
+ const edition=midiEditions[id]
+ assert.equal(edition.bars.length,count)
+ item=editionPart(id,1,count,{})
+ const melody=timeline().events.filter(e=>e.n!=="z"&&!e.joined)
+ assert.equal(melody.length,size,id)
+ assert.deepEqual(melody.map(e=>e.n),edition.lead.map(n=>n[2]),id)
+ assert.equal([...item.midiSteps.values()].flat().length,size)
+ for(let bar=1;bar<=count;bar++){
+  item=editionPart(id,bar,bar)
+  const length=edition.shortBars?.includes(bar)?2:4
+  assert.equal(timeline().length,length)
+  for(const [k,notes] of item.midiSteps)for(const e of notes){
+   assert.ok(e.duration>0&&k/24+e.delay+e.duration<=length+.00001,id)
+  }
  }
 }
 item=fatherPart(1,52)

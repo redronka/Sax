@@ -95,6 +95,30 @@ const versionsBySong=new Map()
  for(const [from,first,last,tempo] of [[22,6,14,55],[46,23,33,65],[66,1,52,75]]){
   songVersions.push({...fatherPart(first,last),from,tempo,lessonVersion:{},seconds:300})
  }
+ add("london",7,"Streets of London","Ralph McTell","Pierwsza fraza · uproszczony rytm",60,
+  "Zagraj trzy równe E, a potem trzy G. Zakończ długim C.","EEEG|GGED|C4","C G C","C",4,"guitar").vocal=true
+ add("candle",12,"Candle in the Wind","Elton John","Wejście · uproszczony rytm",52,
+  "Zagraj początek oktawę niżej. Powtórz trzy razy E na jednym oddechu.","EEED|E2CD|EC3","C C C").vocal=true
+ const guitar=midiPart(candleGuitarBars,[...candleGuitarLeadNotes,...candleBackingNotes],4,25,27,undefined,
+  {title:"Candle in the Wind",artist:"Elton John",key:"C",tempo:50})
+ songVersions.push({...guitar,focus:"Odpowiedź gitary · takty 25–27",from:46,lessonVersion:{},seconds:300})
+ add("hercules",14,"Go the Distance","Herkules","Wejście · uproszczony rytm",55,
+  "Graj równe ćwierćnuty. Powtórz frazę po oddechu.","EGAG|E4","C C").vocal=true
+ add("house",16,"Our House","Madness","Pierwsza fraza · uproszczony rytm",72,
+  "Powtarzaj krótkie sylaby, a ostatni dźwięk wydłuż.","DCDC|DEG2","C C").vocal=true
+ add("someday",16,"Someday Out of the Blue","Elton John","Wejście · uproszczony rytm",55,
+  "Po dwóch powtórzeniach dźwięku C zejdź do A.","BccA|AGG2","G G","G").vocal=true
+ for(const [id,from,first,last,tempo] of [
+  ["london",22,7,14,62],["oboe",31,2,6,66],["london",46,15,24,72],["london",66],
+  ["candle",31,4,11,48],["candle",53,11,18,54],["candle",66],
+  ["house",31,15,20,78],["hercules",46,6,13,48],["someday",46,4,10,52],
+  ["panther",53,9,16,82],["tenor",54,8,13,80],
+  ["house",66],["someday",83],["hercules",94],["panther",104]
+ ]){
+  const edition=midiEditions[id]
+  const part=editionPart(id,first||1,last||edition.bars.length)
+  songVersions.push({...part,from,tempo:tempo||part.tempo,lessonVersion:{},seconds:300})
+ }
  for(const s of songVersions){
   const song=catalog.find(c=>c.title===s.title&&c.artist===s.artist)
   s.songId=song.id

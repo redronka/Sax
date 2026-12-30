@@ -1,5 +1,35 @@
 # Zagraj coś dla siebie
 
+## Streets of London
+
+Ralph McTell · „Streets-Of-London.mid” · 86 taktów. W Finale wybierz melodię wokalu z kanału 4 (wejście w takcie 7) albo partię oboju z kanału 5 (wejście w takcie 2). Obie partie opracowano w C-dur na alt Es. Podniesiono akompaniament i melodię o półton, a partię oboju przeniesiono dodatkowo oktawę niżej. Wstęp wykorzystuje akordy z kanału 3 w brzmieniu gitary. Dalej grają gitara, bas i perkusja z kanałów 13, 2 i 10.
+
+Takty 5, 15, 25, 34, 55, 65 i 74 mają metrum 2/4, pozostałe 4/4. Zapis rytmu zaokrąglono do szesnastek. Do ćwiczeń przyjęto główne tempo 93 BPM bez zmian tempa we wstępie i zakończeniu.
+
+Poziom 7 wprowadza pierwszą frazę oktawę niżej w uproszczonym rytmie. Na poziomie 22 zagraj takty 7–14, na poziomie 31 wstęp oboju z taktów 2–6, a na poziomie 46 takty 15–24. Poziom 66 obejmuje całą melodię wokalu.
+
+## Candle in the Wind
+
+Elton John · „Candle-In-The-Wind-3.mid” · 60 taktów w 4/4 przy 64 BPM. W Finale wybierz wokal. Melodia z kanału 4 wchodzi w takcie 4. Fortepian i bas obniżono o dwa półtony, a melodię przeniesiono dodatkowo oktawę wyżej, do C-dur na alt Es. Perkusja zachowuje wysokości MIDI. Pominięto dwie nuty fortepianu poza zakresem klawiatury (122 i 127). Zapis zaokrąglono do szesnastek.
+
+Na poziomie 12 zagraj uproszczone wejście oktawę niżej. Poziom 31 obejmuje takty 4–11, poziom 46 osobną odpowiedź gitary z kanału 5 w taktach 25–27, a poziom 53 takty 11–18. Na poziomie 66 zagraj całą melodię z sekcją.
+
+## Cztery opracowania MIDI na alt Es
+
+W Finale wybierz utwór, partię i zakres taktów. W trybie „Zagraj sam” możesz zostawić dowolną kombinację fortepianu, basu i perkusji. Wszystkie wersje zachowują numerację od pierwszego taktu pliku użytkownika, w tym pauzy. Zapis rytmu zaokrąglono do siatki szesnastek. Odsłuch zachowuje przesunięcia nut z MIDI z dokładnością do 1/192 ćwierćnuty przy stałym tempie ćwiczenia.
+
+| Utwór | Takty 4/4 | BPM | Partia i wejście | Poziomy |
+|---|---:|---:|---|---|
+| Różowa Pantera | 91 | 125 | Fortepian prowadzący od taktu 1, temat od końca taktu 9. Graj swingowo. | 39, 53, 104 |
+| Our House | 104 | 122 | Wokal od taktu 15 lub osobno saksofon tenorowy od taktu 8 | 16, 31, 54, 66 |
+| Someday Out of the Blue | 98 | 79 | Melodia z partii fletu od trzeciej miary taktu 4 | 16, 46, 83 |
+| Go the Distance | 73 | 65 | Górny głos fortepianu od końca taktu 6 | 14, 46, 94 |
+
+- „pink.panther.mid” zawiera temat na kanale 1. Na końcu z dwudźwięku wybrano wyższy dźwięk. Podkład pochodzi z kanałów 2, 5 i 10.
+- W „Our-House.mid” kanał 4 zawiera pełniejszą linię głosu niż kanał 9. Wersja instrumentalna korzysta z kanału 7. Podkład z kanałów 2, 3 i 10 podniesiono o trzy półtony poza perkusją. Wokal przeniesiono dodatkowo oktawę niżej. W ćwiczeniu pominięto końcowe zwolnienie.
+- W „JOHN.Someday out of the blue K.MID” melodię z kanału 4 przeniesiono oktawę niżej. Podkład pochodzi z kanałów 2, 12 i 10.
+- W „Go-The-Distance.mid” nie ma wydzielonego wokalu. Jego przybliżenie powstało z najwyższych nut fortepianu od końca taktu 6. Może zawierać ozdobniki akompaniamentu. Pozostałe nuty fortepianu, bas i perkusja pochodzą z kanałów 1, 3 i 10. Harmonię podniesiono o trzy półtony, a melodię przeniesiono dodatkowo oktawę niżej.
+
 ## Father and Son
 
 Cat Stevens · opracowanie z pliku użytkownika „STEVENS.Father and son K.mid”. W Finale dostępne są wszystkie 52 takty MIDI w 4/4 przy 75 BPM. Kanał 12 prowadzi melodię na alt Es w C-dur. Kanały 1, 2 i 10 tworzą podkład fortepianu, basu i perkusji. Zapis zaokrąglono do szesnastek, odsłuch zachowuje czasy MIDI. Pierwsze wejście przypada na czwartą miarę taktu 6. Poziom 8 wprowadza siedem nut oktawę niżej w uproszczonym rytmie. Poziomy 22 i 46 udostępniają takty 6–14 i 23–33 w wolniejszym tempie, a poziom 66 całość.
