@@ -325,7 +325,7 @@ $("barLoop").onclick=()=>{
  openMaryi(+low.value,+high.value,true)
 }
 $("allBars").onclick=()=>openMaryi(1,maryiBars.length,true)
-$("voiceMix").onchange=()=>{if(playing){stop();start()}}
+$("voiceMix").onchange=()=>{if(playing){stop();start(false)}}
 initLibrary()
 if(location.hash==="#final")openFinale()
 if(location.hash==="#maryi")openMaryi(1,maryiBars.length)

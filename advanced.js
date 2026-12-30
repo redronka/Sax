@@ -621,8 +621,8 @@
    "{(_BA^GA)}[.g.a]|<ga>[gf]f|({^GAGA GAcA})|({^FGFG FGcA})|({GBdf})[.a.g]|({c'age}[c)z]"
   ].join("|"),"W Trio zmień dynamikę i skróć przednutki. Prowadź wydech przez cały łuk.")
  ],"Druga sala","!mf!GBd2|cBAG|!p!<A>GBd2|G3z",G,"Zmień głośność po drugim takcie.","Przenieś rytm pierwszego taktu do cichej części.")
- function own(title,tempo,meter,notes,tip,harmony,countBars=1){
-  return {...task(1,title,0,tip,abc(notes)),author:true,key:"Dm",unit:4,meter,tempo,countBars,
+ function own(title,tempo,meter,notes,tip,harmony){
+  return {...task(1,title,0,tip,abc(notes)),author:true,key:"Dm",unit:4,meter,tempo,
    harmony:harmony?.split(" "),style:"chamber",group:4}
  }
  const eight=dm+" "+dm
@@ -631,7 +631,7 @@
    "z2z/2!p!(B,/2<D>C/2B,/2)|B2-[BGGA]|<GA>([GF])c2-[cC]|[(CB,)(^DF) AA(BD)]|[(FE)]<EF>({E.^D.E.F})[G(B,]<=D>C/2B,/2)|B2-[BGGA]|<GA>([GF])c2-[cC]|[(CB,)E^D](A3/2[F])|[(FE)]<EF>([E^D]E)z",
    "Zagraj trzy zachowane pięciolinie Andante. Zwolnij w przedostatnim takcie i zrób przerwę przed osobną etiudą."),
   own("Kontrast · takty 1–8",60,4,"(D2FA)|<AB>d2BG|<B>A2^c2|d3z|(F2Ad)|<ed>c2BG|A2E^C|D3z","Poprowadź łuk przez dwie miary. Wysłuchaj basu przed każdą odpowiedzią.",eight),
-  own("Kontrast · takty 9–16",84,2,"[DFAF]|[dBGA]|[A^c]e|dz|[FAdA]|[cBGA]|[AE]^C|Dz","Policz dwa takty w szybszym tempie. Zachowaj kontur wolnej części.",eight,2)
+  own("Kontrast · takty 9–16",84,2,"[DFAF]|[dBGA]|[A^c]e|dz|[FAdA]|[cBGA]|[AE]^C|Dz","Policz dwa takty w szybszym tempie. Zachowaj kontur wolnej części.",eight)
  ],"Dwa tempa","D2F2|A3z|[AFDA]F2|D3z",dm,"Porównaj dwa rytmy na D, F i A.","Odpowiedz na tych samych trzech dźwiękach najpierw wolno, potem dwa razy szybciej.","chamber")
  const theme="DFA|BGD|E2^C|D3|FAd|cBG|A2^C|D3"
  lesson("Temat i dwie wariacje",66,"Dm","F A d",[

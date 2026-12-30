@@ -369,15 +369,16 @@ function restCountdown(sequence,position,pulse=1){
  return {remaining,count:Math.ceil(remaining/pulse),fraction:remaining/(until-start),entry:events[next]}
 }
 function pulseLength(){return item.vocalTrack?1.5:1}
+function fullMeterAt(bar){
+ return item.pickup||item.last?item.meter:meterAt(item,bar)
+}
+function preparationClick(t,remaining,meter){
+ tone(t,remaining%meter===0?1100:800,.09,.24,"sine",true,false,clickBus)
+}
 function schedule(k,t,starting=false){
  const mode=$("mode").selectedIndex
  const d=60/bpm
  const pulse=pulseLength()
- if(k<0){
-  if((k-(item.pickup||0))%pulse===0)tone(t,(k-(item.pickup||0))%item.meter===0?1100:800,.09,.24,"sine",true,false,clickBus)
-  if(item.countBars>1&&mode!==3&&Number.isInteger(k))backing(t,d,0,(k+item.meter*item.countBars)%item.meter)
-  return
- }
  const ticks=item.ticks||ticksPerBeat
  const b=Math.round((k%track.length)*ticks)/ticks,e=atBeat(b),pos=Math.round((e.pos+b-e.start)*ticks)/ticks
  if(pos%pulse===0)tone(t,pos===0?1050:720,.08,.23,"sine",true,false,clickBus)

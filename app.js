@@ -263,7 +263,7 @@ function loadItem(i,alternative=null,menu=false){
  reset()
 }
 function reset(){
- stop();elapsed=0;offset=(item.pickup||0)-item.meter*(item.countBars||1);beatIndex=offset
+ stop();elapsed=0;offset=0;beatIndex=-1;countMeter=fullMeterAt(0)
  render();display()
 }
 $("previous").onclick=()=>loadItem(idx-1)
@@ -539,7 +539,7 @@ function staff(start,limit,slot){
   jump.setAttribute("aria-label",jump.title)
   jump.style.left=boundaries[j]+"px"
   jump.style.width=(boundaries[j+1]-boundaries[j])+"px"
-  jump.onclick=()=>seek(bar)
+  jump.onclick=()=>seek(bar,true)
   score.append(jump)
  }
  marks.innerHTML=elements.map((g,j)=>{
@@ -594,7 +594,7 @@ function render(){
 }
 function highlight(){
  const e=beatIndex<0?null:atBeat(beatIndex%track.length)
- const bar=e?.bar??0
+ const bar=e?.bar??atBeat(offset%track.length).bar
  const focus=currentRest?.entry.bar??bar
  const current=rows.findIndex(r=>focus<r.limit)
  const {row,start,limit,band,boundaries}=rows[current]
@@ -632,8 +632,8 @@ function highlight(){
   mark.classList.toggle("current",on)
  })
 }
-function seek(b){
- const resume=playing;stop()
+function seek(b,resume=playing){
+ stop()
  if(elapsed>=duration())elapsed=0
  offset=beatIndex=track.events.find(e=>e.bar===b).start
  highlight();display()
@@ -657,17 +657,22 @@ function changeTempo(v){
  bpm=Math.min(item.vocalTrack||item.midiSteps?240:140,Math.max(35,Math.round(v)||lesson.tempo))
  $("tempo").value=bpm
  display()
- if(resume)start()
+ if(resume)start(false)
 }
 $("slower").onclick=()=>changeTempo(bpm-5)
 $("faster").onclick=()=>changeTempo(bpm+5)
 $("tempo").onchange=e=>changeTempo(+e.target.value)
-$("mode").onchange=()=>{if(playing){stop();start()}}
-let startTime
-function start(){
+$("mode").onchange=()=>{if(playing){stop();start(false)}}
+let startTime,countMeter,remainingBeats,nextClick
+function start(prepare=true){
  if(elapsed>=duration())reset()
  unlock();clearSound();playing=true
- startTime=context.currentTime+.06
+ if(prepare){
+  countMeter=fullMeterAt(atBeat(offset%track.length).bar)
+  remainingBeats=2*countMeter
+ }
+ nextClick=Math.floor(remainingBeats/pulseLength())*pulseLength()
+ startTime=context.currentTime+.06+remainingBeats*60/bpm
  origin=startTime-offset*60/bpm
  const ticks=item.ticks||ticksPerBeat
  nextBeat=Math.ceil(offset*ticks)/ticks
@@ -677,6 +682,7 @@ function start(){
 function stop(){
  if(!playing)return
  const now=context.currentTime
+ remainingBeats=Math.min(remainingBeats,Math.max(0,(startTime-now)*bpm/60))
  elapsed+=Math.max(0,now-startTime)
  offset=Math.max(offset,(now-origin)*bpm/60)
  playing=false;clearSound()
@@ -688,7 +694,7 @@ function stop(){
 $("play").onclick=()=>playing?stop():start()
 function duration(){
  if(panel!==null)return Infinity
- return Math.max(item.seconds,Math.ceil((track.length+item.meter*(item.countBars||1))*60/bpm))
+ return Math.max(item.seconds,Math.ceil(track.length*60/bpm))
 }
 function updateRestGuide(rest){
  const dial=restDials.get(rest?.entry)
@@ -710,13 +716,13 @@ function updateRestGuide(rest){
 function showPulse(b,finished){
  const strip=$("beatStrip")
  const event=beatIndex<0?null:atBeat(b)
- const meter=event&&!item.pickup&&!item.last?meterAt(item,event.bar):item.meter
+ const meter=event?fullMeterAt(event.bar):countMeter
  const count=meter/pulseLength()
  if(strip.childElementCount!==count){
   strip.replaceChildren(...Array.from({length:count},()=>document.createElement("span")))
  }
  // Wydłużone dźwięki i pauzy oddechowe mogą trwać dłużej niż zapisany takt.
- const pos=event?event.pos+b-event.start:((beatIndex-(item.pickup||0))%meter+meter)%meter
+ const pos=event?event.pos+b-event.start:(beatIndex%meter+meter)%meter
  const index=Math.floor(Math.round(pos*ticksPerBeat)/(pulseLength()*ticksPerBeat))%count
  const next=finished||(!playing&&beatIndex<0)?null:strip.children[index]
  const previous=strip.querySelector(".pulse")
@@ -731,8 +737,8 @@ function display(t=elapsed){
  $("elapsed").value=Math.min(1,t/duration())
  const b=beatIndex%track.length
  showPulse(b,!left)
- if(item.meterChanges)$("meter").textContent=meterAt(item,atBeat(b)?.bar??0)+"/"+item.unit
- $("cue").textContent=!left?"Czas minął":beatIndex<0?(playing?"Przygotuj się · "+Math.ceil(-beatIndex):""):
+ if(item.meterChanges)$("meter").textContent=(beatIndex<0?countMeter:meterAt(item,atBeat(b).bar))+"/"+item.unit
+ $("cue").textContent=!left?"Czas minął":beatIndex<0?(playing?"Przygotuj się · "+Math.ceil(-beatIndex/pulseLength()):""):
  item.finalForm?["Temat","Twoje solo","Powrót"][Math.floor(atBeat(b).bar/16)]+" · takt "+(atBeat(b).bar%16+1)+"/16":
  item.soloEnd!==undefined&&atBeat(b).bar>=item.soloEnd?"Razem z sekcją":
  item.section===3&&(item.voice||level===1)?(questionAt(atBeat(b).bar)?"Słuchaj":"Twoja odpowiedź"):
@@ -746,7 +752,13 @@ function tick(){
   if($("auto").checked)advance(true)
   return
  }
- const position=Math.max(offset,(now-origin)*bpm/60)
+ // Odliczanie ma osobny zegar, aby skok do taktu nie odtwarzał poprzednich nut.
+ while(nextClick>0&&startTime-nextClick*60/bpm<now+.15){
+  const time=startTime-nextClick*60/bpm
+  if(time>=now)preparationClick(time,nextClick,countMeter)
+  nextClick-=pulseLength()
+ }
+ const position=remainingBeats>0&&now<startTime?-Math.min(remainingBeats,(startTime-now)*bpm/60):Math.max(offset,(now-origin)*bpm/60)
  const ticks=item.ticks||ticksPerBeat
  const k=Math.floor(position*ticks)/ticks
  nextBeat=Math.max(k,nextBeat)

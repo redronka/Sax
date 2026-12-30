@@ -216,7 +216,7 @@ for(const [direction,part] of technicalParts(114).slice(1,3).entries()){
 }
 assert.equal(technicalParts(63).length,12)
 assert.equal(technicalParts(90)[0].bars.length,9)
-assert.deepEqual(technicalParts(90).slice(1).map(x=>[x.author,x.tempo,x.meter,x.bars.length,x.countBars]),[[true,60,4,8,1],[true,84,2,8,2]])
+assert.deepEqual(technicalParts(90).slice(1).map(x=>[x.author,x.tempo,x.meter,x.bars.length]),[[true,60,4,8],[true,84,2,8]])
 assert.equal(technicalParts(91).flatMap(x=>x.bars).length,24)
 assert.equal(technicalParts(92).flatMap(x=>x.bars).length,12)
 assert.equal(technicalParts(94).length,24)
@@ -378,8 +378,10 @@ item=studyParts(256)[0]
 track=timeline()
 const clicks=[]
 tone=(t,f)=>{if(f>=720)clicks.push([t,f])}
-for(let k=-2.5;k<3;k+=.5)schedule(k,k)
-assert.deepEqual(clicks,[[-2.5,1100],[-1.5,800],[-.5,800],[.5,720],[1.5,1050],[2.5,720]])
+assert.equal(fullMeterAt(0),4)
+for(let k=8;k>0;k--)preparationClick(-k,k,fullMeterAt(0))
+for(let k=0;k<3;k+=.5)schedule(k,k)
+assert.deepEqual(clicks,[[-8,1100],[-7,800],[-6,800],[-5,800],[-4,1100],[-3,800],[-2,800],[-1,800],[.5,720],[1.5,1050],[2.5,720]])
 tone=originalTone
 function fiveMix(mode,channels){
  item=fivePart(12,16,channels)
